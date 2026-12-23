@@ -8,7 +8,7 @@ const lim=t=>t.replace(/\s*\(Score:[^)]*\)/g,'').replace(/[.;]\s+(?:Score|Respir
 const cp=x=>x.charAt(0).toUpperCase()+x.slice(1);
 // "3' Remo + 10 band pull-aparts + 4×5" Isometria + 20"/lado Copenhagen" em passos
 function parte(p,v){let m=RX('^(\\d+)×(~)(?:/(lado|perna))?\\s+(.*)$').exec(p);
- if(m){const o=[],n=+m[1],r=RX(', (~) (?:fácil|a andar)').exec(m[4]),d=r?sec(r[1]):/isometri/i.test(m[4])?20:40,l=cp(m[4].replace(RX(', ~ (?:fácil|a andar).*$'),''));for(let i=0;i<n;i++){o.push(W(l,sec(m[2]),v||(i+1)+' de '+n));if(i<n-1)o.push(D(d))}return o}
+ if(m){const o=[],n=+m[1],r=RX(', (~) (?:fácil|a andar)').exec(m[4]),d=r?sec(r[1]):/isometri/i.test(m[4])?20:40,l=cp(m[4].replace(RX(', ~ (?:fácil|a andar).*$'),''));for(let i=0;i<n;i++){o.push(W(l,sec(m[2]),(v?v+' · ':'')+'Rep '+(i+1)+' de '+n));if(i<n-1)o.push(D(d))}return o}
  m=RX('^(~)(?:/(lado|perna))?\\s+(?:de )?(.*)$').exec(p);
  if(m)return m[2]?['1.º','2.º'].map(q=>W(cp(m[3])+' · '+q+' '+(m[2]=='perna'?'perna':'lado').replace('perna','lado'),sec(m[1]),v)):[W(cp(m[3].replace(/^a (?=\d)/,'Contínuo a ')),sec(m[1]),v)];
  return[H(p,v)]}
@@ -69,11 +69,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #rl .c{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:240px}
 #rl .e{font-size:17px;font-weight:700}#rl .n{font-size:25px;font-weight:700;line-height:1.2;white-space:pre-line;overflow-wrap:anywhere}#rl .n.l{font-size:18px}
 #rl .h{font-size:min(30vw,150px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
-#rl .p{min-height:44px;font-size:15px;white-space:pre-line}
+#rl .q{font-size:34px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}#rl .q:empty,#rl .e:empty{display:none}
+#rl .p{background:rgba(0,0,0,.28);border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.3}#rl .p:empty{display:none}#rl .p small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}#rl .p b{display:block;font-size:19px}#rl .p i{display:block;font-style:normal;font-size:15px;opacity:.85;margin-top:5px}
+@media(max-height:700px){#rl .c{min-height:200px;gap:4px}#rl .h{font-size:min(24vw,110px)}#rl .n{font-size:20px}#rl .n.l{font-size:16px}#rl .q{font-size:28px}#rl .go{padding:15px}#rl .g1 button{padding:11px 6px}}
 #rl .g1{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}#rl .go{width:100%;background:#fff;color:#0e171e;padding:20px;font-size:20px}
 #rf label{color:inherit}</style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="rl" hidden role="dialog" aria-label="Relógio"><div class="x"><span id="rlb"></span><button id="rlx">Fechar</button></div><div class="c"><div class="e" id="rle"></div><div class="h" id="rlh"></div><div class="n" id="rln"></div></div><div class="p" id="rlp"></div><div class="g1"><button id="rl1" aria-label="Passo anterior">Anterior</button><button id="rl2">−10"</button><button id="rl3">+10"</button><button id="rl4" aria-label="Passo seguinte">Saltar</button></div><button class="go" id="rlg"></button></div>`);
-const q=i=>document.getElementById(i),RL=q('rl');let P=[],I=0,fim=0,ini=0,pausa=0,tm=0,us=-1,ac=null,ID=null,acabou=false;
+document.body.insertAdjacentHTML('beforeend',`<div id="rl" hidden role="dialog" aria-label="Relógio"><div class="x"><span id="rlb"></span><button id="rlx">Fechar</button></div><div class="c"><div class="q" id="rlq"></div><div class="e" id="rle"></div><div class="h" id="rlh"></div><div class="n" id="rln"></div></div><div class="p" id="rlp"></div><div class="g1"><button id="rl1" aria-label="Passo anterior">Anterior</button><button id="rl2">−10"</button><button id="rl3">+10"</button><button id="rl4" aria-label="Passo seguinte">Saltar</button></div><button class="go" id="rlg"></button></div>`);
+const q=i=>document.getElementById(i),RL=q('rl');let P=[],I=0,fim=0,ini=0,pausa=0,tm=0,us=-1,sg=-1,ac=null,ID=null,acabou=false;
 const som=(f,ms,g)=>{try{const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=f;a.gain.setValueAtTime(g||.25,t);a.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(a);a.connect(ac.destination);o.start(t);o.stop(t+ms/1000)}catch(e){}};
 const vib=x=>{try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 let wl=null;const ecra=on=>{try{if(window.App&&App.ecra)App.ecra(on);else if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{});else if(wl){wl.release();wl=null}}catch(e){}};
@@ -84,14 +86,21 @@ function junta(bs,de){const o=[];bs.slice(de).forEach((b,i)=>{const ant=i?bs[de+
  const sg=bs[de+i+1];b.ps.forEach((p,y)=>o.push(Object.assign({b:b.nome},p,p.k=='r'&&!p.v&&sg&&y==b.ps.length-1?{v:'Antes do '+sg.nome}:{})))});return o}
 function vai(i,t0){I=i;us=-1;if(I>=P.length)return final();const p=P[I];ini=t0||Date.now();fim=p.s?ini+p.s*1000:0;if(pausa)pausa=Date.now();
  if(p.k=='w'){som(1175,650,.35);vib(500)}else if(p.k=='r'){som(440,650,.35);vib([150,100,150])}pinta()}
+// Contagem "Ronda 1/3": nos descansos mostra a ronda que acabou de ser feita
+const ct=p=>p&&p.v&&/\d+ de \d+/.test(p.v)?p.v.replace(/ · o que sobrar.*$/,'').replace(/(\d+) de (\d+)/g,'$1/$2'):'';
+const cont=i=>{const p=P[i];if(!p||p.k=='z')return ct(P[i+1]);if(ct(p)||p.k!='r')return ct(p);const a=P[i-1];return a&&a.b==p.b?ct(a):''};
+const nx=i=>{const p=P[i];return(p.s?mm(p.s)+' ':'')+p.n.split('\n').join(' + ')};
+function seg(i){const o=q('rlp');o.textContent='';const x=[];for(let j=i+1;j<P.length&&x.length<2;j++)if(P[j].k!='z')x.push(j);
+ const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;o.append(e)};el('small','A seguir');if(!x.length)return el('b','Fim do treino');
+ const c=j=>P[j].k!='r'&&cont(j)&&cont(j)!=cont(i)?' · '+cont(j):'';el('b',nx(x[0])+c(x[0]));if(x[1])el('i','Depois: '+nx(x[1])+c(x[1]))}
 function final(){acabou=true;clearInterval(tm);tm=0;ecra(false);RL.className='m';som(880,300);setTimeout(()=>som(1175,700,.35),320);vib([200,100,200,100,400]);
- q('rlb').textContent='';q('rle').textContent='Terminado';q('rlh').textContent='✓';q('rln').textContent='';q('rln').className='n';q('rlp').textContent='';q('rlg').textContent=ID?'Marcar treino como feito':'Fechar'}
+ q('rlb').textContent='';q('rlq').textContent='';q('rle').textContent='Terminado';q('rlh').textContent='✓';q('rln').textContent='';q('rln').className='n';q('rlp').textContent='';q('rlg').textContent=ID?'Marcar treino como feito':'Fechar'}
 function pinta(){if(acabou)return;const p=P[I],ag=pausa||Date.now(),s=p.s?Math.ceil((fim-ag)/1000):Math.floor((ag-ini)/1000);
- RL.className=p.k;q('rlb').textContent=p.b||'';q('rle').textContent=p.v||(p.k=='w'?'Trabalho':'');const h=mm(s);q('rlh').textContent=h;
- q('rln').textContent=p.n;q('rln').className='n'+(p.n.length>70?' l':'');const x=P[I+1];q('rlp').textContent=x?'Depois: '+(x.s?mm(x.s)+' ':'')+x.n.split('\n')[0]:'Último passo';
+ RL.className=p.k;q('rlb').textContent=p.b||'';q('rlq').textContent=cont(I);q('rle').textContent=ct(p)?(/o que sobrar/.test(p.v)?'O que sobrar é descanso':''):p.v||'';const h=mm(s);q('rlh').textContent=h;
+ q('rln').textContent=p.n;q('rln').className='n'+(p.n.length>70?' l':'');if(sg!=I||!q('rlp').textContent){sg=I;seg(I)}
  q('rlg').textContent=pausa?'Continuar':p.s?'Pausa':(p.go||'Feito');q('rl2').disabled=q('rl3').disabled=!p.s;q('rl2').style.opacity=q('rl3').style.opacity=p.s?1:.35;return s}
 function tick(){if(pausa||acabou)return;let p=P[I];while(p&&p.s&&Date.now()>=fim){const f=fim;vai(I+1,f);if(acabou)return;p=P[I]}const s=pinta();if(p.s&&s!=us){us=s;if(s<=3&&s>0){som(880,130);vib(60)}}}
-function abre(ps,id){if(!ps.length)return;P=ps;ID=id;pausa=0;acabou=false;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}RL.hidden=false;document.body.style.overflow='hidden';if(location.hash!='#relogio')location.hash='relogio';ecra(true);clearInterval(tm);tm=setInterval(tick,150);vai(0)}
+function abre(ps,id){if(!ps.length)return;P=ps;ID=id;sg=-1;pausa=0;acabou=false;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}RL.hidden=false;document.body.style.overflow='hidden';if(location.hash!='#relogio')location.hash='relogio';ecra(true);clearInterval(tm);tm=setInterval(tick,150);vai(0)}
 function fecha(){RL.hidden=true;document.body.style.overflow='';clearInterval(tm);tm=0;ecra(false)}
 const sai=()=>{fecha();if(location.hash=='#relogio')history.back()};
 addEventListener('hashchange',()=>{if(location.hash!='#relogio'&&!RL.hidden)fecha()});
