@@ -1143,14 +1143,14 @@ function linha(l,ctx){
  if(!cab&&sp(b,' + ').length<2&&!/for time|TESTE|\d/i.test(b))return[];
  return[H(sp(cab?cor:b,' + ').join('\n'),/TESTE|for time/i.test(b)?'Contra o tempo':'')]}
 const CAB=RX("^(?:[A-H]\\d?\\)|Aquec|Pré-força|Arref|Extra|Séries(?! de)|Aproximação|Descanso(?! total)|\\d+ (?:voltas|rondas)|\\d+×~ AMRAP|A cada|~ (?:a|em|de) )");
-function blocos(d){const ls=String(d).split('\n').map(x=>x.trim()).filter(Boolean),o=[];let cab='',amr=false;
+function blocos(d){const ls=String(d).split('\n').map(x=>x.trim()).filter(Boolean),o=[];const PL=ls.map((l,i)=>/^(?:[A-H]\d?\)|Aquec|Pré-força|Arref|Reativo|Potência)/.test(l)?i:-1).filter(i=>i>=0);let cab='',amr=false;
  ls.forEach((l,i)=>{if(!CAB.test(l))return;if(amr&&/^[A-D]\) /.test(l))return;
   const ctx={let:{},det:[],cab:cab.replace(/^[A-H]\d?\)\s*/,'')};if(/^A cada|AMRAP/.test(l)||/^[A-H]\d?\) A cada/.test(l)){amr=/AMRAP/.test(l);for(let j=i+1;j<ls.length;j++){const q=/^([A-D])(?::|\)) (.*)$/.exec(ls[j]);if(q&&(amr||/^[A-D]:/.test(ls[j]))){ctx.let[q[1]]=q[2]}else if(CAB.test(ls[j])||/^(Objetivo|Transi|Total|Cad)/.test(ls[j]))break;else ctx.det.push(ls[j])}}
   let ps=[];try{ps=linha(l,ctx)}catch(e){ps=[]}
   if(/^[A-H]\d?\)/.test(l)){cab=lim(sp(l,' · ')[0]);const nx=ls[i+1]||'';if(/^(Séries|Aproximação|Ativação)/.test(nx)&&!/\d×|→|TESTE/.test(l))ps=[]}
   if(!ps.length)return;
   const nome=/^(Séries|Aproximação)/.test(l)?cab+' · '+sp(l,': ')[0]:sp(lim(l),': ')[0];
-  o.push({src:/^(Séries|Aproximação)/.test(l)?cab:l,nome:nome.length>60?nome.slice(0,58)+'…':nome,ps})});
+  o.push({src:/^(Séries|Aproximação)/.test(l)?cab:l,pk:PL.indexOf(i),nome:nome.length>60?nome.slice(0,58)+'…':nome,ps})});
  return o}
 window.RELOGIO_BLOCOS=blocos;
 
@@ -1161,7 +1161,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #rl{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;padding:18px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#0e171e;color:#fff;transition:background .2s;overflow:auto}
 #rl[hidden]{display:none}#rl.w{background:#0f5a32}#rl.r{background:#0b4a6b}#rl.m{background:#1b2a35}#rl.z{background:#5a3d0a}
 #rl button{border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:700;padding:14px 8px}
-#rl .x{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600}#rl .x button{padding:8px 14px;flex:none}
+#rl .x{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600}#rl .x button{padding:8px 14px;flex:none}#rl .x span{flex:1}
 #rl .c{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:240px}
 #rl .e{font-size:17px;font-weight:700}#rl .n{font-size:25px;font-weight:700;line-height:1.2;white-space:pre-line;overflow-wrap:anywhere}#rl .n.l{font-size:18px}
 #rl .h{font-size:min(30vw,150px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
@@ -1170,8 +1170,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-height:700px){#rl .c{min-height:200px;gap:4px}#rl .h{font-size:min(24vw,110px)}#rl .n{font-size:20px}#rl .n.l{font-size:16px}#rl .q{font-size:28px}#rl .go{padding:15px}#rl .g1 button{padding:11px 6px}}
 #rl .g1{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}#rl .go{width:100%;background:#fff;color:#0e171e;padding:20px;font-size:20px}
 #rf label{color:inherit}</style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="rl" hidden role="dialog" aria-label="Relógio"><div class="x"><span id="rlb"></span><button id="rlx">Fechar</button></div><div class="c"><div class="q" id="rlq"></div><div class="e" id="rle"></div><div class="h" id="rlh"></div><div class="n" id="rln"></div></div><div class="p" id="rlp"></div><div class="g1"><button id="rl1" aria-label="Passo anterior">Anterior</button><button id="rl2">−10"</button><button id="rl3">+10"</button><button id="rl4" aria-label="Passo seguinte">Saltar</button></div><button class="go" id="rlg"></button></div>`);
-const q=i=>document.getElementById(i),RL=q('rl');let P=[],I=0,fim=0,ini=0,pausa=0,tm=0,us=-1,sg=-1,ac=null,ID=null,acabou=false;
+document.body.insertAdjacentHTML('beforeend',`<div id="rl" hidden role="dialog" aria-label="Relógio"><div class="x"><span id="rlb"></span><button id="rlv"></button><button id="rlx">Fechar</button></div><div class="c"><div class="q" id="rlq"></div><div class="e" id="rle"></div><div class="h" id="rlh"></div><div class="n" id="rln"></div></div><div class="p" id="rlp"></div><div class="g1"><button id="rl1" aria-label="Passo anterior">Anterior</button><button id="rl2">−10"</button><button id="rl3">+10"</button><button id="rl4" aria-label="Passo seguinte">Saltar</button></div><button class="go" id="rlg"></button></div>`);
+const q=i=>document.getElementById(i),RL=q('rl');let P=[],I=0,fim=0,ini=0,pausa=0,tm=0,us=-1,sg=-1,rs=0,TV={},mex=false,ac=null,ID=null,acabou=false;
 const som=(f,ms,g)=>{try{const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=f;a.gain.setValueAtTime(g||.25,t);a.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(a);a.connect(ac.destination);o.start(t);o.stop(t+ms/1000)}catch(e){}};
 const vib=x=>{try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 let wl=null;const ecra=on=>{try{if(window.App&&App.ecra)App.ecra(on);else if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{});else if(wl){wl.release();wl=null}}catch(e){}};
@@ -1179,8 +1179,28 @@ const mm=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2
 function junta(bs,de){const o=[];bs.slice(de).forEach((b,i)=>{const ant=i?bs[de+i-1].ps.slice(-1)[0]:null,p0=b.ps[0];
  if(i&&p0.k!='r'&&!(ant&&ant.k=='r'))o.push({k:'m',n:b.nome,v:'A seguir',go:'Começar',b:b.nome});
  if((!i||(!(ant&&ant.k=='r')&&p0.k!='r'))&&p0.k=='w')o.push({k:'z',n:p0.n,s:i?5:10,v:'Prepara-te',b:b.nome});
- const sg=bs[de+i+1];b.ps.forEach((p,y)=>o.push(Object.assign({b:b.nome},p,p.k=='r'&&!p.v&&sg&&y==b.ps.length-1?{v:'Antes do '+sg.nome}:{})))});return o}
-function vai(i,t0){I=i;us=-1;if(I>=P.length)return final();const p=P[I];ini=t0||Date.now();fim=p.s?ini+p.s*1000:0;if(pausa)pausa=Date.now();
+ const sg=bs[de+i+1];b.ps.forEach((p,y)=>o.push(Object.assign({b:b.nome,pk:b.pk},p,p.k=='r'&&!p.v&&sg&&y==b.ps.length-1?{v:'Antes do '+sg.nome}:{})))});return o}
+// Tempo de cada ronda: vai para as notas do exercício (menos nas corridas)
+const rd=p=>{const m=p&&p.k!='r'&&p.k!='z'&&/^Ronda (\d+) de \d+/.exec(p.v||'');return m?+m[1]:p&&p.k=='m'&&p.v=='Contra o tempo'?1:0};
+const igual=(a,b)=>rd(a)&&rd(a)==rd(b)&&a.b==b.b;
+function guarda(p){const n=rd(p);if(!ID||!n||!rs)return;const[w,i,j]=ID.split('-').map(Number);if(DAYS[w][i][2][j].t=='r')return;
+ const k=p.b+'|'+p.pk,L=(TV[k]||(TV[k]=[]));L[n-1]=mm(Math.round((Date.now()-rs)/1000));const tx='Tempos: '+Array.from(L,x=>x||'-').join(' · ');
+ const junta1=v=>/Tempos: [^\n]*/.test(v||'')?v.replace(/Tempos: [^\n]*/,tx):(v?v+'\n':'')+tx;
+ if(p.pk>=0){const o=(S.p||(S.p={}))[ID]||(S.p[ID]={});const c=o[p.pk]||(o[p.pk]={});c.n=junta1(c.n)}else S.l[ID]=junta1(S.l[ID]);mex=true;save();DBW(ID)}
+const passa=t0=>{const p=P[I];let x=I+1;if(rd(p)&&!igual(p,P[x]))guarda(p);vai(x,t0)};
+// Voz: na app usa a voz do telemóvel
+const VK='hyb27_voz';let voz=true,cal=0;try{voz=localStorage.getItem(VK)!='0'}catch(e){}
+const temVoz=()=>!!((window.App&&App.fala)||window.speechSynthesis);
+function fala(t){if(!voz||!t)return;try{if(window.App&&App.fala){App.fala(t);clearTimeout(cal);cal=setTimeout(()=>{try{App.calar()}catch(e){}},1500+t.length*85)}else if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';speechSynthesis.speak(u)}}catch(e){}}
+const dito=t=>t.split('\n').map(x=>x.replace(/\([^)]*\)/g,'').replace(/\s*@.*$/,'').replace(/^\d+×(?=\d)/,'').replace(/\bBBJ\b/g,'burpee broad jumps').replace(/\bDB\s+/g,'').replace(/\bKB\b/g,'kettlebell').replace(/\bMB\b/g,'bola').replace(/(\d+(?:,\d+)?)k\b/g,'$1 quilómetros').replace(/(\d+(?:,\d+)?)m\b/g,'$1 metros').replace(/\bk?cal\b/g,'calorias').replace(/\/(lado|perna|braço)/g,' por $1').replace(/\bZ1\b/g,'fácil').replace(/1\.º lado/,'primeiro lado').replace(/2\.º lado/,'segundo lado').replace(/\bRace\b.*$/,'').replace(/ · /g,', ').trim()).filter(Boolean).join(', ');
+const dura=s=>s<60?s+' segundos':Math.floor(s/60)+(s<120?' minuto':' minutos')+(s%60?' e '+s%60:'');
+function anuncia(i){const p=P[i],a=P[i-1];let u=null;for(let j=i-1;j>=0&&!u;j--)if(P[j].k=='w'||P[j].k=='m')u=P[j];const nv=(/^(Ronda|Volta) \d+ de \d+/.exec(p.v||'')||[])[0],av=(/^(Ronda|Volta) \d+ de \d+/.exec(u&&u.b==p.b&&u.v||'')||[])[0];
+ if(p.k=='z')return fala('Prepara-te. '+dito(p.n));
+ if(p.k=='r'){const x=P[i+1];return fala('Descanso'+(p.s>=45?', '+dura(p.s):'')+(x&&(!u||x.n!=u.n)?'. A seguir, '+dito(x.n):''))}
+ if(p.v=='A seguir')return fala('A seguir, '+dito(p.n));
+ if(p.k=='w'&&p.s<=10)return;if(a&&a.k=='z')return;
+ fala((nv&&nv!=av?nv+'. ':'')+dito(p.n))}
+function vai(i,t0){const ant=P[I],vinha=i==I+1&&!RL.hidden;I=i;us=-1;if(I>=P.length)return final();const p=P[I];ini=t0||Date.now();fim=p.s?ini+p.s*1000:0;if(pausa)pausa=Date.now();if(rd(p)&&!(vinha&&igual(ant,p)))rs=ini;setTimeout(()=>{if(P[I]==p&&!acabou)anuncia(I)},p.k=='m'?60:700);
  if(p.k=='w'){som(1175,650,.35);vib(500)}else if(p.k=='r'){som(440,650,.35);vib([150,100,150])}pinta()}
 // Contagem "Ronda 1/3": nos descansos mostra a ronda que acabou de ser feita
 const ct=p=>p&&p.v&&/\d+ de \d+/.test(p.v)?p.v.replace(/ · o que sobrar.*$/,'').replace(/(\d+) de (\d+)/g,'$1/$2'):'';
@@ -1189,22 +1209,22 @@ const nx=i=>{const p=P[i];return(p.s?mm(p.s)+' ':'')+p.n.split('\n').join(' + ')
 function seg(i){const o=q('rlp');o.textContent='';const x=[];for(let j=i+1;j<P.length&&x.length<2;j++)if(P[j].k!='z')x.push(j);
  const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;o.append(e)};el('small','A seguir');if(!x.length)return el('b','Fim do treino');
  const c=j=>P[j].k!='r'&&cont(j)&&cont(j)!=cont(i)?' · '+cont(j):'';el('b',nx(x[0])+c(x[0]));if(x[1])el('i','Depois: '+nx(x[1])+c(x[1]))}
-function final(){acabou=true;clearInterval(tm);tm=0;ecra(false);RL.className='m';som(880,300);setTimeout(()=>som(1175,700,.35),320);vib([200,100,200,100,400]);
- q('rlb').textContent='';q('rlq').textContent='';q('rle').textContent='Terminado';q('rlh').textContent='✓';q('rln').textContent='';q('rln').className='n';q('rlp').textContent='';q('rlg').textContent=ID?'Marcar treino como feito':'Fechar'}
+function final(){acabou=true;clearInterval(tm);tm=0;ecra(false);RL.className='m';fala('Treino terminado');som(880,300);setTimeout(()=>som(1175,700,.35),320);vib([200,100,200,100,400]);
+ q('rlb').textContent='';q('rlq').textContent='';q('rle').textContent='Terminado';q('rlh').textContent='✓';q('rln').textContent=Object.keys(TV).map(k=>k.split('|')[0]+'\n'+Array.from(TV[k],x=>x||'-').join(' · ')).join('\n');q('rln').className='n l';q('rlp').textContent='';q('rlg').textContent=ID?'Marcar treino como feito':'Fechar'}
 function pinta(){if(acabou)return;const p=P[I],ag=pausa||Date.now(),s=p.s?Math.ceil((fim-ag)/1000):Math.floor((ag-ini)/1000);
  RL.className=p.k;q('rlb').textContent=p.b||'';q('rlq').textContent=cont(I);q('rle').textContent=ct(p)?(/o que sobrar/.test(p.v)?'O que sobrar é descanso':''):p.v||'';const h=mm(s);q('rlh').textContent=h;
  q('rln').textContent=p.n;q('rln').className='n'+(p.n.length>70?' l':'');if(sg!=I||!q('rlp').textContent){sg=I;seg(I)}
  q('rlg').textContent=pausa?'Continuar':p.s?'Pausa':(p.go||'Feito');q('rl2').disabled=q('rl3').disabled=!p.s;q('rl2').style.opacity=q('rl3').style.opacity=p.s?1:.35;return s}
-function tick(){if(pausa||acabou)return;let p=P[I];while(p&&p.s&&Date.now()>=fim){const f=fim;vai(I+1,f);if(acabou)return;p=P[I]}const s=pinta();if(p.s&&s!=us){us=s;if(s<=3&&s>0){som(880,130);vib(60)}}}
-function abre(ps,id){if(!ps.length)return;P=ps;ID=id;sg=-1;pausa=0;acabou=false;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}RL.hidden=false;document.body.style.overflow='hidden';if(location.hash!='#relogio')location.hash='relogio';ecra(true);clearInterval(tm);tm=setInterval(tick,150);vai(0)}
-function fecha(){RL.hidden=true;document.body.style.overflow='';clearInterval(tm);tm=0;ecra(false)}
+function tick(){if(pausa||acabou)return;let p=P[I];while(p&&p.s&&Date.now()>=fim){const f=fim;passa(f);if(acabou)return;p=P[I]}const s=pinta();if(p.s&&s!=us){us=s;if(s<=3&&s>0){som(880,130);vib(60)}}}
+function abre(ps,id){if(!ps.length)return;P=ps;ID=id;sg=-1;I=-1;rs=0;TV={};mex=false;pausa=0;acabou=false;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}RL.hidden=false;document.body.style.overflow='hidden';if(location.hash!='#relogio')location.hash='relogio';ecra(true);clearInterval(tm);tm=setInterval(tick,150);vai(0)}
+function fecha(){RL.hidden=true;document.body.style.overflow='';clearInterval(tm);tm=0;ecra(false);clearTimeout(cal);try{window.App&&App.calar?App.calar():window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(mex){mex=false;R()}}
 const sai=()=>{fecha();if(location.hash=='#relogio')history.back()};
 addEventListener('hashchange',()=>{if(location.hash!='#relogio'&&!RL.hidden)fecha()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!RL.hidden&&!acabou){ecra(true);tick()}});
-q('rlx').onclick=sai;
+q('rlx').onclick=sai;const vb=()=>{q('rlv').hidden=!temVoz();q('rlv').textContent=voz?'Voz: sim':'Voz: não'};vb();q('rlv').onclick=()=>{voz=!voz;try{localStorage.setItem(VK,voz?'1':'0')}catch(e){}vb();if(!voz)try{window.App&&App.calar?App.calar():speechSynthesis.cancel()}catch(e){}};
 q('rl1').onclick=()=>{if(!acabou)vai(Math.max(0,I-1))};q('rl4').onclick=()=>{if(!acabou)vai(I+1)};
 q('rl2').onclick=()=>{if(P[I].s&&!acabou){fim-=1e4;tick();if(!acabou)pinta()}};q('rl3').onclick=()=>{if(P[I].s&&!acabou){fim+=1e4;pinta()}};
-q('rlg').onclick=()=>{if(acabou){if(ID){S.d[ID]=true;save();DBW(ID);R()}sai();return}if(pausa){const d=Date.now()-pausa;ini+=d;if(fim)fim+=d;pausa=0;pinta();return}if(P[I].s){pausa=Date.now();pinta()}else vai(I+1)};
+q('rlg').onclick=()=>{if(acabou){if(ID){S.d[ID]=true;save();DBW(ID);R()}sai();return}if(pausa){const d=Date.now()-pausa;ini+=d;rs+=d;if(fim)fim+=d;pausa=0;pinta();return}if(P[I].s){pausa=Date.now();pinta()}else passa()};
 RL.addEventListener('click',e=>e.stopPropagation());
 
 // Relógio livre
@@ -1222,4 +1242,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798020172-->
+<!--HYBRID-PLANO v1798020446-->
