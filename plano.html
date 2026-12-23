@@ -800,7 +800,7 @@ ALT['Corrida condicionada']=`Mantém a duração e o esforço (RPE 7-8) de cada 
 let S={d:{},l:{}},W0=1,F='all',O={},arm=false,V='ep',BW=[0,1,2,3,4],BN='Janeiro';
 try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
 // Resultados de testes registados pelo Claude: entram uma vez em cada dispositivo e podem ser apagados no separador Testes
-const RES=[['sp5','2026-12-21','60'],['pu5','2026-12-22','27.5'],['sq5','2026-12-23','150']];
+const RES=[['r5','2026-12-20','18:30'],['w2','2026-12-20','7:12'],['sp5','2026-12-21','60'],['pu5','2026-12-22','27.5'],['sq5','2026-12-23','150']];
 (()=>{const T=S.t||(S.t={}),J=S.rs||(S.rs=[]);['dl10','sq10','sp10'].forEach(k=>{delete T[k]});RES.forEach(([k,d,v])=>{const q=k+d;if(J.includes(q))return;J.push(q);const a=T[k]||(T[k]=[]);if(!a.some(e=>e.d==d)){a.push({d,v});a.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}});try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}})();
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -1088,4 +1088,4 @@ addEventListener('hashchange',()=>{if(!location.hash&&V!='ep'){V='ep';R();scroll
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798017252-->
+<!--HYBRID-PLANO v1798017324-->
