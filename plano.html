@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hybrid, época 2027</title>
+<style>
+:root{--bg:#e9eef2;--card:#fff;--fg:#0f1c26;--mu:#55656f;--bd:#cdd7df;--ac:#0b6e99;--f:#b42318;--c:#6d28d9;--r:#0369a1;--b:#15803d;--d:#64748b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171e;--card:#16232d;--fg:#e6edf2;--mu:#93a4b2;--bd:#2a3b48;--ac:#4cc2f0;--f:#ff8a7a;--c:#b69cff;--r:#5cc0f5;--b:#5fd68b;--d:#94a3b8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e171e;--card:#16232d;--fg:#e6edf2;--mu:#93a4b2;--bd:#2a3b48;--ac:#4cc2f0;--f:#ff8a7a;--c:#b69cff;--r:#5cc0f5;--b:#5fd68b;--d:#94a3b8;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:18px;background:var(--bg);color:var(--fg);font:15px/1.45 "Bahnschrift","Segoe UI",system-ui,-apple-system,sans-serif;max-width:1180px;margin-inline:auto}
+h1{font-size:28px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mu);margin:4px 0 12px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+.tot{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.tot small{font-size:14px;color:var(--mu);font-weight:400}
+.bar{height:10px;border-radius:5px;background:var(--bd);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .25s}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tb,.ch{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:6px 12px}
+.tb small{color:var(--mu);margin-left:4px;font-variant-numeric:tabular-nums}
+.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.on small{color:inherit;opacity:.75}
+.wk{font-weight:600;margin:6px 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.day{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px}
+.dh{font-weight:700;margin-bottom:2px}
+.dh span{color:var(--mu);font-weight:400}
+.s{border-left:4px solid var(--k);padding:6px 0 6px 8px;margin-top:8px}
+.s.done .ti{text-decoration:line-through;opacity:.55}
+.t{display:flex;gap:8px;align-items:flex-start}
+.t input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--k);flex:none}
+.ti{border:0;background:none;text-align:left;padding:0;flex:1}
+.ti small{display:block;color:var(--k);font-weight:700;font-size:12px}
+.dt{display:none;margin-top:6px;font-size:13.5px}
+.s.open .dt{display:block}
+.tx{white-space:pre-line;color:var(--mu)}
+.dt input{width:100%;margin-top:8px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.none{color:var(--mu);margin-top:8px}
+.foot{color:var(--mu);font-size:13px;margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.rs{border:1px solid var(--bd);background:none;border-radius:8px;padding:5px 10px}
+.bk{border:1px solid var(--bd);border-radius:8px;padding:6px 8px;margin-top:6px}.bkh{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--k,var(--ac));margin-bottom:2px}.bkl{color:var(--fg);font-size:14px;line-height:1.35}.bkl+.bkl{margin-top:1px}
+.rpe{margin-top:6px;margin-left:6px;padding:4px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg)}
+.alt summary{display:inline-block;cursor:pointer;font-size:12px;font-weight:700;border:1px solid var(--bd);border-radius:999px;padding:3px 10px;list-style:none}.alt summary::-webkit-details-marker{display:none}.alt summary::after{content:' ▾'}.alt[open] summary::after{content:' ▴'}
+.alt{margin-top:8px;padding-top:6px;border-top:1px dashed var(--bd)}
+.alt b{font-size:13px}
+.cg{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+h2{font-size:17px;margin:0 0 4px}
+label{display:block;font-size:13px;color:var(--mu);margin-top:8px}
+label input,label select{display:block;width:100%;margin-top:3px;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.two,.rf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin-top:10px}
+td,th{padding:4px;border-bottom:1px solid var(--bd);text-align:left}
+th{color:var(--mu);font-weight:600}
+.hint{color:var(--mu);font-size:13px;margin-top:8px}
+a{color:var(--ac)}
+.warn{color:var(--f);font-weight:700}
+.ok{color:var(--b);font-weight:700}
+.pz{color:var(--ac);font-weight:600}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1>Época 2027</h1><div class="sub">Escolhe um bloco na Época 2027 para abrir as semanas. Toca num treino para ver os detalhes.</div></div>
+  <div class="tot" id="tot"></div>
+</div>
+<div class="bar"><i id="pb"></i></div>
+<div class="row" id="modes"></div>
+<div id="calv" hidden>
+<div class="row"><button class="tb" data-v="ep">← Época 2027</button><b id="bt" style="align-self:center"></b></div><div id="pend" class="row" style="font-size:.85em;align-items:center;gap:6px;flex-wrap:wrap"></div>
+<div class="row" id="tabs"></div>
+<div class="row" id="chips"></div>
+<div class="wk" id="wk"></div>
+<div class="hint" id="miss"></div>
+<div class="g" id="grid"></div>
+</div>
+<div id="testv" hidden></div>
+<div id="distv" hidden></div>
+<div id="tapv" hidden></div>
+<div id="prv" hidden></div>
+<div id="epv" hidden></div>
+<div id="calcv" hidden>
+<p class="sub">Feitas a partir da <a href="https://rmhybridkettclub.lovable.app/" target="_blank" rel="noopener noreferrer">calculadora RM, Pace e Equivalências</a>, que também podes abrir diretamente.</p>
+<div class="g cg">
+<section class="day"><h2>RM</h2>
+<label>1RM (kg)<input id="rm" inputmode="decimal" placeholder="ex.: 120"></label>
+<label>Ou peso (kg) e repetições<span class="two"><input id="rw" inputmode="decimal" placeholder="kg"><input id="rr" inputmode="numeric" placeholder="reps"></span></label>
+<div id="rmo"></div></section>
+<section class="day"><h2>Paces</h2>
+<label>Base do teste<select id="pm"><option value="r">Corrida, 5 km</option><option value="w">Remo, 2 000 m</option><option value="s">SkiErg, 2 000 m</option></select></label>
+<label><span id="pbl">O teu tempo aos 5 km</span><input id="pbt" placeholder="mm:ss (vazio usa o separador Testes)"></label>
+<label>Ajustes em segundos, separados por vírgula<input id="pa" value="-10, -5, +10, +20/25, +45" placeholder="5k-10, 5k+12, 5k+20/25"></label>
+<div style="margin-top:14px;font-weight:700">Resultado</div><div id="pto"></div></section>
+<section class="day"><h2>Equivalências sem correr</h2>
+<label>Origem<select id="eo"><option value="r">Corrida</option><option value="w">Remo</option><option value="s">SkiErg</option><option value="b">Echo Bike</option></select></label>
+<label><span id="edl">Distância (m)</span><input id="ed" inputmode="decimal" value="1000"></label>
+<div class="hint">Valores de referência ao mesmo esforço. Os atuais são exemplos: troca pelos teus.</div>
+<div class="rf"><label>Corrida (min/km)<input id="e1" value="5:00"></label><label>Remo (min/500 m)<input id="e2" value="2:00"></label><label>Remo (cal/h)<input id="e3" value="1000"></label><label>SkiErg (min/500 m)<input id="e4" value="2:00"></label><label>SkiErg (cal/h)<input id="e5" value="1000"></label><label>Echo Bike (cal/h)<input id="e6" value="720"></label></div>
+<div id="eqo"></div>
+<div class="hint">Equivalência por duração, não por gasto energético. As calorias são as do monitor.</div></section>
+</div></div>
+<div class="foot"><span>Pesos “Race” são os pesos Pro. Os registos ficam guardados nesta app.</span><button class="rs" id="exp">Enviar registos</button><button class="rs" id="imp">Repor registos</button><button class="rs" id="rs">Limpar registos</button></div>
+<div id="impv" class="day" hidden style="margin-top:10px"><label>Cola aqui o texto que guardaste com "Enviar registos"<textarea class="nt" id="impt" rows="4"></textarea></label><button class="tb" id="impb" style="margin-top:8px">Substituir os registos desta app</button><div class="hint" id="impm"></div></div>
+<script>
+const D=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],K='hyb27';
+const T={f:['Força','--f'],c:['Conditioning','--c'],r:['Corrida','--r'],b:['Bike','--b'],d:['Descanso','--d']};
+const M=['Arranque, 1 a 3 de janeiro: 1 jan descanso, sábado corrida condicionada, domingo bike longa','Semana 1, introdução, corrida ~18 km (só terça e sábado)','Semana 2, mais volume, corrida ~18 km + bike','Semana 3, semana de prova: Liga Híbrida Andalucía a 23 jan','Semana 4, carga: o pico que a prova de 23 jan tirou à semana 3 · corrida ~18 km + bike longa','Semana 5 (fevereiro), velocidade, VO2 e força máxima · sleds pesados passam para quarta','Semana 6, pico de carga do bloco','Semana 7, específico do Vortex Sprint, nada de novo','Semana 8, semana de prova: Hybrid Vortex Sprint a 27 de fevereiro (taper)','Recuperação pós-Vigo (14-20 dez): sem intensidade nem força pesada, corrida ~17 km','Ponte 1 (21-27 dez): semana normal com testes de 5RM, um por dia (seg Strict Press, ter Elevações, qua Box Squat, sex Trap Bar Deadlift, dom Supino) · corrida só à terça e ao sábado, ~18 km','Ponte 2 (28-31 dez): treino normal com as sessões da semana 1 · testes de 2k no SkiErg (seg) e no Remo (qua, à tarde) · corrida só à terça, limiar ~5,5 km'];
+const WL=w=>w==0?'Arranque':w>8?['Recuperação','Ponte 1','Ponte 2'][w-9]:'Semana '+w;
+const FL=[['all','Tudo'],['f','Força'],['c','Conditioning'],['r','Corrida'],['b','Bike']];
+const AL={L:`Mantém a duração, o descanso e o esforço (RPE 7-8) de cada repetição, não a distância. Vê o tempo do teu 1k em Calculadoras.\nEcho Bike: potência de cada bloco, calculada abaixo\nSkiErg e Remo: cada rep ao ritmo limiar, alternando as duas para poupar costas e braços\nA série final (2k ou 2,5k) passa a um bloco contínuo com o mesmo tempo`,V:`Mantém a duração, o descanso e o esforço (RPE 9) de cada repetição.\nEcho Bike: potência de cada bloco, calculada abaixo\nRemo e SkiErg: cada rep a um pace entre o de 2k e o de 5k, alternando as duas`,P:`Troca cada 1k por uma repetição com o mesmo tempo, a ritmo de prova (RPE 7). As estações mantêm-se.\nEcho Bike ou Remo: rep contínua com a duração do teu 1k\nSkiErg: só se a estação seguinte não for de ski\nPerdes a especificidade da corrida, por isso usa só quando não puderes correr`,Z:`Echo Bike: mesma duração da corrida, mais 10-15%\nOu blocos alternados em Z2 (ex.: 20' bike + 20' remo + 20' ski)\nSkiErg e Remo contínuos acima de ~40' cansam braços e costas antes de estimularem a base aeróbia`};
+const ALT={'Corrida limiar':AL.L,'Corrida limiar longa':AL.L,'Corrida VO2':AL.V,'Corrida de ritmo':AL.V,'Corrida de prova':AL.P,'Longo Z2':AL.Z,'Corrida leve':AL.Z,'Corrida fácil':AL.Z};
+function days(w){
+ if(!w)return[['Sex',1,[{t:'b',h:'Bike leve',d:"Z1 30-40' + mobilidade"}]],['Sáb',2,[{t:'r',h:'Corrida fácil',d:'6-8k em Z1-Z2'}]],['Dom',3,[{t:'b',h:'Bike Z2',d:"60-75' em Z2"}]]];
+ const s=[0,4,11,18,25][w],G=a=>a[w-1],n=G([5,6,7,4]),rest={t:'d',h:'Descanso',d:"Mobilidade opcional ou 20-30' de bike Z1"};
+ const L=[
+ [{t:'f',h:"Força superior, ~50'",d:`Aquec. 6': 2' Ski, 10 band pull-aparts, 10 scap push-ups, 5 inchworms\nPrep: 3×5 MB Push Press @ Race\nA) Push Press ${G(['4×3 @ RIR 2','5×3 @ RIR 1-2','5×3 @ RIR 1','3×3 @ RIR 3'])}, rest 2'\nB) Triset, ${G(['3 rondas','3 rondas (+2-5% de carga)','3 rondas (mais carga)','2 rondas'])}: 8 Bench deadstop @ 55-60% + 10 Dips + 20 KB Gorilla Rows @ RPE 8\nC) 8' EMOM: 12,5m Sled Pull só braços @ 50% + 30m Sandbag Bear Hug`},
+  {t:'c',h:"Ergómetros VO2, ~35'",d:`${n}×(45" ON / 30" OFF) SkiErg @ pace 2k${n==4?' +3"':''}\nRest 2'\n${n}×(45" ON / 30" OFF) Remo @ pace 2k${n==4?' +3"':''}\nScore: metros totais\nOpcional: 3× (10+10 Pallof Press ajoelhado + 20 kcal Ski sentado)`}],
+ [{t:'r',h:G(['Corrida limiar','Corrida VO2','Corrida limiar longa','Corrida de ritmo']),d:G([
+  'Cerca de 10k\nBuild-up: 1,5k @ 5k+90" + 1k @ 5k+60"\n3×30" ACE, 60" a caminhar\n4×1k @ 5k+20/25", rest 45"\n2\' extra\n1×2k @ 5k+25/30"\nCooldown 800m fácil',
+  'Cerca de 9k\nBuild-up: 1,5k + 1k\n3×30" ACE\n6×800m @ 5k-5", rest 90"\nCooldown 800m fácil',
+  'Cerca de 11k\nBuild-up: 1,5k + 1k\n3×30" ACE\n5×1k @ 5k+20/25", rest 45"\n2\' extra\n1×2,5k @ 5k+25/30"\nCooldown 800m fácil',
+  'Cerca de 6k\nBuild-up: 1k fácil\n3×30" ACE\n4×800m @ 5k+10", rest 90"\nCooldown 800m fácil'])}],
+ [{t:'f',h:"Pernas e sleds, ~50'",d:`Aquec. 6': 2' Assault Bike, 10 Squat to Stand, 10/lado Cossack Squats\nPrep: 3×4 Box Jumps, descida a passo, rest 90"\nA) Pin Squat: ${G([4,5,5,3])} sets de 3 @ RIR ${G(['1-2','1-2','1','3'])}, rest 10", 5 Box Jumps, rest 3'\nB) Sled Push ${G(['5×12,5m @ 120%','6×12,5m @ 120%','6×12,5m @ 125%','4×12,5m @ 110%'])}, rest 2'\nC) Sandbag Walking Lunges, ${G(['4×20m','4×20m','4×20m','2×20m'])}, a cada 2', @ Race +10-20 kg`},
+  {t:'c',h:"Wall balls e burpees, ~40'",d:`EMOM ${G([12,12,15,9])}': 1) 12 Burpee-to-Bumper, 2) 20-30 Wall Balls, 3) 14 kcal Ski\nRest 3'\n${G([3,3,3,2])} rondas for time, rest 2': ${G([25,30,30,25])} Wall Balls + 15m Burpee Broad Jumps + 500m Remo\nScore: tempo de cada ronda`}],
+ [rest],
+ [{t:'f',h:"Posterior, pull e grip, ~50'",d:`Aquec.: 10 Cat and Camel, 10 Glute Bridges, 5/lado World's Greatest Stretch, 10 Good Mornings\nPrep: 3×3 Trap Bar Jumps @ 20-30% do RM de deadlift + 3×10 Explosive Hip Thrust Switch, rest 90"\nA) RDL explosivo, a cada 2': ${G(['4×5 @ RIR 2-3','5×5 @ RIR 2-3','5×5 @ RIR 2','3×5 leve'])}\nB) 10' EMOM: 2-6 Weighted Chin-Ups @ RIR 2 + 40m Suitcase Carry pesado\nC) Sled Pull ${G(['5×12,5m @ 100%','6×12,5m @ 100%','6×12,5m @ 105%','4×12,5m @ 90%'])}, rest 2'`},
+  {t:'c',h:'Ergómetros e estações, ~30\'',d:`${G([3,4,4,2])} rondas, rest 2-3'\n500m Ski + 25m Sled Push @ ${G(['90%','90%','95%','80%'])} + 500m Remo + 25m Sled Pull @ ${G(['90%','90%','95%','80%'])} + 40m Farmers @ Pro\nScore: tempo de cada ronda`}],
+ [{t:'r',h:'Corrida de prova',d:G([
+  'Cerca de 10k\nAquec. 2k + 3×30" ACE\n2 séries de 3×1k @ 5k+20/30", rest 60", 3\' entre séries\nCooldown 1k\nFinisher opcional: 5 rondas de 25 kcal Ski + 25m Sled Pull @ 90%',
+  'Cerca de 10k\nAquec. 2k + 3×30" ACE\n5× (1k @ 5k+20/30" + 1 estação: Wall Balls, Ski, Sled Push @ 80%, Farmers ou BBJ)\nFinisher opcional igual ao da semana 1',
+  'Cerca de 11k\nAquec. 2k + 3×30" ACE\n2 séries de 4×1k @ 5k+20/30", rest 60", 3\' entre séries\nSe o joelho avisar: 2 séries de 3\nFinisher opcional',
+  'Cerca de 7k\nAquec. 2k\n3×1k @ 5k+20/30", rest 60"\nSem finisher'])}],
+ [G([{t:'r',h:'Longo Z2',d:'11-12k em Z2'},{t:'b',h:'Bike longa Z2',d:"90-100' em Z2"},{t:'b',h:'Bike longa Z2',d:"120' em Z2"},{t:'r',h:'Corrida leve',d:"8k em Z1-Z2, ou 60' de bike"}])]
+ ];
+ return L.map((x,i)=>[D[i],s+i,x]);
+}
+function days2(w){
+ const s=[0,4,11,18,25][w],G=a=>a[w-1];
+ const rest={t:'c',h:G(["Core e recuperação, ~30'","Core e recuperação, ~30'","Core e recuperação, ~30'","Core leve e mobilidade, ~20'"]),d:G([
+`Sem carga nas pernas: o objetivo é recuperar para sexta e sábado
+Aquec.: 10' Echo Bike Z1 (55-60% FTP)
+A) Anti-extensão, 3 voltas, descanso 60": 10 Dead Bugs com elástico + 30" Hollow Hold + 8 Ab Wheel Rollouts ajoelhado (RPE 6-7)
+B) Anti-rotação, 3 voltas, descanso 45": 10/lado Pallof Press meio-ajoelhado + 30"/lado Side Plank
+C) Mobilidade 8': 90/90 de anca, couch stretch, rotações torácicas
+Opcional: +30' bike Z1 a 60-65% FTP`,
+`Aquec.: 10' Echo Bike Z1 (55-60% FTP)
+A) Anti-extensão, 3 voltas, descanso 60": 10 Stir the Pot na fitball + 20" Body Saw + 10 Dead Bugs com halter
+B) Anti-rotação e lateral, 3 voltas, descanso 45": 8/lado Landmine Rainbows leves + 20"/lado Copenhagen Plank (alavanca curta)
+C) Extensores, 2×12 Back Extensions lentas (2" em cima), RPE 6
+Opcional: +30' bike Z1 a 60-65% FTP`,
+`Aquec.: 10' Echo Bike Z1
+A) EMOM 12' (3 voltas): 1) 10 Hanging Knee Raises controlados 2) 30" Side Plank com abdução (esq.) 3) 30" Side Plank com abdução (dir.) 4) 12 Dead Bugs com elástico
+B) Anti-rotação, 3 voltas, descanso 45": 10/lado Half-Kneeling Cable/Band Chop + 10/lado Bird Dog com pausa 2"
+C) Mobilidade 8': anca, tornozelo, torácica
+Opcional: +30' bike Z1 a 60-65% FTP`,
+`Deload: só manutenção
+A) 2 voltas, descanso 60": 10 Dead Bugs + 20"/lado Side Plank + 10/lado Pallof Press
+B) Mobilidade 10' + 20' bike Z1 opcional`])};
+ const L=[
+ [{t:'f',h:G(["Superiores e sled pull, ~50'","Superiores e sled pull, ~50'","Superiores e sled pull, ~50'","Superiores e sled pull (deload), ~45'"]),d:G([
+`Pré-força 5': 2' Remo Z1 + 2' SkiErg Z1 + 10 band pull-aparts + 1×8 Strict Press com a barra vazia
+A) Strict Press emparelhado com Weighted Pull-Ups
+Aproximação, potência nos descansos: 1×5 @ RIR 4 → 3 MB Push Press ao alto, 1×3 @ RIR 3 → 3 MB Push Press ao alto
+Séries, 4 voltas: 4 Strict Press @ RIR 2 → 75" → 4 Weighted Pull-Ups @ RIR 2 → 75"
+B) Supino emparelhado com remada
+Aproximação: 1×5 @ RIR 4
+Séries, 3 voltas: 5 Supino @ RIR 2 → 60" → 8 Remadas com halteres apoiadas no banco @ RIR 2 → 60"
+C) Sled Pull: 4×12,5m @ 110% Race, RPE 8, descanso 2'. Volume baixo: amanhã há séries
+D) Wall balls pesadas, 3 séries, descanso 90": 6 DB Thrusters @ RIR 3 + 10 Wall Balls @ Race +3 kg (12 kg) sem partir. Respiração: expira no lançamento, inspira na receção`,
+`Pré-força 5': 3' Remo Z1 + 10 Down Ups lentos + 1×8 Strict Press com a barra vazia
+A) Strict Press emparelhado com Weighted Pull-Ups
+Aproximação, potência nos descansos: 1×5 @ RIR 4 → 3 MB Push Press ao alto, 1×3 @ RIR 3 → 3 MB Push Press ao alto
+Séries, 4 voltas: 3 Strict Press @ RIR 1-2 (+2,5 kg) → 75" → 3 Weighted Pull-Ups @ RIR 1-2 (+2,5 kg) → 75"
+B) Supino emparelhado com remada
+Aproximação: 1×5 @ RIR 4
+Séries, 4 voltas: 4 Supino @ RIR 2 → 60" → 8 Remadas curvadas com barra @ RIR 2 → 60"
+C) Sled Pull: 4×12,5m @ 115% Race, RPE 8, descanso 2'. Volume baixo: amanhã há séries
+D) Wall balls com fadiga, 3 séries, descanso 90": 10 DB Push Press @ RIR 3 + 15 Wall Balls @ Race sem partir. Respiração: expira no lançamento, inspira na receção`,
+`Pré-força 5': 2' SkiErg Z1 + 2' Remo Z1 + 10 band pull-aparts + 1×8 Strict Press com a barra vazia
+A) Strict Press emparelhado com Weighted Pull-Ups
+Aproximação, potência nos descansos: 1×5 @ RIR 4 → 3 MB Push Press ao alto, 1×3 @ RIR 3 → 3 MB Push Press ao alto, 1×1 @ RIR 2
+Séries, 5 voltas: 2 Strict Press @ RIR 1 → 75" → 2 Weighted Pull-Ups @ RIR 1 → 75"
+B) Supino emparelhado com remada
+Aproximação: 1×5 @ RIR 4
+Séries, 3 voltas: 3 Supino @ RIR 1-2 → 60" → 8 Pendlay Rows @ RIR 2 → 60"
+C) Sled Pull: 4×12,5m @ 120% Race, RPE 8-9, descanso 2'. Volume baixo: amanhã há séries
+D) Wall balls com fadiga, 3 séries, descanso 2': 6/braço Single Arm DB Push Press @ RIR 3 + 20 Wall Balls @ Race sem partir. Respiração: expira no lançamento, inspira na receção`,
+`Pré-força fácil 8': 2k Remo @ 2k+20"
+Potência: 2×8 Medicine Ball Bench Throw @ 9 kg, descanso 90"
+A) Strict + Push Press
+Ativação: 1×8 com a barra vazia
+Aproximação: 1×5 @ 60% 1RM de strict press
+Séries: 3×(5 Strict Press + 5 Push Press @ 65-70% 1RM de strict press), descanso 2'
+B) Super-série, 2 voltas, descanso 90": 8-10 DB Incline Bench Press @ RIR 3 + 8-10 Remada curvada com barra @ RIR 3
+C) Sled Pull: 3×12,5m @ 100% Race, RPE 7, descanso 2'`])},
+  {t:'c',h:G(["Remo e SkiErg VO2, ~35'","Remo e SkiErg VO2, ~35'","Remo e SkiErg VO2, ~35'","Teste 2k SkiErg, ~25'"]),d:G([
+`Aquec. 6': 3' Remo Z1 + 3×20" progressivos, 40" fácil
+A) Remo VO2: 16×(40" ON / 30" OFF) @ pace 2k. Score: metros totais
+Na Echo Bike: os mesmos intervalos a 120% FTP
+Descanso 3'
+Extra (opcional): 3×(10+10 Pallof Press ajoelhado + 20 kcal SkiErg sentado), descanso 60"`,
+`Aquec. 6': 3' Remo Z1 + 3×20" progressivos, 40" fácil
+A) Remo VO2: 10×(45" ON / 30" OFF) @ pace 2k. Score: metros totais
+Descanso 2'
+B) SkiErg: 5×(60" ON / 60" OFF) @ 2k-2". Score: metros de cada intervalo
+Extra core, 2 voltas, descanso 60": 8/lado Single Arm DB Overhead Carry 20m + 10 Hollow Rocks`,
+`Aquec. 6': 3' Remo Z1 + 3×20" progressivos, 40" fácil
+A) Remo: 5×(60" ON / 45" OFF) @ 2k+2"
+Descanso 2' extra
+B) Remo: 5×(60" ON / 60" OFF) @ 2k-2". Score: metros de cada intervalo
+Extra core, 2 voltas, descanso 60": 10 Renegade Rows com halteres leves + 20" L-sit apoiado`,
+`TESTE · regista o resultado no separador Testes
+Aquec.: 3' SkiErg fácil + 5×(20" a ritmo de prova / 40" fácil) + mobilidade de ombro e dorsal, 2' de pausa
+A) TESTE 2 000 m SkiErg: damper 4-5, esforço máximo, usar a anca. Regista tempo, FC e RPE
+B) 5' Echo Bike Z1 de retorno à calma`])}],
+ [{t:'r',h:G(['Corrida limiar','Corrida limiar','Corrida VO2','Corrida de ritmo']),d:G([
+`A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+75", 1k @ 5k+60", 500m @ 5k+45"
+B) Preparação de velocidade: 3×30" ACE (aceleração progressiva), 60" a andar
+C) 5×1k @ 5k+20/25", descanso 60" (a 1.ª @ 5k+10/15")
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 800m fácil
+Total ~9,5k`,
+`A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+75", 1k @ 5k+60", 500m @ 5k+45"
+B) 3×30" ACE, 60" a andar
+C) 4×5' @ 5k+20", descanso 60" (a 1.ª @ 5k+10"). Score: distância de cada intervalo
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 800m fácil
+Total ~9k`,
+`A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+75", 1k @ 5k+60", 500m @ 5k+45"
+B) 3×30" ACE, 60" a andar
+C1) 5×200m @ 5k-30", descanso 60"
+C2) 10×200m @ 5k, descanso 15". Score: tempo de cada 200m
+C3) 1×2,5k @ 5k+20"
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 800m fácil
+Total ~10k`,
+`A) Build-up: 1k @ 5k+90", 1k @ 5k+60"
+B) 3×30" ACE, 60" a andar
+C) 6×400m @ 5k-10", descanso 75", depois 2' e 1×1,5k @ 5k+20"
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 800m fácil
+Total ~7k`])}],
+ [{t:'f',h:G(["Pernas, ~50'","Pernas, ~50'","Pernas, ~50'","Pernas e teste 10RM (deload), ~45'"]),d:G([
+`Aquec. 5': 3' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats + 1×8 Box Squat com a barra vazia
+A) Box Squat emparelhado com isometria de gémeo (caixa um pouco acima dos 90°, sempre à mesma altura)
+Aproximação, potência nos descansos: 1×5 @ RIR 4 → 10 contactos de Pogo Hops e 2 Box Jumps, 1×3 @ RIR 3 → 10 contactos de Pogo Hops e 2 Box Jumps
+Séries, 4 voltas: 4 Box Squat @ RIR 2 → 75" → 30"/perna Calf Raise isométrico com halter pesado → 60"
+B) Bulgarian Split Squat com halteres: 3×6/perna @ RIR 2, descanso 60" entre séries
+C) Sandbag Walking Lunges a cada 2' × 3: 20m @ Race +10 kg, técnica de prova (tronco direito, joelho de trás a tocar)
+D) Isométricos, 2 voltas, descanso 45": 4×5" Isometria de sled pull + 20"/lado Copenhagen Plank`,
+`Aquec. 5': 3' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats + 1×8 Box Squat com a barra vazia
+A) Box Squat emparelhado com isometria de gémeo
+Aproximação, potência nos descansos: 1×5 @ RIR 4 → 10 contactos de Lateral Pogo Jumps e 2 Box Jumps, 1×3 @ RIR 3 → 10 contactos de Lateral Pogo Jumps e 2 Box Jumps
+Séries, 4 voltas: 3 Box Squat @ RIR 1-2 (+5 kg) → 75" → 30"/perna Calf Raise isométrico com halter pesado → 60"
+B) Lateral Lunge com halteres: 3×6/lado @ RIR 2, descanso 60"
+C) Sandbag Walking Lunges a cada 2' × 3: 20m @ Race +10-15 kg
+D) Isométricos, 2 voltas, descanso 45": 4×5" Isometria de sled pull + 20"/lado Copenhagen Plank`,
+`Aquec. 5': 3' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats + 1×8 Box Squat com a barra vazia
+A) Box Squat emparelhado com isometria de gémeo
+Aproximação, potência nos descansos: 1×5 @ RIR 4 → 10 contactos de Pogo Hops e 2 Box Jumps, 1×3 @ RIR 3 → 10 contactos de Pogo Hops e 2 Box Jumps, 1×1 @ RIR 2
+Séries, 5 voltas: 2 Box Squat @ RIR 1 → 75" → 30"/perna Calf Raise isométrico com halter pesado → 60"
+B) Step-Up pesado com halteres (caixa à altura do joelho): 3×6/perna @ RIR 2, descanso 60"
+C) Sandbag Walking Lunges a cada 2' × 3: 20m @ Race +15 kg
+D) Isométricos, 3 voltas, descanso 45": 4×5" Isometria de sled pull + 20"/lado Copenhagen Plank`,
+`Aquec.: 3' Echo Bike Z1, 10 Goblet Squats leves, 10/perna Leg Swings
+Potência: 3×5 Box Jumps (descer a passo, reset completo), descanso 90"
+A) TESTE Deadlift 10RM (trap bar, por causa da hérnia) · regista em Testes
+Aquec.: 5' bike + glute bridges + 2-3 séries de 6-10 reps a 20-45% da carga estimada
+Teste: carga mais pesada para 10 reps limpas, máximo 4 tentativas, 3' entre elas. Para ao primeiro sinal de técnica a falhar
+B) Hip Thrust com barra: 2×10 @ RIR 4, descanso 2'
+C) Isométricos, 2 voltas, descanso 60": 30" Wall Sit + 30"/lado Copenhagen Plank`])},
+  {t:'c',h:G(["Wall balls, BBJ, remo e farmers, ~40'","Wall balls, burpees, remo e farmers, ~40'","Wall balls, BBJ e farmers, ~40'","Wall balls, BBJ e remo (deload), ~30'"]),d:G([
+`Aquec. 5': 2' bike, 10 air squats, 5 burpees lentos, 10 Wall Balls leves
+A) EMOM 12' (Score: total de Wall Balls): 1) 40" de BBJ 2) 30-40" de Wall Balls @ Race
+Descanso 3'
+B) 3 rondas, descanso 90": 500m Remo @ 2k+8" + 50m Farmers @ Race + 10 DB Snatch alternados @ 22,5 kg. Score: tempo de cada ronda`,
+`Aquec. 5': 2' bike, 10 air squats, 5 burpees lentos, 10 Wall Balls leves
+A) EMOM 12' (Score: total de Wall Balls): 1) 12 Burpees-to-Bumper 2) 20-30 Wall Balls @ Race +3 kg (12 kg) 3) 10 Box Step-Overs com halteres 2×15 kg (step, não salto: poupa o joelho)
+Descanso 3'
+B) 3 rondas, descanso 90": 500m Remo @ 2k+8" + 50m Farmers @ Race + 15 KB Swings americanos @ 24 kg. Score: tempo de cada ronda`,
+`Aquec. 5': 2' bike, 10 air squats, 5 burpees lentos, 10 Wall Balls leves
+A) A cada 3:30 × 5: 25 Wall Balls @ Race (respiração: expira no lançamento) + 15m BBJ + 250m Remo @ 2k+5". Score: tempo de cada ronda; o resto da janela é o descanso
+Descanso 3'
+B) 3 rondas, descanso 90": 75m Farmers @ Race + 10 Burpee Box Jump Overs (ou step-over) + 8 DB Snatch alternados @ 22,5 kg`,
+`Aquec. 5': 2' bike, 10 air squats, 10 Wall Balls leves
+A) EMOM 9': 1) 30" de BBJ 2) 30" de Wall Balls @ Race 3) descanso
+Descanso 3'
+B) 2 rondas, descanso 90": 500m Remo @ 2k+10" + 50m Farmers @ Race + 10 KB Swings russos`])}],
+ [rest],
+ [{t:'f',h:G(["Posterior, grip e sled push, ~50'","Posterior, grip e sled push, ~50'","Posterior, grip e sled push, ~50'","Posterior e sled push (deload), ~45'"]),d:G([
+`Aquec. 5', 1 volta: 10 Cat and Camel + 10 Glute Bridges + 5/lado World's Greatest Stretch + 10 Good Mornings com PVC
+A) Trap Bar Deadlift emparelhado com Suitcase Carry
+Aproximação: 1×8 leve, 1×5 @ RIR 4
+Séries, 4 voltas: 4 Trap Bar Deadlift @ RIR 3 (subida rápida, sem ênfase excêntrica) → 75" → 40m Suitcase Carry pesado (20m por braço) → 60"
+B) 3 voltas, descanso 90": 10 KB Swings russos + 50m Farmers @ Race +5 kg
+C) Sled Push: 5×12,5m @ 115-120% Race, RPE 8, descanso 2'
+Moderado de propósito: amanhã é corrida condicionada`,
+`Aquec. 5', 1 volta: 10 Cat and Camel + 10 Glute Bridges + 5/lado World's Greatest Stretch + 10 Good Mornings com PVC
+A) Trap Bar Deadlift emparelhado com Suitcase Carry
+Aproximação: 1×8 leve, 1×5 @ RIR 4
+Séries, 4 voltas: 3 Trap Bar Deadlift @ RIR 3 (+5-10 kg) → 75" → 40m Suitcase Carry pesado (20m por braço) → 60"
+B) 3 voltas, descanso 90": 5 Dead Stop KB Swings @ 24-32 kg + 30" Plate Pinch Hold (2×15 kg)
+C) Sled Push: 4×25m @ 110% Race, descanso 2'
+Amanhã é sábado`,
+`Aquec. 5', 1 volta: 5/lado Hip Airplanes + 10/perna Glute Bridge Marches + 5/lado Inchworms com rotação + 10 band pull-aparts
+A) Trap Bar Deadlift emparelhado com Suitcase Carry
+Aproximação, potência nos descansos: 1×8 leve → 3 Broad Jumps, 1×5 @ RIR 4 → 3 Broad Jumps, 1×2 @ RIR 3
+Séries, 5 voltas: 2 Trap Bar Deadlift @ RIR 2-3 → 75" → 40m Suitcase Carry pesado (20m por braço) → 60"
+B) 3 voltas, descanso 90": 8 DB Snatch alternados @ 22,5 kg + 75m Farmers @ Race +10 kg
+C) Sled Push pesado: 5×12,5m @ 120-125% Race, RPE 8-9, descanso 2'
+Amanhã é sábado`,
+`Aquec., 1 volta: 3' bike fácil, 10 Good Mornings com PVC, 10 band pull-aparts
+Potência: 2×(10 KB Swings russos, descanso 60", 5 broad jumps), descanso 90"
+A) B-stance RDL com halteres: 3×8/lado @ RIR 4, descanso 2' (o deadlift foi testado na quarta)
+B) Single Leg Landmine RDL: 3×8/perna @ RIR 3, descanso 30" entre pernas e 90" entre séries
+C) Sled Push: 3×25m @ 80% Race, RPE 7, descanso 2'`])},
+  {t:'c',h:"Sled push endurance, ~30'",d:G([
+`Aquec. 3' Echo Bike Z1
+3 rondas, descanso 1-2' (Score: tempo de cada ronda): 2' Echo Bike @ 95% FTP + 24 Cyclist Goblet Squats @ 24 kg + 12,5m Reverse Drag @ 75% do sled push + 25m Sled Push @ 75% Race + 1' Echo Bike @ 105% FTP
+RPE 6-7; RPE 8-9 no sled push e no último minuto de bike`,
+`Aquec. 3' Echo Bike Z1
+2 rondas, descanso 2' (Score: tempo de cada ronda): 90" Echo Bike @ 105% FTP + 25m Sled Push @ 90% Race + 10 DB Hang Clean & Jerk alternados @ 22,5 kg + 2' Echo Bike @ 95% FTP + 25m Reverse Drag @ 80% do sled push`,
+`Aquec. 3' Echo Bike Z1
+2 rondas, descanso 2-3' (Score: tempo de cada ronda): 3' Echo Bike @ 90% FTP + 25m Reverse Drag @ 85% do sled push + 25m Sled Push @ 85% Race + 2' Echo Bike @ 95% FTP + 25m Sled Push @ 95% Race
+Empurra forte nesta sessão`,
+`Aquec. 3' Echo Bike Z1
+2 rondas a RPE 6, descanso 2': 2' Echo Bike @ 85% FTP + 12,5m Reverse Drag @ 70% do sled push + 25m Sled Push @ 75% Race + 20m Bear Crawl`])}],
+ [{t:'r',h:'Corrida condicionada',d:G([
+`Formato contínuo (corrida, estação, corrida, estação): ritmo de prova, RPE 7
+Aquec.: 2k fácil + 1k SkiErg Z1 + 10' de preparação específica dos movimentos
+4×10' AMRAP, descanso 2' entre AMRAPs, a alternar A-B-A-B (Score: metros no AMRAP de cada série)
+A) 1k @ 5k+15/20" + 50m Sled Pull @ Race + 500m @ 5k+20" + BBJ até ao fim dos 10'
+B) 1k @ 5k+15/20" + 25m Sled Push @ Race + 500m @ 5k+20" + Sandbag Lunges @ Race até ao fim dos 10'
+Arref.: 1k fácil
+Total ~9k de corrida`,
+`Formato com descanso (corrida, estação, corrida, descanso): paces mais rápidos, RPE 8
+Aquec.: 4-3-2-1' a alternar Echo Bike e Remo, depois 3×20" progressivos
+Bloco 1 (Score: tempo total sem os descansos):
+1000m @ 5k+5" + 600m SkiErg @ 2k+8" + 500m @ 5k+20", descanso 90"
+1000m @ 5k+5" + 600m SkiErg @ 2k+5" + 500m @ 5k+20"
+Descanso 3'
+Bloco 2:
+800m @ 5k+10" + 25m Sled Pull @ Race + 800m @ 5k+20", descanso 2'
+800m @ 5k+10" + 25m Sled Pull @ Race + 800m @ 5k+20"
+Descanso 3'
+Bloco 3: 3×30 Wall Balls @ Race, descanso 30-45"
+Arref.: 800m fácil
+Total ~8,5k de corrida`,
+`Formato contínuo (corrida, estação, corrida, estação): ritmo de prova, RPE 7-8
+Aquec.: 2k fácil + 1k Remo Z1 + 10' de preparação específica dos movimentos
+4×11' AMRAP, descanso 2', a alternar A-B-A-B (Score: metros de BBJ em A, Wall Balls em B)
+A) 1,1k @ 5k+15" + 50m Sled Pull @ 100% Race + 200m @ 5k+20" + BBJ até ao fim dos 11'
+B) 1k @ 5k+20" + 75m Sandbag Lunges @ Race + 200m @ 5k+20" + Wall Balls até ao fim dos 11'
+Descanso 2', depois finisher For Time: 500m Remo + 500m SkiErg + 250m Remo + 250m SkiErg
+Total ~8k de corrida`,
+`TESTE + corrida condicionada leve (deload, sem sleds)
+Aquec.: 2k fácil + 5' de ativação + 3×10 Wall Balls a subir
+A) TESTE 150 Wall Balls for time (9 kg, alvo de 3 m) · regista tempo e quantas vezes partiste
+Descanso 5'
+B) Formato com descanso, RPE 6-7: 2×(800m @ 5k+15" + 400m SkiErg @ 2k+8" + 400m @ 5k+20"), descanso 2'
+Arref.: 800m fácil
+Total ~6k de corrida`])}],
+ [G([{t:'r',h:'Longo Z2',d:"8k em Z2 (RPE 3-4, conversa fácil), sem intensidade\nDepois: 30' de bike Z2 (60-65% FTP)\nSemana 1 fica em ~25 km de corrida: o arranque leve só teve uma corrida"},{t:'b',h:'Bike longa Z2',d:"90-100' a 60-70% FTP, cadência 85+ RPM"},{t:'r',h:'Longo Z2',d:'11k em Z2 (RPE 3-4, conversa fácil), sem intensidade'},{t:'b',h:'Bike longa Z2',d:"60-75' a 60-65% FTP"}])]
+ ];
+ return L.map((x,i)=>[D[i],s+i,x]);
+}
+function days3(w){
+ const s=[0,0,0,0,0,32,39,46,53][w],G=a=>a[w-5];
+ const core=G([`Sem carga nas pernas: o objetivo é recuperar para sexta e sábado
+Aquec.: 10' Echo Bike Z1 (55-60% FTP)
+A) Anti-extensão, 3 voltas, descanso 60": 10 Dead Bugs com halter + 30" Hollow Hold + 8 Ab Wheel Rollouts ajoelhado
+B) Anti-rotação, 3 voltas, descanso 45": 10/lado Pallof Press meio-ajoelhado + 30"/lado Side Plank com abdução
+C) Mobilidade 8': 90/90 de anca, couch stretch, knee to wall
+Opcional: +30' bike Z1 a 60-65% FTP`,
+`Aquec.: 10' Echo Bike Z1 (55-60% FTP)
+A) EMOM 12' (3 voltas): 1) 10 Hanging Knee Raises 2) 30" Suitcase Hold pesado (esq.) 3) 30" Suitcase Hold pesado (dir.) 4) 12 Dead Bugs com elástico
+B) Extensores, 2×12 Back Extensions lentas (2" em cima), RPE 6
+C) Mobilidade 8': anca, tornozelo, torácica
+Opcional: +30' bike Z1 a 60-65% FTP`,
+`Aquec.: 10' Echo Bike Z1 (55-60% FTP)
+A) Anti-extensão, 3 voltas, descanso 60": 10 Stir the Pot na fitball + 20" Body Saw + 10 Dead Bugs com halter
+B) Anti-rotação, 3 voltas, descanso 45": 8/lado Landmine Rainbows leves + 30"/lado Side Plank
+C) Mobilidade 8'
+Opcional: +30' bike Z1 a 60-65% FTP`,
+`Semana de prova: descanso total
+Opcional: 10' de mobilidade. Hidratação, sono, hidratos ao jantar`]);
+ const OH=G(['C) Wall balls pesadas, 3 séries, descanso 90": 8 DB Push Press @ RIR 3 + 10 Wall Balls @ Race +3 kg (12 kg) sem partir. Respiração: expira no lançamento, inspira na receção','D) Wall balls pesadas, 2 séries, descanso 90": 8 DB Push Press @ RIR 3 + 10 Wall Balls @ Race +3 kg (12 kg). Só 2 séries: quarta e sábado já têm muitas wall balls. Respiração: expira no lançamento, inspira na receção','C) Wall balls com fadiga, 3 séries, descanso 2\': 8 DB Push Press @ RIR 3 + 15-20 Wall Balls @ Race sem partir. Respiração: expira no lançamento, inspira na receção','']);
+ const L=[
+ [{t:'f',h:G(["Superiores, ~50'","Superiores, ~50'","Superiores, ~50'","Superiores e wall balls (semana de prova), ~35'"]),d:G([
+`Pré-força 5': 2' SkiErg Z1 + 2' Remo Z1 + 10 band pull-aparts + 1×8 Push Press com a barra vazia
+A) Push Press em contraste
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries: 4×(3 Push Press @ RIR 2, 20" de pausa, 5 Medicine Ball Push Press o mais alto possível), descanso 2'30"
+B) Supino em contraste
+Aproximação: 1×5 @ RIR 4
+Séries: 3×(3 Supino @ RIR 2, 20" de pausa, 5 MB Chest Throws contra a parede), descanso 2'
+C) Pull-Ups em contraste: 3×(3 Weighted Pull-Ups @ RIR 2, 30" de pausa, 8 Ring Rows explosivos), descanso 90"
+D) Sled Pull mão sobre mão: 4×12,5m @ 50-60% Race, descanso 60"
+Sem wall balls: a quarta à tarde e o sábado já as têm`,
+`Pré-força 5': 3' Remo Z1 + 10 Down Ups lentos + 1×8 Push Press com a barra vazia
+A) Push Press em contraste
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries: 5×(2 Push Press @ RIR 1-2 (+2,5 kg), 20" de pausa, 4 Medicine Ball Push Press o mais alto possível), descanso 2'30"
+B) Supino em contraste
+Aproximação: 1×5 @ RIR 4
+Séries: 4×(2 Supino @ RIR 1-2, 20" de pausa, 5 MB Chest Throws contra a parede), descanso 2'
+C) Pull-Ups em contraste: 3×(3 Weighted Pull-Ups @ RIR 1-2, 30" de pausa, 8 Ring Rows explosivos), descanso 90"
+D) Sled Pull mão sobre mão: 4×12,5m @ 60% Race, descanso 60"
+Sem wall balls: a quarta à tarde e o sábado já as têm`,
+`Pré-força 5': 2' SkiErg Z1 + 2' Remo Z1 + 10 band pull-aparts + 1×8 Push Press com a barra vazia
+A) Push Press em contraste
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries: 4×(2 Push Press @ RIR 1, 20" de pausa, 3 Medicine Ball Push Press o mais alto possível), descanso 2'30"
+B) Supino em contraste
+Aproximação: 1×5 @ RIR 4
+Séries: 3×(2 Supino @ RIR 1, 20" de pausa, 4 MB Chest Throws contra a parede), descanso 2'
+C) Pull-Ups em contraste: 3×(2 Weighted Pull-Ups @ RIR 1, 30" de pausa, 6 Ring Rows explosivos), descanso 90"
+D) Sled Pull mão sobre mão: 4×12,5m @ 60% Race, descanso 60"
+Sem wall balls: a quarta à tarde e o sábado já as têm`,
+`Semana de prova: metade do volume, a mesma intensidade. Sem potência nem saltos: o impacto da semana é só a corrida
+Pré-força fácil 6': 3' Remo Z1 + 10 band pull-aparts
+A) Push Press
+Ativação: 1×8 com a barra vazia
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries: 3×2 @ RIR 2, a carga das últimas semanas, descanso 2'30"
+B) 3×3 Weighted Pull-Ups @ RIR 2, descanso 2'
+C) Wall Balls @ Race: 2×15 sem partir, rápidas, descanso 2'
+Sem sleds: o sábado é que conta`])},
+  {t:'c',h:G(["SkiErg e remo VO2, ~35'","Remo e SkiErg VO2, ~35'","Remo limiar, ~30'","SkiErg e remo curto (semana de prova), ~25'"]),d:G([
+`Aquec. 6': 3' SkiErg Z1 + 3×20" progressivos
+A) SkiErg: 8×(60" ON @ 2k-2" Ski / 60" OFF). Score: metros de cada intervalo
+Descanso 3'
+B) Remo: 4×500m @ pace 2k Remo, descanso 90"
+Extra core, 2 voltas, descanso 60": 8/lado Single Arm DB Overhead Carry 20m + 10 Hollow Rocks`,
+`Aquec. 6': 3' Remo Z1 + 3×20" progressivos
+A) Remo: 6×(2' ON @ 2k+2" Remo / 1' OFF). Score: metros de cada intervalo
+Descanso 3'
+B) SkiErg: 6×(30" ON / 30" OFF) @ 2k-4" Ski
+Extra core, 2 voltas, descanso 60": 10 Renegade Rows leves + 20" L-sit apoiado`,
+`Aquec. 6': 3' Remo Z1 + 3×20" progressivos
+A) Remo: 4×(4' ON @ 2k+4" Remo / 2' OFF). Score: metros de cada intervalo
+B) 5' Echo Bike Z1`,
+`Aquec. 6': 3' SkiErg Z1 + 3×20" progressivos
+A) SkiErg: 4×(60" ON @ 2k-2" Ski / 90" OFF). Score: metros de cada intervalo
+Descanso 3'
+B) Remo: 3×250m @ 2k-3" Remo, descanso 90"
+C) 5' Echo Bike Z1. Acabar fresco`])}],
+ [{t:'r',h:G(['Corrida VO2','Corrida VO2','Corrida de ritmo','Corrida de ritmo (semana de prova)']),d:G([
+`A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+75", 1k @ 5k+60", 500m @ 5k+45"
+B) Preparação de velocidade: 3×30" ACE (aceleração progressiva), 60" a andar
+C) 6×600m @ 5k-5", descanso 2' a andar. Score: tempo de cada 600m
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 800m fácil
+Total ~8,5k`,
+`A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+75", 1k @ 5k+60", 500m @ 5k+45"
+B) 3×30" ACE, 60" a andar
+C) 5×800m @ 5k, descanso 2'. Score: tempo de cada 800m
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 800m fácil
+Total ~9k`,
+`A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+75", 1k @ 5k+60"
+B) 3×30" ACE, 60" a andar
+C) 3 blocos de 3×400m @ 5k-10", descanso 60" entre 400s e 3' entre blocos (o ritmo do Vortex Sprint)
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 800m fácil
+Total ~8k`,
+`A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+60"
+B) 3×30" ACE, 60" a andar
+C) 2 blocos de 3×400m @ 5k-10", descanso 60" entre 400s e 3' entre blocos (o ritmo do Vortex Sprint)
+D) 2×200m @ 5k-15", descanso 2'
+Cadência alta, passada curta: protege o joelho
+E) Arrefecimento: 800m fácil
+Total ~6,5k. Acabar com vontade de fazer mais`])}],
+ [{t:'f',h:G(["Pernas e sled pull, ~55'","Pernas e sled pull, ~55'","Pernas e sled pull, ~50'","Pernas (semana de prova), ~35'"]),d:G([
+`Aquec. 5': 3' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats + 1×8 Box Squat com a barra vazia
+A) Box Squat em contraste (caixa um pouco acima dos 90°, sempre à mesma altura)
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries: 4×(3 Box Squat @ RIR 2, 10" de pausa, 3 Box Jumps máximos), descanso 2'30"
+B) Sled Pull: 4×12,5m @ 110% Race, RPE 8, descanso 2'
+C) Front Rack Walking Lunges em contraste: 3×(20m @ Race +10 kg, 20" de pausa, 8 Split Squat Jumps alternados), descanso 90"
+D) Isométricos, 2 voltas, descanso 45": 4×5" Isometria de sled pull + 30"/perna Calf Raise isométrico`,
+`Aquec. 5': 3' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats + 1×8 Box Squat com a barra vazia
+A) Box Squat em contraste
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries: 4×(2 Box Squat @ RIR 1-2 (+5 kg), 10" de pausa, 3 Box Jumps máximos), descanso 2'30"
+B) Sled Pull: 5×12,5m @ 115-120% Race, RPE 8-9, descanso 2'
+C) Front Rack Walking Lunges em contraste: 3×(20m @ Race +10 kg, 20" de pausa, 8 Split Squat Jumps alternados), descanso 90"
+D) Isométricos, 2 voltas, descanso 45": 4×5" Isometria de sled pull + 30"/perna Calf Raise isométrico`,
+`Aquec. 5': 3' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats + 1×8 Box Squat com a barra vazia
+A) Box Squat em contraste
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries: 3×(2 Box Squat @ RIR 1, 10" de pausa, 3 Box Jumps máximos), descanso 2'30"
+B) Sled Pull: 4×12,5m @ 120% Race, RPE 8-9, descanso 2'
+C) Front Rack Walking Lunges em contraste: 2×(20m @ Race +10 kg, 20" de pausa, 8 Split Squat Jumps alternados), descanso 90"
+D) Isométricos, 2 voltas, descanso 45": 4×5" Isometria de sled pull + 20"/lado Copenhagen Plank`,
+`Aquec.: 5' Echo Bike Z1, 10 Squat to Stand, 10/lado Cossack Squats
+A) Box Squat
+Ativação: 1×8 com a barra vazia
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries: 3×2 @ RIR 2, a carga das últimas semanas, descanso 2'30"
+B) 2×30"/perna Calf Raise isométrico. Sem saltos, pogos, lunges nem sled pull: o impacto da semana fica só para a corrida`])},
+  {t:'c',h:G(["Wall balls, burpees e carries, ~35'","Wall balls e BBJ, ~35'","Estações do Vortex, ~30'","Estações do Vortex a ritmo de prova, ~25'"]),d:G([
+`Aquec. 5': 2' bike, 10 air squats, 5 burpees lentos, 10 Wall Balls leves
+A) EMOM 12' (Score: total de Wall Balls): 1) 15 Wall Balls @ Race +3 kg (12 kg) 2) 12 Burpees-to-Bumper 3) 14 kcal Echo Bike
+Descanso 3'
+B) 3 rondas, descanso 90": 50m Farmers @ Race + 12 DB Snatch alternados @ 22,5 kg`,
+`Aquec. 5': 2' bike, 10 air squats, 10 Wall Balls leves
+A) A cada 3' × 5: 30 Wall Balls @ Race (objetivo: sem partir) + 20m BBJ. Score: tempo de cada ronda
+Descanso 3'
+B) 2×100m Farmers @ Race, descanso 2'`,
+`Aquec. 5': 2' bike, 10 air squats, 10 Wall Balls leves
+A) 3 rondas, descanso 2': 25 Wall Balls @ peso Open + 40m BBJ + 250m Remo @ pace 2k Remo. Score: tempo de cada ronda
+B) 50m Sandbag Lunges @ peso Open, técnica de prova (respiração fixa)`,
+`Aquec. 5': 2' bike, 10 air squats, 10 Wall Balls leves
+A) 2 rondas, descanso 4' (Score: tempo de cada ronda): 400m @ 5k + 250m SkiErg @ 2k-2" Ski + 15m Sled Push @ peso Open + 20m BBJ + 25 Wall Balls @ peso Open sem partir
+B) 5' Echo Bike Z1
+Ritmo de prova, volume curto: sair com a sensação de que dava para mais`])}],
+ [{t:'c',h:G(["Core e recuperação, ~30'","Core e recuperação, ~30'","Core e recuperação, ~30'","Descanso"]),d:core}],
+ G([
+ [{t:'f',h:"Posterior, grip e sled push, ~50'",d:`Aquec. 5', 1 volta: 10 Cat and Camel + 10 Glute Bridges + 5/lado World's Greatest Stretch
+A) Trap Bar Deadlift em contraste
+Aproximação: 1×8 leve, 1×5 @ RIR 4
+Séries: 4×(3 Trap Bar Deadlift @ RIR 3, 15" de pausa, 5 Dead Stop KB Swings explosivos @ 24-32 kg), descanso 2'30"
+B) 3×40m Suitcase Carry pesado (20m por braço), descanso 60"
+C) Sled Push em contraste: 5×(12,5m @ 120% Race + 15m sprint), descanso 2'
+Amanhã é sábado`},
+  {t:'c',h:"Sled push endurance, ~25'",d:`Aquec. 3' Echo Bike Z1
+3 rondas, descanso 2' (Score: tempo de cada ronda): 2' Echo Bike @ 95% FTP + 25m Sled Push @ 90% Race + 25m Reverse Drag @ 75% do sled push + 1' Echo Bike @ 105% FTP`}],
+ [{t:'f',h:"Posterior, grip e sled push, ~50'",d:`Aquec. 5', 1 volta: 10 Cat and Camel + 10 Glute Bridges + 5/lado World's Greatest Stretch
+A) Trap Bar Deadlift em contraste
+Aproximação: 1×8 leve, 1×5 @ RIR 4
+Séries: 4×(2 Trap Bar Deadlift @ RIR 3 (+5 kg), 15" de pausa, 5 Dead Stop KB Swings explosivos @ 24-32 kg), descanso 2'30"
+B) 3×50m Farmers @ Race +10 kg, descanso 60"
+C) Sled Push: 4×25m @ 110% Race, descanso 2'
+Amanhã é sábado`},
+  {t:'c',h:"Sled push endurance, ~25'",d:`Aquec. 3' Echo Bike Z1
+4 rondas, descanso 90" (Score: tempo de cada ronda): 90" Echo Bike @ 100% FTP + 25m Sled Push @ Race + 10 DB Hang Clean & Jerk alternados @ 22,5 kg`}],
+ [{t:'f',h:"Posterior e sled push rápido, ~45'",d:`Aquec. 5', 1 volta: 10 Cat and Camel + 10 Glute Bridges + 5/lado World's Greatest Stretch
+A) Trap Bar Deadlift em contraste
+Aproximação: 1×8 leve, 1×5 @ RIR 4
+Séries: 3×(2 Trap Bar Deadlift @ RIR 3, 15" de pausa, 5 Dead Stop KB Swings explosivos @ 24-32 kg), descanso 2'30"
+B) 3×40m Suitcase Carry pesado, descanso 60"
+C) Sled Push rápido: 6×12,5m @ peso Open, potência máxima, descanso 90"
+Amanhã é sábado`},
+  {t:'c',h:"Bike e sled push, ~20'",d:`Aquec. 3' Echo Bike Z1
+3 rondas, descanso 2': 1' Echo Bike @ 105% FTP + 25m Sled Push @ peso Open, rápido + 20m Bear Crawl`}],
+ [{t:'c',h:'Ativação sem corrida (véspera de prova)',d:`A) 15' Echo Bike ou Remo Z1-Z2, com 4×20" acelerações
+B) 2 voltas, descanso 2': 10 Wall Balls @ peso Open + 10m Sled Push @ peso Open
+C) 5' mobilidade
+Sem corrida: o impacto fica para a prova. Hidratos ao longo do dia, nada novo`}]]),
+ [G([{t:'r',h:'Corrida condicionada',d:`Formato contínuo (corrida, estação, corrida, estação): ritmo de prova do Sprint, RPE 7-8
+Aquec.: 2k fácil + 1k SkiErg Z1 + 10' de preparação específica dos movimentos
+3 rondas contínuas, descanso 3' entre rondas (Score: tempo de cada ronda)
+A) 400m @ 5k+5" + 500m SkiErg @ 2k+4" Ski + 400m @ 5k+5" + 25m Sled Push @ Race + 400m @ 5k+5" + 40m BBJ
+Arref.: 800m fácil
+Total ~6,5k de corrida`},
+ {t:'r',h:'Corrida condicionada',d:`Formato com descanso (corrida, estação, corrida, descanso): paces mais rápidos, RPE 8
+Aquec.: 4-3-2-1' a alternar Echo Bike e Remo, depois 3×20" progressivos
+6 rondas, descanso 90" (Score: tempo de cada ronda)
+A) 400m @ 5k-5" + 25 Wall Balls @ Race + 400m @ 5k
+Descanso 3'
+B) 2×(500m Remo @ 2k+5" Remo + 50m Sandbag Lunges @ Race), descanso 2'
+Arref.: 800m fácil
+Total ~7,5k de corrida`},
+ {t:'r',h:'Corrida condicionada',d:`Simulação do Vortex Sprint a 90% (pesos Open, sem sled pull): nada de novo, ensaia o que vais fazer na prova
+Aquec.: protocolo de prova, 25-30'
+Contínuo, RPE 8 (Score: tempo total e de cada troço)
+A) 400m @ 5k+5" + 500m SkiErg + 400m + 25m Sled Push + 400m + 40m BBJ + 400m + 500m Remo
+B) 400m @ 5k+5" + 100m Farmers + 400m + 50m Sandbag Lunges + 400m + 50 Wall Balls
+Arref.: 800m fácil
+Total ~6k de corrida`},
+ {t:'c',h:'Prova: Hybrid Vortex Sprint',d:`PROVA B · 27 de fevereiro · pesos Open, sem sled pull, tudo a metade
+Aquec. (25-30', a acabar 5-10' antes da partida): 8' fácil, mobilidade dinâmica, 2×200m @ 5k+10", 3 acelerações curtas, 1-2 reps leves de cada estação
+Corrida: 1.ª a 5k+5", não mais rápido. Seguintes a 5k, RPE 8, menos de 10" de diferença entre troços. Última: o que sobrar
+Ergs: SkiErg e remo a pace 2k. Entrar e sair em menos de 10", com o erg já regulado
+Estações: com pesos Open são leves para ti, ganha-se nas transições. Wall balls e lunges sem partir
+Depois: regista os splits e as voltas do Garmin no separador Provas`}])],
+ [G([{t:'r',h:'Longo Z2',d:'12k em Z2 (RPE 3-4, conversa fácil), sem intensidade'},{t:'b',h:'Bike longa Z2',d:"90' a 60-70% FTP, cadência 85+ RPM"},{t:'r',h:'Longo Z2',d:'10k em Z2 (RPE 3-4), sem intensidade'},{t:'b',h:'Bike recuperação',d:"30-40' a 55-60% FTP ou descanso total"}])]
+ ];
+ return L.map((x,i)=>[D[i],s+i,x]);
+}
+
+function daysD(){
+ const supL=r=>`Força a RIR ${r}: voltar ao ritmo sem fadiga\nPré-força 5': 2' SkiErg Z1 + 2' Remo Z1 + 10 band pull-aparts + 1×8 Push Press com a barra vazia\nA) Push Press ${r=='3-4'?'3×5':'4×4'} @ RIR ${r} emparelhado com Weighted Pull-Ups ${r=='3-4'?'3×5':'4×4'} @ RIR ${r}, 75" entre exercícios\nB) Supino 3×6 @ RIR ${r} emparelhado com remada com halteres apoiada 3×10, 60" entre exercícios\nC) Sled Pull mão sobre mão: 3×12,5m @ 60% Race, descanso 60"`;
+ const legL=r=>`Força a RIR ${r}\nAquec. 5': 3' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats + 1×8 Box Squat com a barra vazia\nA) Box Squat ${r=='3-4'?'3×5':'4×4'} @ RIR ${r} emparelhado com 30"/perna Calf Raise isométrico, 75" entre exercícios\nB) Trap Bar Deadlift 3×5 @ RIR ${r}, descanso 2'\nC) Sled Push: 4×12,5m @ ${r=='3-4'?'80':'90'}% Race, descanso 90"\nD) 2×20"/lado Copenhagen Plank`;
+ const W=[
+ [[{t:'d',h:'Descanso',d:"Dois dias depois de Vigo: descanso total ou 20' de bike Z1 + mobilidade"}],
+  [{t:'b',h:'Bike Z1 e mobilidade',d:"A) 30-40' de bike Z1 (55-60% FTP)\nB) Mobilidade 10': anca, tornozelo, torácica"}],
+  [{t:'r',h:'Corrida fácil',d:"5k em Z1-Z2 (RPE 3), terreno plano\nCadência alta, passada curta: protege o joelho\nPernas ainda pesadas? Troca por 40' de bike Z1"}],
+  [{t:'b',h:'Bike Z2 e core',d:"A) 40' de bike Z2 (60-65% FTP)\nB) Core, 2 voltas, descanso 45\": 10 Dead Bugs + 30\"/lado Side Plank + 10/lado Pallof Press"}],
+  [{t:'f',h:'Força leve corpo inteiro',d:"Sem carga pesada: só relembrar os padrões (RIR 4)\nAquec. 5': 3' Remo Z1 + 10 Squat to Stand + 10 band pull-aparts\nA) Goblet Box Squat 3×8 emparelhado com Ring Rows 3×10, descanso 60\"\nB) DB Bench Press 3×8 emparelhado com B-stance RDL com halteres 3×8/lado, descanso 60\"\nC) 2×30\"/perna Calf Raise isométrico"}],
+  [{t:'r',h:'Corrida fácil',d:"6k em Z2 (RPE 3-4), sem intensidade\nCadência alta, passada curta: protege o joelho"}],
+  [{t:'r',h:'Corrida fácil',d:"6k em Z1-Z2 (RPE 3)\nSe o joelho avisar: 60' de bike Z2"}]],
+ [[{t:'f',h:'Superiores leve',d:supL('3-4')},{t:'c',h:'Ergs moderados',d:"Aquec. 5' Remo Z1\nA) 4×4' a alternar Remo e SkiErg @ 2k+10\", 2' fácil entre eles\nB) 5' de bike Z1"}],
+  [{t:'r',h:'Corrida fácil com acelerações',d:"A) 6k em Z2 (RPE 3-4)\nB) 4×20\" acelerações progressivas, 60\" a andar\nC) 500m fácil\nCadência alta, passada curta: protege o joelho\nTotal ~7k"}],
+  [{t:'f',h:'Pernas leve',d:legL('3-4')}],
+  [{t:'d',h:'Descanso',d:'Consoada: mobilidade opcional'}],
+  [{t:'b',h:'Bike Z2',d:"45-60' a 60-65% FTP, ou descanso se o dia não deixar"}],
+  [{t:'r',h:'Corrida fácil',d:"6k em Z2 (RPE 3-4)\nCadência alta, passada curta"}],
+  [{t:'r',h:'Longo Z2',d:"8k em Z2 (RPE 3-4, conversa fácil), sem intensidade"}]],
+ [[{t:'f',h:'Superiores leve',d:supL('3')},{t:'c',h:'Ergs e wall balls leves',d:"Aquec. 5' Remo Z1\nA) 3 rondas, descanso 2': 500m Remo @ 2k+8\" + 15 Wall Balls @ Race\nB) 5' SkiErg Z1"}],
+  [{t:'r',h:'Corrida fácil com acelerações',d:"A) 7k em Z2 (RPE 3-4)\nB) 4×20\" acelerações progressivas, 60\" a andar\nC) 500m fácil\nCadência alta, passada curta: protege o joelho\nTotal ~8k"}],
+  [{t:'f',h:'Pernas leve',d:legL('3')}],
+  [{t:'r',h:'Corrida fácil',d:"5k em Z1-Z2 (RPE 3)\nSe o joelho avisar: 40' de bike Z2"}]]];
+ return W.map((wk,k)=>wk.map((x,i)=>[D[i],[-17,-10,-3][k]+i,x]));
+}
+const DAYS=[0,1,2,3,4,5,6,7,8].map(w=>w>4?days3(w):w?days2(w):days(0)).concat(daysD());
+[5,6,7].forEach(w=>[2,4].forEach(i=>{const x=DAYS[w][i][2][1];if(x&&x.t=='c')x.d='Timing: conditioning pelo menos 3 h depois da força. Se tiver de ser seguido faz a força primeiro (os contrastes perdem efeito na mesma sessão)\n'+x.d}));
+// Semana 3 de janeiro: Liga Híbrida Andalucía (B), 23 jan
+(()=>{const P=(t,h,d)=>({t,h,d});const W=DAYS[3];
+const S3=[
+[P('f','Superiores e sled pull (semana de prova B)',`Prova B no sábado: cargas da semana 2, RIR 2, menos séries. Sem potência: semana de prova
+Pré-força 5': 2' SkiErg Z1 + 2' Remo Z1 + 10 band pull-aparts + 1×8 Strict Press com a barra vazia
+A) Strict Press emparelhado com Weighted Pull-Ups
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries, 3 voltas: 3 Strict Press @ RIR 2 (carga da semana 2) → 75" → 3 Weighted Pull-Ups @ RIR 2 → 75"
+B) Supino emparelhado com remada
+Séries, 2 voltas: 4 Supino @ RIR 2 → 60" → 8 Remadas com halteres apoiadas no banco @ RIR 2 → 60"
+C) Sled Pull: 3×12,5m @ 110% Race, descanso 2'
+D) Wall Balls @ Race: 2×15 sem partir, descanso 90". Mãos por baixo e por trás da bola`),
+ P('c','SkiErg e remo curto',`Aquec. 6': 3' SkiErg Z1 + 3×20" progressivos
+A) SkiErg: 5×(60" ON @ 2k-2" Ski / 90" OFF)
+B) Remo: 3×250m @ 2k-3" Remo, descanso 90". Entrar, prender os pés e puxar em menos de 10"
+C) 5' Echo Bike Z1`)],
+[P('r','Corrida de ritmo (semana de prova B)',`A) Build-up: 1k @ 5k+90", 1k @ 5k+60"
+B) 3×30" ACE, 60" a andar
+C) 4×600m @ 5k, descanso 90". Os 4 com menos de 3" de diferença entre si
+D) Arrefecimento: 800m fácil
+Cadência alta, passada curta: protege o joelho
+Total ~6,5k`)],
+[P('f','Pernas (semana de prova B)',`Aquec. 5': 3' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats + 1×8 Box Squat com a barra vazia
+A) Box Squat emparelhado com isometria de gémeo
+Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
+Séries, 3 voltas: 3 Box Squat @ RIR 2 (carga da semana 2) → 75" → 30"/perna Calf Raise isométrico → 60"
+B) Wall Sit: 2×30", descanso 60"
+C) Isométricos, 2 voltas, descanso 45": 4×5" Isometria de sled pull + 20"/lado Copenhagen Plank
+Sem saltos, pogos nem lunges com carga: a prova é sábado`),
+ P('c','Estações a ritmo de prova',`Aquec. 5': 2' bike + 10 air squats + 10 Wall Balls leves
+A) 2 rondas, descanso 3' (Score: tempo de cada ronda): 400m @ 5k+10" + 500m SkiErg @ 2k+5" Ski + 20 Wall Balls @ Race + 400m @ 5k+10"
+Transições: SkiErg já regulado, chegar e puxar em menos de 10", sair a correr
+B) 5' Echo Bike Z1`)],
+[P('d','Descanso','Mobilidade 10\' opcional')],
+[P('c','Ativação sem corrida (véspera de prova)',`A) 15' Echo Bike ou Remo Z1-Z2, com 4×20" acelerações
+B) 2 voltas, descanso 2': 10 Wall Balls @ Race + 10m Sled Push @ Race
+C) 5' mobilidade
+Sem corrida: o impacto fica para a prova. Hidratos ao longo do dia, nada novo`)],
+[P('c','Prova: Liga Híbrida Andalucía (B)',`PROVA B · 23 de janeiro · 8 corridas + 8 estações
+Aquec. (25-30', a acabar 5-10' antes da partida): 8' bike ou corrida fácil, mobilidade dinâmica, 2×200m @ 5k+15", 3 acelerações curtas, 1-2 reps leves das estações
+Corrida: 1.º troço no máximo 5" mais rápido do que os seguintes. Restantes a 5k+15-20", RPE 7-8, menos de 10" de diferença entre troços
+Ergs: Ski e Remo a 1:54-1:57/500m. Entrar e sair em menos de 10", com o erg já regulado
+Wall balls: 15-15-15-15-10-10-10-10 (adapta às reps da prova), 3 respirações entre séries. Mãos secas, por baixo e por trás da bola
+Depois: regista as voltas do Garmin por troço, os paces dos ergs no monitor e o RPE`)],
+[P('d','Descanso',"Dia a seguir à prova: descanso total. Mobilidade 10' opcional. Segunda volta forte")]];
+W.forEach((x,i)=>{x[2]=S3[i]});
+// Semana 4: semana de carga (o pico que a prova de 23 jan tirou à semana 3). Domingo 24 descanso, segunda volta forte
+const ski=DAYS[4][0][2][1];
+DAYS[4]=days2(3).map(([n,d,x])=>[n,d+7,x]);
+const W4=DAYS[4];
+W4[0][2][0].d='Volta forte depois da prova de sábado e do domingo de descanso. Se as pernas ou os ombros ainda estiverem pesados no aquecimento, corta uma série do A e do B, não a carga\n'+W4[0][2][0].d;
+const F4=W4[4][2][0];
+F4.d=F4.d.replace('Aproximação, potência nos descansos: 1×8 leve → 3 Broad Jumps, 1×5 @ RIR 4 → 3 Broad Jumps, 1×2 @ RIR 3','Aproximação: 1×8 leve, 1×5 @ RIR 4, 1×2 @ RIR 3').replace('Séries, 5 voltas: 2 Trap Bar Deadlift @ RIR 2-3 → 75"','Séries em cluster, 4 voltas: Trap Bar Deadlift (2 reps, 20" de pausa, 2 reps, 20" de pausa, 2 reps) @ 85% (subida rápida, sem ênfase excêntrica) → 75"');
+W4[6][2]=[P('b','Bike longa Z2',`90' a 60-70% FTP, cadência 85+ RPM
+Sem longo a correr: a semana fica em ~18 km de corrida. Saltar de ~15 km (semana da prova) para ~29 km punha a carga aguda:crónica perto de 1,5`)];
+// Sábados: transições e esquema de wall balls
+[1,2,4,5,6,7].forEach(w=>{const x=DAYS[w][5][2][0];if(x&&/condicionada/i.test(x.h))x.d+=`\nTransições: erg já regulado, entrar e sair em menos de 10". Wall balls em séries de 15 com 3 respirações entre elas, como na prova`});
+})();
+// TLW 14-20 dez: clusters, 3×2k, wall balls no contraste, formato a cada 2'30"
+(()=>{const R=(w,i,j,a,b)=>{const x=DAYS[w][i][2][j];if(x&&x.d.includes(a))x.d=x.d.replace(a,b)};
+R(1,4,0,'Séries, 4 voltas: 4 Trap Bar Deadlift @ RIR 3 (subida rápida, sem ênfase excêntrica) → 75" → 40m Suitcase Carry pesado (20m por braço) → 60"','Séries em cluster, 3 voltas: Trap Bar Deadlift (2 reps, 20" de pausa, 2 reps, 20" de pausa, 2 reps) @ 80% (subida rápida, sem ênfase excêntrica) → 75" → 40m Suitcase Carry pesado (20m por braço) → 60"\nCluster: mais carga com menos fadiga por série, a barra não perde velocidade');
+R(2,4,0,'Séries, 4 voltas: 3 Trap Bar Deadlift @ RIR 3 (+5-10 kg) → 75" → 40m Suitcase Carry pesado (20m por braço) → 60"','Séries em cluster, 4 voltas: Trap Bar Deadlift (2 reps, 20" de pausa, 2 reps, 20" de pausa, 2 reps) @ 82,5% (subida rápida, sem ênfase excêntrica) → 75" → 40m Suitcase Carry pesado (20m por braço) → 60"');
+R(2,1,0,'A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+75", 1k @ 5k+60", 500m @ 5k+45"','A) Build-up aeróbio: 1k @ 5k+90", 1k @ 5k+60", 500m @ 5k+45"');
+R(2,1,0,'C) 4×5\' @ 5k+20", descanso 60" (a 1.ª @ 5k+10"). Score: distância de cada intervalo','C) 3×2k @ 5k+20", descanso 90". Em cada 2k, os primeiros 800m @ 5k+10" e depois assentar em 5k+20". Treina as corridas 5 a 8: sair rápido da estação e estabilizar');
+R(2,1,0,'Total ~9k','Total ~10k');
+[5,6,7].forEach(w=>{const x=DAYS[w][0][2][0];if(!x)return;x.d=x.d.replace(/(\d) Medicine Ball Push Press o mais alto possível/,(m,n)=>({5:'8',4:'8',3:'6'}[n]||n)+' Wall Balls @ Race o mais alto possível').replace('Sem wall balls: a quarta à tarde e o sábado já as têm','Wall balls só dentro do contraste, logo a seguir ao push press: explosão de ombro com fadiga, o que faltou em Vigo')});
+DAYS[5][5][2][0]={t:'r',h:'Corrida condicionada',d:`Formato TLW "a cada 2'30"", adaptado ao Vortex: pares erg + estação, ensaia transições e o fim de prova com fadiga
+Aquec.: 10' bike fácil + 3×(500m corrida + 300m Remo + 200m SkiErg) + 5' de preparação dos movimentos
+A cada 2'30" × 18 (Score: rondas 10 a 18): AAA BBB CCC, +2'30" de descanso, AA BB CC, +2'30" de descanso, DDD
+A: 250m Remo + 20m BBJ
+B: 250m SkiErg + 12,5m Sled Push @ Race
+C: 15 cal Echo Bike + 25m Sandbag Lunges @ Race
+D: 250m corrida @ 5k + 15 Wall Balls @ Race sem partir
+Transições: erg já regulado, entrar e sair em menos de 10"
+Arref.: 800m fácil
+Total ~3,3k de corrida`};
+})();
+// 17 dez: treino Hyrox até ao máximo, com Holter
+DAYS[9][3][2]=[{t:'c',h:'Hyrox até ao máximo (Holter)',d:`Esforço máximo pedido pelo médico. Treinar acompanhado. Elétrodos reforçados com adesivo, t-shirt justa por cima
+Aquec. 15': 5' Echo Bike fácil + 5' Remo fácil + mobilidade de anca, ombros e torácica + 2 rondas leves de 10 Wall Balls, 10m Sled Push e 5 Burpees
+A) Mini-simulação contínua, ritmo de prova (RPE 8 a 9), sem pausas: 1k corrida + 500m SkiErg + 1k corrida + 25m Sled Push @ Race + 1k corrida + 25m Sled Pull @ Race + 1k corrida + 500m Remo
+Descanso: 3' a andar
+B) Finisher all-out (RPE 10): 500m SkiErg ao máximo + 30 Wall Balls @ Race o mais depressa possível + 20m BBJ (ou 25m Sled Push se os BBJ ficarem de fora) + 400m corrida a fundo
+Arref. 10': bike ou caminhada muito fácil, sem parar de repente nem sentar logo
+Diário do Holter: horas de início do aquecimento, início e fim do A, início e fim do finisher, fim do arrefecimento e qualquer sintoma
+Para logo se houver dor ou aperto no peito, tonturas, falta de ar desproporcionada, palpitações que não passam ao abrandar ou sensação de desmaio
+Garmin no pulso (sem cinta de peito), sessão gravada`}];
+// Ponte 1 (21-27 dez): testes de 5RM (protocolo TLW), um por dia, cada um no dia da sua divisão
+(()=>{const T5=(ex,aq,nota,resto)=>({t:'f',h:'Teste 5RM: '+ex,d:`Protocolo TLW: a carga mais pesada para 5 reps limpas. Máximo 4 tentativas, 3' entre elas. A rep em que a técnica falha não conta. Nunca 1RM
+Aquec. geral 5-10': ${aq}
+Aquec. específico: 2-3 séries de 6-10 reps a 20-45% da carga estimada
+Poupar energia: nas séries que já sabes que fazes, só 1-2 reps e 2-3' de descanso. A primeira tentativa já deve ser exigente
+A) TESTE 5RM ${ex} · ${nota}
+Regista: carga, RPE, vídeo de lado e comentários${resto?'\n'+resto:''}`});
+// Semana normal: teste no início da sessão de força do dia, depois o treino com volume e intensidade de janeiro. Corrida só à terça e ao sábado
+const J=days2(1),C=x=>JSON.parse(JSON.stringify(x));
+const mon=T5('Strict Press','2\' Remo Z1 + mobilidade de ombro e torácica + 10 band pull-aparts','pés parados, sem impulso das pernas, bloqueio completo · regista em Testes','B) Supino emparelhado com remada, 3 voltas: 5 Supino @ RIR 2 → 60" → 8 Remadas com halteres apoiadas no banco @ RIR 2 → 60"\nC) Sled Pull: 4×12,5m @ 110% Race, RPE 8, descanso 2\'\nD) Wall balls pesadas, 3 séries, descanso 90": 6 DB Thrusters @ RIR 3 + 10 Wall Balls @ Race +3 kg (12 kg) sem partir');
+const tue=T5('Elevações com carga','3\' Remo Z1 + 10 scap pull-ups + 10 band pull-aparts','queixo acima da barra, braços esticados em baixo, sem kipping · regista nas notas o peso do corpo + a carga','B) Remada unilateral com halter: 3×10/braço @ RIR 2, descanso 60"\nA corrida intervalada fica para a tarde, ou 20-30\' depois');
+const wed=T5('Box Squat','3\' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats','caixa um pouco acima dos 90°, a altura de sempre · referência: 130 kg × 5-6 · regista em Testes','B) Bulgarian Split Squat com halteres: 3×6/perna @ RIR 2, descanso 60"\nC) Sandbag Walking Lunges a cada 2\' × 3: 20m @ Race +10 kg\nD) Isométricos, 2 voltas, descanso 45": 4×5" Isometria de sled pull + 20"/lado Copenhagen Plank');
+const fri=T5('Trap Bar Deadlift','5\' bike Z1 + 10 Glute Bridges + 10 Good Mornings com PVC','subida rápida, sem ênfase excêntrica, coluna neutra (hérnia) · referência: 120 kg × 6 · regista em Testes','B) 3 voltas, descanso 90": 10 KB Swings russos + 50m Farmers @ Race +5 kg\nC) Sled Push: 5×12,5m @ 115-120% Race, RPE 8, descanso 2\'\nDia de Natal: se não der, faz o teste de deadlift na segunda 28');
+const sun=T5('Supino','3\' Remo Z1 + 10 band pull-aparts + 10 scap push-ups','pausa curta no peito, glúteos no banco · regista nas notas','Transição de 20-30\' e depois a bike');
+const sat=C(J[5][2][0]);sat.d=sat.d.replace('Total ~9k de corrida','Total ~9k de corrida\nTransições: erg já regulado, entrar e sair em menos de 10". Wall balls em séries de 15 com 3 respirações entre elas');
+const thu=C(J[3][2][0]);thu.d='Consoada: faz cedo, ou à hora que der\n'+thu.d;
+DAYS[10]=[[mon,C(J[0][2][1])],[tue,C(J[1][2][0])],[wed,C(J[2][2][1])],[thu],[fri,C(J[4][2][1])],[sat],[sun,{t:'b',h:'Bike longa Z2',d:"90' a 60-70% FTP, cadência 85+ RPM\nSem corrida ao domingo: corre-se à terça e ao sábado"}]].map((x,i)=>[D[i],-10+i,x]);
+// TLW 21-27 dez: terça 7×(200 + 800) e sábado a cada 5' × 12
+DAYS[10][1][2][1]={t:'r',h:'Corrida de ritmo',d:`A) Build-up nos ergs (sem correr): 4' Remo + 4' SkiErg, a subir de Z1 a Z3
+B) Preparação de velocidade: 3×200m ACE (aceleração progressiva), 60" a andar
+C) 6×(200m @ 5k + 800m @ 5k+10"), 60" de descanso entre voltas. Sem parar entre os 200 e os 800: treina mudar de ritmo e voltar a assentar, como a sair de uma estação
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 5' bike ou remo Z1
+Total ~6,5k de corrida, quase todo nas séries`};
+DAYS[10][5][2][0]={t:'r',h:'Corrida condicionada',d:`Formato TLW "a cada 5'": ritmo um pouco mais rápido do que o de prova, porque o resto de cada janela é descanso
+Aquec.: 8' bike fácil + 1×(1000m corrida fácil + 500m Remo + 300m SkiErg) + 5' de preparação dos movimentos
+A cada 5' × 12, ABCD × 3 (Score: tempo de cada janela)
+A: 500m SkiErg + 40m BBJ
+B: 500m corrida @ 5k + 25m Sled Pull @ Race
+C: 500m Remo + 150m Farmers @ Race
+D: 500m corrida @ 5k + 40 Wall Balls @ Race sem partir
+Transições: erg já regulado, entrar e sair em menos de 10"
+Arref.: 800m fácil
+Total ~5k de corrida`};
+// Ponte 2: sem corrida à quinta
+DAYS[11][3][2]=[{t:'b',h:'Bike Z2',d:"45' a 60-65% FTP\nSem corrida: corre-se à terça e ao sábado"}];
+// Ponte 2: testes de 2k nos ergs (SkiErg segunda 28, Remo quarta 30)
+DAYS[11][0][2][1]={t:'c',h:'Teste 2k SkiErg + ergs e wall balls leves',d:`Teste de 2k SkiErg e depois o treino de ergs leve, com 5-10' de descanso pelo meio
+Aquec. 10': 5' SkiErg Z1 + 3×20" progressivos até ao pace alvo + 2' fácil
+A) TESTE 2k SkiErg · damper como na prova · primeiros 500m 1-2" mais lentos do que o pace alvo, últimos 500m a fundo · regista em Testes o tempo e o pace médio
+Descanso: 5-10' fácil (andar ou bike Z1)
+B) 3 rondas, descanso 2': 500m Remo @ 2k+8" + 15 Wall Balls @ Race
+C) 5' SkiErg Z1`};
+DAYS[11][2][2]=DAYS[11][2][2].concat([{t:'c',h:'Teste 2k Remo',d:`Pernas de manhã, teste à tarde, pelo menos 3 h depois
+Aquec. 10': 5' Remo Z1 + 3×20" progressivos até ao pace alvo + 2' fácil
+A) TESTE 2k Remo · damper como na prova · primeiros 500m 1-2" mais lentos do que o pace alvo, últimos 500m a fundo · referência: a 21 dez remaste a 1:46 com RPE 4 · regista em Testes o tempo e o pace médio
+Arref.: 5' Remo ou bike Z1`}]);
+// Terça 29 dez: limiar em vez de corrida fácil, prepara os 5×1k de 5 jan
+DAYS[11][1][2]=[{t:'r',h:'Corrida limiar',d:`A) Build-up nos ergs (sem correr): 4' Remo + 4' SkiErg, a subir de Z1 a Z3
+B) Preparação de velocidade: 3×30" ACE (aceleração progressiva), 60" a andar
+C) 4×1,2k @ 5k+15/20", descanso 75" (a 1.ª @ 5k+20"). Score: tempo de cada 1,2k
+Cadência alta, passada curta: protege o joelho
+D) Arrefecimento: 5' bike ou remo Z1
+Total ~5,5k de corrida, quase todo nas séries`}];
+// Ponte 2 e arranque: treino normal com as sessões da semana 1 (1 jan descanso). A semana 1 repete-as com mais carga
+const F1=C(J[4][2][0]);F1.d=F1.d.replace(/Moderado de propósito: amanhã é corrida condicionada|Amanhã é sábado/,'Amanhã é 1 de janeiro: descanso. Corrida condicionada no sábado 2');
+DAYS[11][0][2]=[C(J[0][2][0]),DAYS[11][0][2][1]];
+DAYS[11][2][2]=[C(J[2][2][0]),DAYS[11][2][2][1]];
+DAYS[11][3][2]=[F1];
+const S2=C(J[5][2][0]);S2.d+='\nTransições: erg já regulado, entrar e sair em menos de 10". Wall balls em séries de 15 com 3 respirações entre elas';
+DAYS[0]=[['Sex',1,[{t:'d',h:'Descanso',d:'1 de janeiro: descanso total'}]],['Sáb',2,[S2]],['Dom',3,[{t:'b',h:'Bike longa Z2',d:"90' a 60-70% FTP, cadência 85+ RPM\nSem corrida ao domingo: corre-se à terça e ao sábado"}]]];
+})();
+// Sem corrida ao domingo: os longos passam a bike longa Z2 (corre-se só à terça e ao sábado)
+[1,5,7].forEach(w=>{DAYS[w][6][2]=[{t:'b',h:'Bike longa Z2',d:"90' a 60-70% FTP, cadência 85+ RPM\nSem corrida ao domingo: corre-se à terça e ao sábado"}]});
+// Carga da bola no MB Push Press ao alto
+DAYS.forEach(w=>w.forEach(d=>d[2].forEach(x=>{if(x&&x.d)x.d=x.d.replace(/MB Push Press ao alto/g,'MB Push Press ao alto (bola de 6 kg, ou 9 kg se não houver mais leve)')})));
+// Sábado 13 fev (semana 6): intervalos a cada 6' com troços de 400m, como no Vortex, e 100 wall balls no fim
+DAYS[6][5][2]=[{t:'r',h:'Corrida condicionada',d:`Intervalos "a cada 6'" (ideia da Tuva Bjerkeli / The Progrm): troços de 400m como os do Vortex, com recuperação ativa
+Aquec.: 5' bike fácil + 3' Remo + 2' SkiErg a subir + 5' de preparação dos movimentos
+A) A cada 6' × 10 (Score: tempo de cada 400m e dos burpees)
+400m @ 5k-5"
+15 Burpee Box Jump Overs (step-over se o joelho avisar)
+Bike fácil até ao fim dos 6'
+Objetivo: os 10 troços de 400m com menos de 5" de diferença entre si
+B) 100 Wall Balls @ 6 kg (peso de prova do Vortex), for time, 3' depois do último intervalo (Score: tempo e número de pausas)
+Séries de 15 com 3 respirações entre elas: 15-15-15-15-10-10-10-10
+Total ~4k de corrida`}];
+// Corrida conservadora: build-up e arrefecimento nos ergs, o volume de corrida fica nas séries
+(()=>{const runKM=s=>{let t=0;s.replace(/(?<!@ )(?<![\d,])(\d+(?:,\d+)?)(k|m)(?!\w)(?!\s*(?:Remo|SkiErg|Ski)\b)/g,(m,n,u)=>{t+=parseFloat(n.replace(',','.'))/(u=='k'?1:1000);return m});return t};
+const RR=[[/A\) Build-up(?: aeróbio)?: [^\n]*/,"A) Build-up nos ergs (sem correr): 4' Remo + 4' SkiErg, a subir de Z1 a Z3"],[/(Arrefecimento|Arref\.): (?:800m|1k|500m) fácil/,"$1: 5' bike ou remo Z1"],[/Aquec\.: 2k fácil \+ 1k (?:SkiErg|Remo) Z1 \+ 10' de preparação específica dos movimentos/,"Aquec.: 4' Remo + 4' SkiErg a subir de Z1 a Z3 + 5' de preparação dos movimentos"],[/Aquec\.: \d+' bike fácil \+ \d×\([^)]*corrida[^)]*\) \+ \d+' de preparação dos movimentos/,"Aquec.: 5' bike fácil + 3' Remo + 2' SkiErg a subir + 5' de preparação dos movimentos"]];
+DAYS.forEach(w=>w.forEach(d=>d[2].forEach(x=>{if(!x||x.t!='r'||!x.d)return;let dk=0;RR.forEach(([re,to])=>{x.d=x.d.replace(re,m=>{const n=m.replace(re,to);dk+=runKM(m)-runKM(n);return n})});if(dk>0)x.d=x.d.replace(/Total ~(\d+(?:,\d+)?)k/,(m,v)=>'Total ~'+String(Math.max(1,Math.round((parseFloat(v.replace(',','.'))-dk)*2)/2)).replace('.',',')+'k')})));})();
+// Box Squat: 5RM de 150 kg (teste de 23 dez, 160 kg × 4); teto de 140 kg nas séries por segurança (hérnia)
+DAYS.forEach((w,k)=>{if(k==9||k==10)return;w.forEach(d=>d[2].forEach(x=>{if(x&&x.d)x.d=x.d.replace(/^(A\) Box Squat[^\n]*)$/m,'$1 · 5RM: 150 kg (teste de 23 dez) · Teto: 140 kg nas séries')}))});
+// Nomenclatura igual em todo o plano: aproximação com o nome do exercício (1×5 Strict Press) e reps das voltas em 1×N
+DAYS.forEach(w=>w.forEach(d=>d[2].forEach(x=>{if(!x||!x.d)return;let ex='';x.d=x.d.split('\n').map(l=>{const h=/^[A-H]\d?\)\s*(.+)$/.exec(l);if(h){ex=h[1].split(/ emparelhado| em contraste| com | \(|:|,| ·/)[0].trim();return l}if(/^Aproximação/.test(l)&&ex)l=l.replace(/(1×\d+)(?= @| leve)/g,'$1 '+ex);if(/^Séries, \d+ voltas: /.test(l))l=l.replace(/(: |→ )(\d+)(\/\w+)? (?=[A-Z])/g,(m,a,n,s)=>a+'1×'+n+(s||'')+' ');return l}).join('\n')})));
+// Notas e RPE por parte do treino, e cópia das notas para a base de dados (para o Claude ler)
+document.head.insertAdjacentHTML('beforeend','<style>.pts{margin-top:10px}.pts>b{display:block;font-size:.85em;margin:8px 0 4px}.pt{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:start;margin:6px 0}.pt span{grid-column:1/-1;font-size:.8em;opacity:.75}textarea.nt{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;resize:vertical;min-height:38px}</style>');
+const PARTS=d=>String(d).split('\n').map(l=>l.trim()).filter(l=>/^(?:[A-H]\d?\)|Aquec|Pré-força|Arref|Reativo|Potência)/.test(l)).map(l=>{const c=l.indexOf(':');return(c>0&&c<60?l.slice(0,c):l.slice(0,50))});
+const PV=(id,k)=>((S.p||{})[id]||{})[k]||{};
+const ROPT=v=>'<option value="">RPE</option>'+[1,2,3,4,5,6,7,8,9,10].map(x=>`<option${v==x?' selected':''}>${x}</option>`).join('');
+const NOTES=(id,d)=>{const ps=[];return(ps.length?`<div class="pts"><b>Por parte</b>${ps.map((lab,k)=>`<div class="pt"><span>${esc(lab)}</span><textarea class="nt" data-p="${id}:${k}" rows="1" placeholder="Nota">${esc(PV(id,k).n||'')}</textarea><select class="rpe" data-pr="${id}:${k}" aria-label="RPE desta parte">${ROPT(PV(id,k).r)}</select></div>`).join('')}</div>`:'')+`<div class="pts"><b>Sessão toda: notas gerais e RPE</b><div class="pt"><textarea class="nt" data-l="${id}" rows="2" placeholder="Cargas, tempos e sensações">${esc(S.l[id]||'')}</textarea><select class="rpe" data-r="${id}" aria-label="RPE da sessão">${ROPT((S.r||{})[id])}</select></div></div>`};
+let DB=null,DBT=null;const DBQ={};
+const DBW=id=>{if(!/^\d+-\d+-\d+$/.test(id))return;DBQ[id]=1;if(!DB)return;clearTimeout(DBT);DBT=setTimeout(DBF,1500)};
+async function DBF(){if(!DB)return;for(const id of Object.keys(DBQ)){delete DBQ[id];const[w,i,j]=id.split('-').map(Number),day=DAYS[w]&&DAYS[w][i],x=day&&day[2][j];
+ try{await DB.doc('log/'+id).set({id,semana:w,dia:day?day[0]+' '+dl(day[1]):'',treino:x?x.h:'',feito:!!S.d[id],notas:S.l[id]||'',rpe:(S.r||{})[id]||'',partes:JSON.parse(JSON.stringify((S.p||{})[id]||{})),nomes:x?PARTS(x.d):[],joelho:(S.k||{})[w+'-'+i]||'',t:new Date().toISOString()})}catch(e){DBQ[id]=1}}}
+(async()=>{try{if(typeof claude=='undefined'||!claude.use)return;const c=await claude.use('db');if(!c)return;DB=c;const snap=await DB.collection('log').get();const have=new Set();
+ snap.docs.forEach(s=>{const v=s.data()||{},id=v.id;if(!id)return;have.add(id);if(v.notas&&!S.l[id])S.l[id]=v.notas;if(v.rpe&&!(S.r||{})[id])(S.r||(S.r={}))[id]=v.rpe;if(v.partes&&Object.keys(v.partes).length&&!(S.p||{})[id])(S.p||(S.p={}))[id]=JSON.parse(JSON.stringify(v.partes));if(v.feito&&!S.d[id])S.d[id]=true});
+ save();Object.keys(Object.assign({},S.l,S.r||{},S.p||{},S.d)).forEach(id=>{if(!have.has(id))DBW(id)});DBF();if(!document.activeElement||!/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))R()}catch(e){}})();
+
+ALT['Corrida condicionada']=`Mantém a duração e o esforço (RPE 7-8) de cada troço de corrida. As estações ficam como estão, porque são elas que condicionam a corrida.\nEcho Bike ou Remo: cada troço de corrida passa à mesma duração, no mesmo esforço\nPerdes a corrida condicionada, por isso usa só quando não puderes correr`;
+let S={d:{},l:{}},W0=1,F='all',O={},arm=false,V='ep',BW=[0,1,2,3,4],BN='Janeiro';
+try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const dl=d=>{const x=new Date(2027,0,d);return x.getDate()+' '+['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][x.getMonth()]};
+const TDY=()=>{const n=new Date();return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2027,0,1))/864e5)+1};
+const WT=bw=>{const t=TDY();for(const w of bw){const ds=DAYS[w].map(x=>x[1]);if(t<=Math.max(...ds))return w}return bw[bw.length-1]};
+function PEND(){const t=TDY(),o=[];const c=WT(BW);BW.forEach(w=>{if(w>=c)return;let n=0;DAYS[w].forEach(([a,d,ss],i)=>{if(d<t)ss.forEach((x,k)=>{if(x.t!='d'&&!S.d[w+'-'+i+'-'+k])n++})});if(n)o.push(`<button class="tb" data-w="${w}">${WL(w)}: ${n} por marcar</button>`)});return o.length?'<b>Ficou para trás:</b> '+o.join(' '):''}
+const DUR={"0": {"Sex": [0], "Sáb": [80], "Dom": [90]}, "1": {"Seg": [60, 40], "Ter": [55], "Qua": [55, 40], "Qui": [40], "Sex": [55, 30], "Sáb": [80], "Dom": [90]}, "2": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 25], "Sáb": [70], "Dom": [100]}, "3": {"Seg": [45, 30], "Ter": [40], "Qua": [35, 30], "Qui": [0], "Sex": [25], "Sáb": [0], "Dom": [0]}, "4": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 30], "Sáb": [75], "Dom": [90]}, "5": {"Seg": [55, 45], "Ter": [55], "Qua": [55, 35], "Qui": [40], "Sex": [50, 30], "Sáb": [85], "Dom": [90]}, "6": {"Seg": [60, 40], "Ter": [55], "Qua": [60, 35], "Qui": [40], "Sex": [50, 25], "Sáb": [85], "Dom": [90]}, "7": {"Seg": [55, 35], "Ter": [55], "Qua": [50, 30], "Qui": [40], "Sex": [45, 20], "Sáb": [60], "Dom": [90]}, "8": {"Seg": [40, 35], "Ter": [45], "Qua": [30, 30], "Qui": [0], "Sex": [30], "Sáb": [0], "Dom": [40]}, "9": {"Seg": [0], "Ter": [45], "Qua": [35], "Qui": [60], "Sex": [40], "Sáb": [40], "Dom": [40]}, "10": {"Seg": [60, 40], "Ter": [35, 50], "Qua": [60, 40], "Qui": [35], "Sex": [60, 30], "Sáb": [85], "Dom": [35, 90]}, "11": {"Seg": [60, 45], "Ter": [40], "Qua": [55, 30], "Qui": [55]}};
+const KN=id=>{const v=(S.k||{})[id],on=v!=null&&v!=='';return `<label style="margin-top:10px">Joelho, dor 0-10 (dia a seguir à corrida)<select data-k="${id}"><option value="">-</option>${[0,1,2,3,4,5,6,7,8,9,10].map(x=>`<option${on&&+v==x?' selected':''}>${x}</option>`).join('')}</select></label>${on&&+v>=6?'<div class="hint warn">Acima de 5: reduz ou para e avisa (regra 12)</div>':on&&+v>=4?'<div class="hint warn">4-5: ajusta o treino se não voltar ao normal em 24 h (regra 12)</div>':''}`};
+const HT=(x,w,n,j)=>{const m=(DUR[w]&&DUR[w][n]||[])[j];const b=x.h.replace(/,? ~\d+'$/,'');return m?b+' · ~'+m+"'":b};
+function R(){
+ if(e1('dl'))RM.dl=e1('dl');if(e1('sq'))RM.sq=e1('sq');
+ let tot=0,dn=0,tabs='';
+ DAYS.forEach((dw,w)=>{let a=0,b=0;dw.forEach(([n,d,s],i)=>s.forEach((x,j)=>{if(x.t!='d'){a++;if(S.d[w+'-'+i+'-'+j])b++}}));tot+=a;dn+=b;
+  if(BW.includes(w))tabs+=`<button class="tb${w==W0?' on':''}" data-w="${w}">${WL(w)}<small>${b}/${a}</small></button>`});
+ document.getElementById('tot').innerHTML=`${dn}<small> / ${tot} treinos feitos</small>`;
+ document.getElementById('pb').style.width=(tot?dn/tot*100:0)+'%';
+ document.getElementById('tabs').innerHTML=tabs;
+ document.getElementById('chips').innerHTML=FL.map(([k,l])=>`<button class="ch${k==F?' on':''}" data-f="${k}">${l}</button>`).join('');
+ document.getElementById('wk').textContent=M[W0];
+ document.getElementById('modes').innerHTML=[['ep','Época 2027'],['dist','Distribuição'],['test','Testes'],['calc','Calculadoras'],['pr','Provas']].map(([k,l])=>`<button class="tb${k==V||(k=='ep'&&V=='cal')?' on':''}" data-v="${k}">${l}</button>`).join('');
+ document.getElementById('bt').textContent=BN;document.getElementById('pend').innerHTML=V=='cal'?PEND():'';
+ document.getElementById('calv').hidden=V!='cal';document.getElementById('calcv').hidden=V!='calc';document.getElementById('testv').hidden=V!='test';document.getElementById('distv').hidden=V!='dist';document.getElementById('tapv').hidden=V!='tap';document.getElementById('prv').hidden=V!='pr';document.getElementById('epv').hidden=V!='ep';
+ if(V=='test')RT();
+ if(V=='dist')RD();
+ if(V=='tap')RTP();
+ if(V=='pr')RPR();
+ if(V=='ep')REP();
+ const bz=bs(),ms=[];if(!(bz.r>0))ms.push('5 km');if(!(bz.w>0))ms.push('2k remo');if(!(bz.s>0))ms.push('2k ski');if(!(bz.f>0))ms.push('FTP');
+ document.getElementById('miss').textContent=ms.length?'Faltam os testes de '+ms.join(', ')+' para calcular os paces. Regista-os em Testes.':'';
+ document.getElementById('rs').textContent=arm?'Confirmar: apagar tudo':'Limpar registos';
+ document.getElementById('grid').innerHTML=DAYS[W0].map(([n,d,s],i)=>{
+  const h=s.map((x,j)=>{if(F!='all'&&x.t!=F)return'';const id=W0+'-'+i+'-'+j,rd=x.t=='d';
+   return `<div class="s${S.d[id]?' done':''}${O[id]?' open':''}" style="--k:var(${T[x.t][1]})"><div class="t">${rd?'':`<input type="checkbox" data-id="${id}" ${S.d[id]?'checked':''} aria-label="Marcar como feito">`}<button class="ti" data-o="${id}"><small>${T[x.t][0]}</small>${HT(x,W0,n,j)}</button></div><div class="dt">${BL(x.d,rd?null:id)}${ALT[x.h]?`<details class="alt"><summary>Sem corrida</summary>${BL(ALT[x.h]+BK(x.d))}</details>`:''}${rd?'':NOTES(id,x.d)}</div></div>`}).join('');
+  return `<div class="day"><div class="dh">${n} <span>${dl(d)}</span></div>${h||'<div class="none">Nada neste filtro</div>'}${(i==2||i==6)&&W0>=1&&W0<=8?KN(W0+'-'+i):''}</div>`}).join('');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-b],[data-v],[data-t],[data-x],[data-w],[data-f],[data-o],#rs');if(b&&b.dataset.b){const q=EP[+b.dataset.b];BW=q[6];BN=q[1]+' · '+q[2];W0=WT(BW);V='cal';R();window.scrollTo&&window.scrollTo(0,0);return}
+ if(!b)return;
+ if(b.dataset.v){V=b.dataset.v;R();calc()}
+ else if(b.dataset.t){const k=b.dataset.t,v=$('tv-'+k).value.trim().replace(',','.'),d=$('td-'+k).value||new Date().toISOString().slice(0,10);if(NUM.has(k)?parseFloat(v)>0:tp(v)>0){const a=(S.t||(S.t={}))[k]||(S.t[k]=[]);a.push({d,v});a.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);save();R();calc()}}
+ else if(b.dataset.x){const[k,i]=b.dataset.x.split(':');S.t[k].splice(+i,1);save();R();calc()}
+ else if(b.dataset.w){W0=+b.dataset.w;R()}
+ else if(b.dataset.f){F=b.dataset.f;R()}
+ else if(b.dataset.o){O[b.dataset.o]=!O[b.dataset.o];b.closest('.s').classList.toggle('open')}
+ else if(b.id=='rs'){if(arm){S={d:{},l:{},c:S.c,t:S.t};save();arm=false}else arm=true;R()}
+});
+document.addEventListener('change',e=>{const pr=e.target.dataset.pr;if(pr){const[a,k]=pr.split(':');const o=(S.p||(S.p={}))[a]||(S.p[a]={});(o[k]||(o[k]={})).r=e.target.value;save();DBW(a);return}const kk=e.target.dataset.k;if(kk){(S.k||(S.k={}))[kk]=e.target.value;save();R();return}const r=e.target.dataset.r;if(r){(S.r||(S.r={}))[r]=e.target.value;save();DBW(r);return}const id=e.target.dataset.id;if(id){S.d[id]=e.target.checked;save();DBW(id);R()}});
+document.addEventListener('input',e=>{const p=e.target.dataset.p;if(p){const[a,k]=p.split(':');const o=(S.p||(S.p={}))[a]||(S.p[a]={});(o[k]||(o[k]={})).n=e.target.value;save();DBW(a);return}const id=e.target.dataset.l;if(id){S.l[id]=e.target.value;save();DBW(id)}});
+const $=i=>document.getElementById(i),tp=s=>{s=String(s).trim().replace(',','.');if(!s)return NaN;const p=s.split(':').map(Number);return p.some(isNaN)?NaN:p.reduce((a,v)=>a*60+v,0)},
+tf=t=>{if(!isFinite(t)||t<0)return'-';t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')},
+kg=v=>(Math.round(v*2)/2).toFixed(1).replace('.',','),
+tb=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+function calc(){
+ const v=i=>$(i).value,nf=i=>parseFloat(v(i).replace(',','.'));
+ let rm=nf('rm'),w=nf('rw'),n=nf('rr'),est='';
+ if(!(rm>0)&&w>0&&n>0){rm=w*(1+n/30);est=`<div class="hint">1RM estimado (Epley, mais fiável até 10 reps): ${kg(rm)} kg</div>`}
+ $('rmo').innerHTML=rm>0?est+tb(['%','Peso (kg)','Reps'],[[100,'1'],[95,'2'],[90,'3-4'],[85,'5-6'],[80,'7-8'],[75,'9-10'],[70,'11-12'],[65,'13-15'],[60,'16-20'],[55,'20-24'],[50,'25+']].map(([p,r])=>[p+'%',kg(rm*p/100),r]))+'<div class="hint">Pesos arredondados a 0,5 kg. Repetições estimadas.</div>':'<div class="hint">Introduz o 1RM, ou um peso e as repetições.</div>';
+ PC();
+ const o=v('eo'),d=nf('ed'),p1=tp(v('e1')),p2=tp(v('e2')),p4=tp(v('e4')),c3=nf('e3'),c5=nf('e5'),c6=nf('e6');
+ $('edl').textContent=o=='b'?'Calorias no monitor':'Distância (m)';
+ const dur=!(d>0)?NaN:o=='r'?d/1000*p1:o=='w'?d/500*p2:o=='s'?d/500*p4:d/c6*3600;
+ const m=(p,u)=>p>0&&dur>0?Math.round(dur/p*u):'-',cl=c=>c>0&&dur>0?(c*dur/3600).toFixed(1).replace('.',','):'-';
+ $('eqo').innerHTML=dur>0?`<div class="hint">Duração de referência: <b>${tf(dur)}</b></div>`+tb(['Modalidade','Metros ≈','Calorias ≈'],[['Corrida',m(p1,1000),'-'],['Remo',m(p2,500),cl(c3)],['SkiErg',m(p4,500),cl(c5)],['Echo Bike','-',cl(c6)]]):'<div class="hint">Introduz uma distância (ou calorias, na Echo Bike) e confirma os valores de referência.</div>';
+}
+document.addEventListener('input',e=>{if(e.target.closest('#calcv')&&e.target.id){(S.c||(S.c={}))[e.target.id]=e.target.value;save();calc()}});
+document.querySelectorAll('#calcv input,#calcv select').forEach(i=>{if(S.c&&S.c[i.id]!=null)i.value=S.c[i.id]});
+const DEF={s2:'7:04'},RM={dl:140,sq:130},last=k=>{const a=(S.t||{})[k]||[];return a.length?a[a.length-1].v:(DEF[k]||'')},
+bs=()=>({r:tp(last('r5')),w:tp(last('w2')),s:tp(last('s2')),f:parseFloat(last('ft'))});
+function PZ(txt){
+ const b=bs();let dl=false;
+ return txt.split('\n').map(l=>{
+  if(/^[A-D]\) /.test(l))dl=/Trap Bar|[Dd]eadlift/.test(l);
+  if(b.r>0)l=l.replace(/\b5k([+-])(\d+)(?:\/(\d+))?"/g,(m,sg,a,c)=>{const p=b.r/5,f=x=>tf(p+(sg=='-'?-x:+x));return m+` <span class="pz">(${f(+a)}${c?'-'+f(+c):''} /km)</span>`});
+  if(b.r>0)l=l.replace(/@ 5k(?=[\s,;)]|$)/g,m=>m+` <span class="pz">(${tf(b.r/5)} /km)</span>`);
+  const q=/Remo/.test(l)?b.w:/Ski/.test(l)?b.s:NaN;
+  if(q>0)l=l.replace(/pace 2k(?: \+(\d+)")?/,(m,a)=>m+` <span class="pz">(${tf(q/4+(+a||0))} /500 m)</span>`);
+  if(b.f>0&&/potência que sustentas ~30'/.test(l))l+=` <span class="pz">(≈ ${b.f} W)</span>`;
+  l=l.replace(/\b2k([+-])(\d+)"/g,(m,sg,a)=>{const o=(sg=='-'?-1:1)*+a,sk=/Ski/.test(l),rw=/Remo/.test(l),bo=sk&&rw||!sk&&!rw,p=[];if(b.s>0&&(sk||!rw))p.push((bo?'Ski ':'')+tf(b.s/4+o));if(b.w>0&&(rw||!sk))p.push((bo?'Remo ':'')+tf(b.w/4+o));return p.length?m+` <span class="pz">(${p.join(', ')} /500 m)</span>`:m});
+  if(b.f>0&&!/≈/.test(l))l=l.replace(/(\d+)(?:-(\d+))?% FTP/g,(m,x,y)=>m+` <span class="pz">(≈ ${Math.round(x*b.f/100)}${y?'-'+Math.round(y*b.f/100):''} W)</span>`);
+  if(dl||/Trap Bar|[Dd]eadlift/.test(l))l=l.replace(/(\d+)(?:-(\d+))?% (?:1RM|do RM de deadlift)/g,(m,x,y)=>m+` <span class="pz">(≈ ${Math.round(x*RM.dl/100/2.5)*2.5}${y?'-'+Math.round(y*RM.dl/100/2.5)*2.5:''} kg)</span>`);
+  return l}).join('\n');
+}
+
+function BL(txt,id){
+ const bl=[];let cur=null;const nb=h=>{const s=HS(h);cur={h:s[0],l:s[1],p:[]};bl.push(cur)};
+ const op=(t,sep)=>{const o=[];let d=0,st=0;for(let i=0;i<t.length;i++){const c=t[i];if(c=='('||c=='<')d++;else if(c==')'||c=='>')d=Math.max(0,d-1);else if(!d&&t.startsWith(sep,i)){o.push(t.slice(st,i));st=i+sep.length;i+=sep.length-1}}o.push(t.slice(st));return o};
+ const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+ const add=(t,lab)=>{if(!cur)nb('');op(t,' + ').forEach(y=>op(y,', ').forEach((x,i)=>{x=x.trim();if(!x)return;const k=x.indexOf('. Score: ');if(k>0){cur.l.push(cap(x.slice(0,k)));cur.l.push('<b>Score:</b> '+x.slice(k+9));return}cur.l.push((lab&&i==0?'<b>'+lab+':</b> ':'')+cap(x))}))};
+ const col=t=>{const r=op(t,': ');return r.length>1?[r[0],r.slice(1).join(': ')]:null};
+ const SUB=/^(Ativação|Aproximação|Séries|Na Echo Bike|Score|Regista|Teste)/;
+ // Cabeçalho só com o nome do exercício; voltas, séries, descanso e score passam para baixo
+ const HS=h=>{if(!h)return['',[]];const d=[];h=h.replace(/\s*\((Score:[^)]*)\)/,(m,s)=>{d.push('<b>Score:</b> '+s.slice(6).trim());return''}).trim();
+  const sp=h.split(' · ');h=sp[0];const after=sp.slice(1);
+  const lm=/^([A-H]\d?\)\s*)?(.*)$/.exec(h),pre=lm[1]||'';let rest=lm[2];const ex=[];
+  const pp=op(rest,', ');rest=pp[0];ex.push(...pp.slice(1));
+  const ac=/^(.*?)\s+(a cada \d.*)$/.exec(rest);if(ac&&ac[1]){rest=ac[1];ex.unshift(ac[2])}
+  return[pre+rest,(ex.length?[cap(ex.join(' · '))]:[]).concat(after.map(cap),d)]};
+ let pk=0;PZ(txt).split('\n').forEach(L=>{const l=L.trim();if(!l)return;const isP=/^(?:[A-H]\d?\)|Aquec|Pré-força|Arref|Reativo|Potência)/.test(l);LN(l);if(isP&&cur)cur.p.push(pk++)});
+ function LN(l){
+  let m=/^([A-H]\d?\))\s*(.*)$/.exec(l);
+  if(m){const c=col(m[2]);if(c&&c[0].length<70){nb(m[1]+' '+c[0]);em(c[1])}else if(!/ · /.test(m[2])&&(m[2].length>38||/ \+ /.test(m[2]))){nb(m[1]);em(m[2])}else nb(m[1]+' '+m[2]);return}
+  if(/^\d+×\d+' AMRAP/.test(l)){const r=op(l,', ');nb(r[0]);em(r.slice(1).join(', '));return}
+  if(/^Total /.test(l)){nb('Volume');em(l);return}
+  if(/\. Score: /.test(l)){const i=l.indexOf('. Score: ');em(l.slice(0,i));cur.l.push('<b>Score:</b> '+l.slice(i+9));return}
+  const c=col(l);
+  if(c&&c[0].length<60&&!/^\d+[×x]/.test(l)){if(SUB.test(c[0])&&cur)em(c[1],c[0]);else{nb(c[0]);em(c[1])}return}
+  em(l)}
+ function em(t,lab){const e=t.split(/\s(?=\d\) )/);if(e.length>1)e.forEach((x,i)=>add(x,i?0:lab));else add(t,lab)}
+ const NR=k=>`<div class="pt"><textarea class="nt" data-p="${id}:${k}" rows="1" placeholder="Notas: carga, reps, sensações">${esc(PV(id,k).n||'')}</textarea><select class="rpe" data-pr="${id}:${k}" aria-label="RPE deste exercício">${ROPT(PV(id,k).r)}</select></div>`;
+ return bl.map(b=>`<div class="bk">${b.h?`<div class="bkh">${b.h}</div>`:''}${b.l.map(x=>`<div class="bkl">${x}</div>`).join('')}${id&&b.p.length?b.p.map(NR).join(''):''}</div>`).join('');
+}
+function PC(){
+ const b=bs(),m=$('pm').value,t=tp($('pbt').value)>0?tp($('pbt').value):(m=='r'?b.r:m=='w'?b.w:b.s),run=m=='r',nm=run?'5k':'2k',p=t/(run?5:4),k=run?.8:2;
+ $('pbl').textContent=run?'O teu tempo aos 5 km':'O teu tempo aos 2 000 m';
+ if(!(t>0)){$('pto').innerHTML='<div class="hint">Escreve o teu tempo em cima (mm:ss) ou regista o teste no separador Testes.</div>';return}
+ const rows=[];
+ $('pa').value.replace(/−/g,'-').split(/[,;\s]+/).filter(Boolean).forEach(s=>{
+  const x=s.replace(/^[25]k/i,'').replace(/"$/,''),r=x?/^([+-])?(\d+)(?:\/(\d+))?$/.exec(x):[0,'+','0'];
+  if(!r)return;
+  const g=(a,u)=>tf((p+(r[1]=='-'?-a:a))*u),c=r[3];
+  const xs=[(r[1]=='-'?-1:1)*+r[2]].concat(c?[(r[1]=='-'?-1:1)*+c]:[]),ps=xs.map(z=>pf(p,z)),pc=ps.map(v=>Math.round(v)).join('-');
+  rows.push(run?[nm+(r[1]||'+')+r[2]+(c?'/'+c:'')+'"',g(+r[2],1)+(c?'-'+g(+c,1):''),pc+'%',b.f>0?ps.map(v=>Math.round(v*b.f/100)).join('-')+' W':'-']:[nm+(r[1]||'+')+r[2]+(c?'/'+c:'')+'"',g(+r[2],1)+(c?'-'+g(+c,1):''),g(+r[2],k)+(c?'-'+g(+c,k):'')]);
+ });
+ $('pto').innerHTML=`<div class="hint">Base: ${nm} em ${tf(t)}, ou ${tf(p)} ${run?'/km':'/500 m'}</div>`+(rows.length?tb(run?['Ajuste','Pace /km','% FTP','Echo Bike']:['Ajuste','Pace /500 m','1 000 m'],rows)+(run?'<div class="hint">% FTP é uma estimativa: 5k+10 = 100% e cada 1% de velocidade vale 2% de potência. Confirma pela perceção de esforço.</div>':''):'<div class="hint">Escreve ajustes como 5k-10, 5k+12 ou 5k+20/25, separados por vírgula.</div>');
+}
+const pf=(p0,x)=>Math.max(30,200*(p0+10)/(p0+x)-100);
+function BK(txt){
+ const b=bs();if(!(b.r>0))return'';
+ const p0=b.r/5,seen=[],out=[];
+ (txt.match(/\b5k[+-]\d+(?:\/\d+)?"/g)||[]).forEach(s=>{if(seen.includes(s))return;seen.push(s);
+  const m=/5k([+-])(\d+)(?:\/(\d+))?/.exec(s),sg=m[1]=='-'?-1:1,ps=[sg*+m[2]].concat(m[3]?[sg*+m[3]]:[]).map(x=>pf(p0,x));
+  out.push(s+' = '+ps.map(v=>Math.round(v)).join('-')+'% FTP'+(b.f>0?' (≈ '+ps.map(v=>Math.round(v*b.f/100)).join('-')+' W)':''))});
+ return out.length?'\nEcho Bike, por pace:\n'+out.join('\n'):'';
+}
+const ST=[['Sled Push',/Sled Push/],['Sled Pull',/Sled Pull/],['Farmers',/Farmers/],['Lunges',/Lunge/i],['Wall Balls',/Wall Ball/],['BBJ',/BBJ|Broad Jump/],['SkiErg',/Ski/],['Remo',/Remo/i]];
+const MX=[['Sled Pull','Seg manhã em janeiro, quarta a partir de fevereiro, 110-120% Race','Sáb, corrida condicionada'],['Sled Push','Sex, pesado/contraste e endurance com Echo Bike','Sáb da semana 1, corrida condicionada'],['Farmers','Sex manhã, Race +5 a +15 kg','Qua tarde, com remo'],['Lunges','Qua manhã, Race +10-20 kg e contraste','Sáb das semanas 1 e 3'],['Wall Balls','-','Qua tarde e sáb'],['BBJ','-','Qua tarde e sáb'],['SkiErg','Seg tarde, intervalos VO2','Sáb'],['Remo','Seg tarde, intervalos VO2','Qua tarde e sáb']];
+
+const TP=[
+['Ter',8,'r','Séries (feito)',[
+ ['WARM UP',['6\' fácil','2\' drills','3×200m progressivos']],
+ ['MAIN SET A',['4×1k @ 5k+15"','Descanso 2\' a andar']],
+ ['MAIN SET B',['6×200m @ 5k-20"','Descanso 90"']],
+ ['COOL DOWN',['5\' fácil']],
+ ['NOTA',['Total ~10 km','Para T-4 eu faria 3×1k e 4×200m (~7-8 km)','Compensa-se no resto da semana']]]],
+['Qua',9,'b','Openers bike e ski · ~75\'',[
+ ['BIKE · PROGRESSÃO',['4\' @ 55% FTP','4\' @ 60% FTP','4\' @ 65% FTP','4\' @ 70% FTP']],
+ ['BIKE · INTERVALOS',['5× 1\' @ 80-85% FTP / 1\' @ 50% FTP','4\' @ 60-65% FTP','4× 30" @ 100% FTP / 60" fácil','5\' fácil']],
+ ['SKI ERG',['1k fácil','3 voltas · descanso 90":','200m @ 2k+10" Ski','200m @ 2k+5" Ski','200m @ 2k+10" Ski']],
+ ['COMBO · 2 VOLTAS',['1k Echo Bike @ 60-70% FTP','2\' Echo Bike @ 95% FTP (= 5k+15", troca os 500m de corrida)','25m BBJ','25m Walking Lunges sem carga']],
+ ['FOCO',['RPE máx. 6-7 fora dos sprints','Acabar solto e rápido, nunca cansado','Sem os 5 km opcionais de corrida']]]],
+['Qui',10,'d','Descanso total',[
+ ['REST',['Zero treino, nem bike "para soltar"']],
+ ['OPCIONAL',['10\' mobilidade: anca, tornozelo, torácica']],
+ ['RECUPERAÇÃO',['Hidratação e sono','Jantar com um pouco mais de hidratos']]]],
+['Sex',11,'r','Shakeout pré-prova · ~25\'',[
+ ['REGRA DO DIA',['À hora e no local da prova, se puderes','Sapatilhas e equipamento de prova']],
+ ['WARM UP',['10\' fácil']],
+ ['DRILLS',['3× 30" acelerações progressivas','1\' a andar']],
+ ['RACE PACE',['2× 3\' @ 5k+15"','90" a andar']],
+ ['COOL DOWN',['5\' fácil + mobilidade']],
+ ['NUTRIÇÃO',['Total ≤ 4-5 km de corrida','Hidratos ~6-8 g/kg ao longo do dia','Refeições conhecidas, nada novo']]]],
+['Sáb',12,'c','Dia de prova',[
+ ['WARM UP · 25-30\'',['Acabar 5-10\' antes da partida','8\' fácil (bike ou corrida)','Mobilidade dinâmica','2× 200m @ 5k+15"','3 acelerações curtas','1-2 reps leves das estações']],
+ ['CORRIDA',['1.ª corrida @ 5k+10", não mais rápido','Seguintes @ 5k+15/20" · RPE 7-8','Última: o que sobrar']],
+ ['ERGS',['Remo @ 2k+6" Remo','Ski @ 2k+6" Ski']],
+ ['ESTAÇÕES',['Wall balls e lunges: séries partidas desde o início','Descansos curtos e planeados']],
+ ['CAFEÍNA',['3 mg/kg, 45-60\' antes (só se já usas)']]]]];
+function RTP(){
+ const refs=[['SKI ERG',['1:46/500m provisório (2k ≈ 7:04)','Um teste registado em Testes passa a mandar']],
+  ['DEADLIFT',['1RM estimado ~140 kg (120 kg × 6)','Hérnia: sem testes de 1RM, cargas com RIR ≥ 2','Trap bar de preferência']],
+  ['AGACHAMENTO',['1RM estimado ~130 kg (120 kg × 2-3, livre)','Box squat acima dos 90°: 130 kg × 5-6, só para esse exercício','Caixa sempre à mesma altura']],
+  ['VOLUME DA SEMANA',['Corrida: ~10 km (ter) + ~4 km (sex) + prova','Abaixo do teu volume habitual, como deve ser num taper']],
+  ['A FAZER',['Ensaiar o aquecimento de prova no shakeout','Hidratos e cafeína: testar antes, nunca no dia']]];
+ const B=(bl)=>bl.map(([k,ls])=>`<div class="bk"><div class="bkh">${k}</div>${ls.map(l=>`<div class="bkl">${PZ(l)}</div>`).join('')}</div>`).join('');
+ $('tapv').innerHTML='<p class="sub">Taper de 9 a 12 de dezembro, com os paces calculados a partir dos teus testes. Separador temporário, em formato de teste.</p><div class="g">'+TP.map(([n,d,t,h,bl],i)=>{const id='tp-'+i,rd=t=='d';
+  return `<div class="day"><div class="dh">${n} <span>${d} dez</span></div><div class="s${S.d[id]?' done':''}${O[id]?'':' open'}" style="--k:var(${T[t][1]})"><div class="t">${rd?'':`<input type="checkbox" data-id="${id}" ${S.d[id]||i==0?'checked':''} aria-label="Marcar como feito">`}<button class="ti" data-o="${id}"><small>${T[t][0]}</small>${h}</button></div><div class="dt">${B(bl)}${rd?'':`<input type="text" data-l="${id}" placeholder="Sensações, tempos" value="${esc(S.l[id]||'')}"><select class="rpe" data-r="${id}" aria-label="RPE da sessão"><option value="">RPE</option>${[1,2,3,4,5,6,7,8,9,10].map(v=>`<option${(S.r||{})[id]==v?' selected':''}>${v}</option>`).join('')}</select>`}</div></div></div>`}).join('')+
+ '</div><section class="day" style="margin-top:10px"><h2>Referências</h2>'+B(refs)+'</section>';
+}
+
+const PRN=['SkiErg','Sled Push','Sled Pull','Burpee Broad Jumps','Remo','Farmers Carry','Sandbag Lunges','Wall Balls'];
+const PR=[
+ {n:'Hybrid Day Leiria',c:'Pro · ~11 km de corrida, muita roxzone',t:'1:20:14',r:['4:04','4:22','4:39','4:42','5:15','5:45','5:07','4:34'],e:['4:00','1:30','5:41','4:53','4:44','3:14','5:06','8:05']},
+ {n:'Hybrid Day Estoril',c:'Pro · ~10 km de corrida',t:'1:15:18',r:['2:33','4:08','4:17','4:21','4:22','4:22','4:33','4:45'],e:['4:10','4:11','4:48','3:29','4:35','3:16','4:39','5:41']},
+ {n:'Hybrid Day Aveiro',c:'Pro · distância a confirmar',t:'1:14:15',r:['3:22','3:33','3:59','3:51','3:56','3:58','3:58','4:00'],e:['4:01','3:34','5:24','4:18','4:19','3:07','5:04','6:42']},
+ {n:'Hybrid Day Vigo',c:'Pro · Final AG (Champions Day), 12 dez 2026 · 8,4 km (1260 + 6×1034 + 900 m) · 12.º geral, 3.º AG',t:'1:07:17',r:['5:04','4:19','4:28','4:22','4:30','4:30','4:30','3:54'],e:['4:14','2:45','3:16','2:44','4:19','1:47','3:43','5:43']}];
+function RPR(){
+ const sm=a=>a.reduce((x,y)=>x+tp(y),0);
+ const res=PR.map(p=>{const R=sm(p.r),E=sm(p.e),T=tp(p.t);return[`<b>${p.n}</b><br><small>${p.c}</small>`,p.t,tf(R),tf(E),tf(T-R-E)]});
+ const st=PRN.map((n,i)=>{const v=PR.map(p=>tp(p.e[i])),mx=Math.max(...v),mn=Math.min(...v);return[n].concat(v.map(x=>`<span class="${x==mx?'warn':x==mn?'ok':''}">${tf(x)}</span>`))});
+ const rn=[...Array(8)].map((_,i)=>['Corrida '+(i+1)].concat(PR.map(p=>p.r[i])));
+ const B=(k,ls)=>`<div class="bk"><div class="bkh">${k}</div>${ls.map(l=>`<div class="bkl">${l}</div>`).join('')}</div>`;
+ $('prv').innerHTML='<section class="day"><h2>Calendário 2027</h2>'+tb(['Data','Prova','Prioridade','Preparação'],[['23 jan','Liga Híbrida Andalucía','B','Redução prévia de carga; formato 8 corridas + 8 estações, distância anunciada semanas antes'],['27 fev','Hybrid Vortex Sprint','B','Redução de carga na semana da prova, taper 5-7 dias'],['15 mai','DEKA FIT, Lisboa','A','Bloco específico de 4 semanas em abril, taper 7 dias'],['12 jun','Tryka 500, Madrid','A','Recuperação, 2 semanas de sleds pesados e thrusters, mini-taper de 7 dias'],['6 mar','Liga Híbrida Andalucía','B','Uma semana depois do Vortex: recuperar e ativar, sem taper novo'],['30 out','Deadly Dozen, Málaga','por definir','Bloco específico em set-out, se te inscreveres']])+'<div class="bk"><div class="bkh">Periodização por camadas</div><div class="bkl">Jan-fev: velocidade, VO2 e força máxima</div><div class="bkl">Mar-abr: limiar e resistência de força</div><div class="bkl">Mai-jun: específico DEKA e Tryka</div><div class="bkl">Jul-ago: reconstruir (velocidade, força máxima)</div><div class="bkl">Set-out: limiar e específico Deadly Dozen</div></div></section>'+'<p class="sub">Resultados do Hybrid Splits. Cada prova tem distâncias e roxzone diferentes, e a roxzone não é contada da mesma forma: às vezes entra na corrida, às vezes na estação (entrar e sair do remo, por exemplo). Usa isto para ver padrões, não paces exatos. Para paces reais, usa as voltas do Garmin.</p>'+
+ '<section class="day"><h2>Resumo</h2>'+tb(['Prova','Total','Corrida','Estações','Roxzone e transições'],res)+'</section>'+
+ '<section class="day" style="margin-top:10px"><h2>Estações</h2><div class="hint">A verde o melhor tempo, a vermelho o pior.</div>'+tb(['Estação'].concat(PR.map(p=>p.n.replace('Hybrid Day ',''))),st)+'</section>'+
+ '<section class="day" style="margin-top:10px"><h2>Corridas</h2>'+tb(['Troço'].concat(PR.map(p=>p.n.replace('Hybrid Day ',''))),rn)+'</section>'+
+ '<section class="day" style="margin-top:10px"><h2>Leitura</h2>'+
+ B('Vigo, 12 dez 2026 · 1:07:17',['Melhor prova da época: 12.º Pro, 3.º no grupo de idade','Corrida 35:34 a 4:15/km · estações 28:29 · roxzone 3:16'])+
+ B('Prioridade 1 · Wall Balls',['5:43 em Vigo: continua a estação mais longa (5:41 a 8:05 nas 4 provas)','Wall balls à segunda em janeiro (pesadas e com fadiga), EMOM de quarta e blocos no fim dos sábados'])+
+ B('Prioridade 2 · Pacing da corrida',['Vigo: 4:01/km no 1.º troço, 4:10-4:18 do 2.º ao 4.º, 4:19-4:21 do 5.º ao 8.º','Sair a ~4:10 no 1.º troço; o fecho a 4:20 é o ritmo real de prova','Corrida condicionada de sábado contínua a 5k+10-20"'])+
+ B('Prioridade 3 · Transições nos ergs',['Vigo: Ski a 1:54-1:57/500 m e remo a 1:54-1:58/500 m no monitor','1000 m a esses paces dão ~3:50; os 4:14 e 4:19 da prova têm ~25" de entrar, ajustar e sair em cada erg','Treinar a entrada e a saída: correr → erg → correr nos sábados, com o erg já regulado'])+
+ B('Melhorias claras',['Sled pull 3:16 (antes 4:48-5:41), lunges 3:43 (antes 4:39-5:06), BBJ 2:44 (antes 3:29-4:53), farmers 1:47','Mesmas cargas e distâncias: a melhoria é real','Primeira prova em controlo e com estratégia. RPE 8, joelho sem dor nem inchaço no dia seguinte'])+B('Falta · corrida mais rápida e mais constante',['Variação entre troços de 4:01 a 4:21/km','Objetivo do Vortex: troços com menos de 10" de diferença entre si','Terças de VO2 em jan-fev para subir a velocidade; sábados contínuos ao ritmo-alvo, troço a troço'])+B('A registar na próxima prova',['Voltas do Garmin por troço (distância real e pace)','Pace médio do remo e do ski no monitor','Distância total de corrida da prova'])+'</section>';
+}
+
+const EP=[
+['dez','14-31 dez 2026','Recuperação e ponte','Pós-Vigo: recuperação, depois força leve e corrida a subir para ~20 km/semana','Sem intensidade nem força pesada até 20 dez · 21-27 dez: semana normal com testes de 5RM, um por dia · 28 dez-3 jan: semana normal com testes de 2k no Ski e no Remo; 1 jan descanso','d',[9,10,11]],
+['jan','4-31 jan','Bloco 1 · 4 semanas','Velocidade e VO2 · força máxima · standards de movimento','<b>23 jan · Liga Híbrida Andalucía (B)</b>: a semana 3 passa a semana de prova e faz de alívio · 24 jan descanso · 25-31 jan é semana de carga (sem deload) · O teste de deadlift fica para abril','b',[0,1,2,3,4]],
+['fev','1-21 fev','Bloco 2 · 3 semanas','Velocidade e VO2 · força máxima · específico do Sprint','Sleds pesados passam para quarta','b',[5,6,7]],
+['fev','22-28 fev','Semana de prova','Taper 5-7 dias','<b>27 fev · Hybrid Vortex Sprint (B)</b>','p',[8]],
+['mar','1-7 mar','Recuperar e prova','Recuperar do Vortex e reativar, sem taper novo','<b>6 mar · Liga Híbrida Andalucía (B)</b> · Esta semana faz de deload do bloco 3','p',[]],
+['mar','8-28 mar','Bloco 3 · 3 semanas','Limiar · resistência de força (ombros e wall balls em fadiga) · técnica sob fadiga','Sem deload no fim: a semana de 1-7 mar já o fez','b',[]],
+['abr','29 mar-18 abr','Bloco 4 · 3 semanas','Limiar · estações DEKA entram já (dead ball, RAM, tank, step-overs, air bike)','Última janela para exercícios novos antes do DEKA','b',[]],
+['abr','19-25 abr','Deload','65-70%, RIR 3-4','Testes: 5 km, 5RM deadlift, 150 m BBJ (passaram de março)','d',[]],
+['mai','26 abr-9 mai','Específico DEKA · 2 semanas','10×500 m com zonas DEKA, transições','Nada de novo','b',[]],
+['mai','10-16 mai','Semana de prova','Taper 7 dias','<b>15 mai · DEKA FIT, Lisboa (A)</b>','p',[]],
+['mai','17-23 mai','Recuperação','Volume baixo, mais bike','','d',[]],
+['jun','24 mai-6 jun','Específico Tryka · 2 semanas','Sleds pesados (200/150 kg), 60 thrusters, 8×500 m','','b',[]],
+['jun','7-13 jun','Mini-taper','7 dias','<b>12 jun · Tryka 500, Madrid (A)</b>','p',[]],
+['jun','14-27 jun','Transição · 2 semanas','Treino livre e leve, recuperar cabeça e articulações','','d',[]],
+['jul','28 jun-25 jul','Bloco 5 · 3+1','Velocidade e VO2 · força máxima · reconstruir','Deload 19-25 jul: bateria completa de testes + screening','b',[]],
+['ago','26 jul-22 ago','Bloco 6 · 3+1','VO2 · força máxima e resistência de ombro (preparar o Deadly Dozen)','Deload 16-22 ago','b',[]],
+['set','23 ago-19 set','Bloco 7 · 3+1','Limiar · resistência de força','Deload 13-19 set com testes: 5 km, 2k remo/ski, FTP','b',[]],
+['out','20 set-24 out','Específico Deadly Dozen · 4+1','12×400 m em pista, KB/DB com 30-60 reps, carries longos','Nada de novo a partir de meados de setembro','b',[]],
+['out','25-31 out','Semana de prova','Taper 7 dias','<b>30 out · Deadly Dozen, Málaga (por definir)</b>','p',[]],
+['nov','1-8 nov','Recuperação','Volume baixo','','d',[]],
+['nov','9 nov-5 dez','Bloco 8 · 3+1','Se houver finais: limiar e específico. Se não: base e força','Deload 29 nov-5 dez','b',[]],
+['dez','6-19 dez','Finais (se apurado)','Específico + taper','<b>Finais em dezembro, data por confirmar</b>','p',[]],
+['dez','20-31 dez','Transição','Descanso ativo, preparar 2028','','d',[]]];
+function REP(){
+ const col={b:'--f',p:'--c',d:'--d'};
+ $('epv').innerHTML='<p class="sub">Esqueleto da época. O detalhe dia a dia é escrito um mês de cada vez. Provas novas encaixam aqui: as C entram numa semana normal; as A e B mexem nos blocos à volta.</p>'+
+ '<div class="g">'+EP.map(([m,d,b,f,n,k,wk],i)=>`<div class="day" style="border-left:4px solid var(${col[k]})"><div class="dh">${d}</div><div class="bk"><div class="bkh">${b}</div><div class="bkl">${f}</div>${n?`<div class="bkl">${n}</div>`:''}</div>${wk.length?`<button class="tb on" data-b="${i}" style="margin-top:8px;width:100%">Abrir semanas →</button>`:'<div class="hint">Detalhe escrito no fim do mês anterior</div>'}</div>`).join('')+'</div>'+
+ '<section class="day" style="margin-top:10px"><h2>Legenda</h2><div class="bk"><div class="bkl"><b style="color:var(--f)">■</b> Bloco de carga</div><div class="bkl"><b style="color:var(--c)">■</b> Semana de prova</div><div class="bkl"><b style="color:var(--d)">■</b> Deload, recuperação ou transição</div></div><div class="bk"><div class="bkh">Regras da época</div><div class="bkl">Camadas: velocidade e VO2 → limiar → específico de prova</div><div class="bkl">Força: máxima todo o ano; resistência de força sobe perto das provas</div><div class="bkl">Nada de novo nas 4-6 semanas antes de uma prova A</div><div class="bkl">5 km de teste no máximo de 2 em 2 meses</div></div></section>';
+}
+function RD(){
+ let bad=0;
+ const WK=W0>=5&&W0<=8?[5,6,7,8]:[1,2,3,4];
+ const rows=ST.map(([n,re])=>[n].concat(WK.map(w=>{const ds=[];DAYS[w].forEach(([dn,d,ss],i)=>{if(ss.some(x=>re.test(x.d)))ds.push(i)});const b=ds.length>3||ds.some((v,k)=>k>1&&v-ds[k-2]==2)||(/^Sled/.test(n)&&ds.includes(2)&&w<5);if(b)bad++;return `<span class="${b?'warn':''}">${ds.map(i=>D[i]).join(', ')||'-'}</span>`})));
+ $('distv').innerHTML='<div class="g cg"><section class="day"><h2>Regras do bloco</h2><div class="tx">1. No máximo 2 dias seguidos de estímulo do mesmo exercício ou grupo muscular, depois descanso.\n2. Quando uma estação se repete na semana, muda a intenção: força (acima do peso de prova), específica (peso de prova, em fadiga) ou acessória (leve).\n3. Janeiro: quarta sem sleds. A partir de fevereiro, o sled pull pesado passa para quarta (descanso na quinta) e a segunda fica com mão sobre mão leve. Ao sábado, os sleds só aparecem em corrida condicionada.\n4. Quinta é core e recuperação (sem carga nas pernas); segunda tarde tem um extra curto de core.\n5. Variar o estímulo com swings, DB snatch, box step-overs e carries, para o mesmo efeito sem monotonia.\n6. Corrida só à terça (intervalada) e ao sábado (intercalada); domingo sem corrida. Corrida conservadora por causa do joelho: build-up e arrefecimento nos ergs, o volume de corrida fica nas séries. O resto do volume aeróbio vem da bike e dos ergómetros.\n7. Bloco 3+1: a semana 4 baixa tudo (força e corrida) para 65-70% do RM e RIR 3-4. Exceção em janeiro: a semana da prova de 23 jan faz esse alívio e a semana 4 é de carga.\n8. Força: esforços máximos com pouco volume (1-5 reps, RIR 1-3, ~3 min entre séries do principal, ocupados com o acessório emparelhado).\n9. Nada de cadeia posterior pesada, excêntrico ou exercício novo na véspera de corrida-chave. Sexta é moderada de propósito.\n10. Cansado? Corta volume, não carga: primeiro acessórios, depois séries, só depois a carga.\n11. Nada de exercício ou formato novo nas 4-6 semanas antes de uma prova A.\n12. Dor: até 3/10 e sem piorar em 24 h, treino normal; 4-5/10 que volta ao normal em 24 h, ajusta; mais do que isso, reduz ou para e avisa. Regista a dor do joelho à quarta e ao domingo, no calendário (metade dos problemas não obriga a parar e só se vê assim).\n13. Semana de prova: metade do volume, a mesma intensidade. Sem saltos, pogos, potência nem lunges com carga: o impacto fica só para a corrida.\n14. Força até 60 min. Super-séries e séries compostas com 2 exercícios no máximo (exceção: press + pull-ups em contraste com ring rows). Exercício principal emparelhado com 1 acessório que não compete; contrastes (principal + salto ou lançamento) ficam sozinhos, com 2 a 2,5 min. Potência nos descansos dos feeders. Quarta e sexta, as duas sessões seguidas até 1h45. Em fevereiro (contrastes), o conditioning de quarta e sexta fica pelo menos 3 h depois da força, sempre que der; se for seguido, força primeiro. Sábado 75-90 min.\n15. Periodização por camadas: o método de força segue o objetivo do bloco. Janeiro força máxima (séries pesadas simples, potência só como estímulo nos feeders); fevereiro conversão em potência (contrastes); março-abril resistência de força; maio-junho específico. Exercícios principais fixos dentro do bloco para progredir; complementares rodam todas as semanas; mudam os principais quando muda o bloco.\n16. Tempos de cada treino por excesso: contam o aquecimento, todos os descansos e as trocas de material. Na prática deve demorar um pouco menos.\n17. Potência: pliometria de pernas só à quarta. Segunda só lançamentos de bola (sem impacto). Sexta sem saltos: no dia seguinte há corrida condicionada.\n18. Véspera de prova sem corrida: ativação na bike ou nos ergs, com wall balls e sled push leves.\n19. Ergs em prova e nos sábados: erg já regulado, entrar e sair em menos de 10 segundos. Wall balls em séries de 15 com 3 respirações entre elas (15-15-15-15-10-10-10-10 para 100).</div></section><section class="day"><h2>Onde está cada estação</h2>'+tb(['Estação','Força','Específico'],MX)+'</section></div><section class="day" style="margin-top:10px"><h2>Verificação automática</h2><div class="hint">Lê os treinos do calendário e mostra os dias em que cada estação aparece. Mostra o mês da semana aberta no calendário. A vermelho: mais de 3 dias, 3 dias seguidos ou sleds à quarta em janeiro.</div>'+tb(['Estação'].concat(WK.map(w=>'Sem '+w)),rows)+`<div class="hint ${bad?'warn':'ok'}">${bad?bad+' conflito(s) encontrado(s)':'Sem conflitos neste bloco'}</div></section>`;
+}
+const NUM=new Set(['ft','eng','dl5','dl10','sq5','sq10','sp5','sp10']),UN={ft:' W',eng:' rondas'};
+const TD=[['r5','Corrida 5 km','mm:ss','ex.: 18:30',"Aquec.: 10-15' fácil, 5' drills, 4×150 m progressivos. Teste: 5 000 m em plano, sempre com as mesmas sapatilhas, ritmo constante desde o início. Regista tempo, FC média e máxima, RPE."],
+['w2','Remo 2 000 m','mm:ss','ex.: 6:30',"Aquec.: 5' fácil (18-20 spm), 3×250 m a subir, 2' de pausa. Teste: damper 4-6, monitor em distância. Melhor fazer negative split do que rebentar."],
+['s2','SkiErg 2 000 m','mm:ss','ex.: 7:04',"Aquec.: 3' fácil, 5×(20\" a ritmo de prova / 40\" fácil), mobilidade de ombro. Teste: damper 4-5, usar a anca e não só os braços. Sem teste, o plano usa 1:46/500 m."],
+['ft',"Echo Bike, FTP","W",'ex.: 250',"Echo Bike: potência média de 30' (protocolo TLW que já usas). Na BikeErg, o manual TLW usa 20' à potência média máxima. Aquec. 10' fácil + 3×90\" progressivos."],
+['wb','150 Wall Balls','mm:ss','ex.: 7:30',"For time, bola de 9 kg a 3 m. Aquec.: 5' de ativação, air squats, 3×10 a subir. Regista também quantas vezes partiste."],
+['bbj','150 m Burpee Broad Jumps','mm:ss','ex.: 6:00',"For time. Aquec.: mobilidade de anca, 3×10 broad jumps, 3×5 burpees. Regista os parciais a cada 25 m."],
+['eng','TLW Engine Test','rondas','ex.: 6',"EMOM de 4' até falhar: min 1 SkiErg 18 kcal, min 2 Remo 18 kcal, min 3 Bike 18 kcal, min 4 18 Burpees-to-Bumper. Regista as rondas completas."],
+['dl5','Deadlift 5RM','kg','ex.: 125',"Hérnia: trap bar ou convencional controlado, máximo 4 tentativas, 3' entre tentativas. Para ao primeiro sinal de técnica a falhar."],
+['dl10','Deadlift 10RM','kg','ex.: 110',"Carga mais pesada para 10 reps limpas. Máximo 4 tentativas, 3' entre elas. Num dia diferente do 5RM."],
+['sq5','Back Squat 5RM','kg','ex.: 115',"Agachamento livre abaixo da paralela, safeties montadas. Máximo 4 tentativas, 3' entre elas."],
+['sq10','Back Squat 10RM','kg','ex.: 100',"Carga mais pesada para 10 reps limpas. Num dia diferente do 5RM."],
+['sp5','Strict Press 5RM','kg','ex.: 60',"Barra, sem impulso das pernas. Máximo 4 tentativas, 3' entre elas."],
+['sp10','Strict Press 10RM','kg','ex.: 52,5',"Carga mais pesada para 10 reps limpas."]];
+const ep=(w,r)=>w*(1+r/30),e1=k=>{const a=parseFloat(last(k+'5')),b=parseFloat(last(k+'10')),v=[];if(a>0)v.push(ep(a,5));if(b>0)v.push(ep(b,10));return v.length?Math.round(v.reduce((x,y)=>x+y)/v.length/2.5)*2.5:0};
+const SCR=[['Tornozelo','Knee to wall (distância parede-1.º dedo, comparar lados)','Calf raise a uma perna, 10× (contar reps e RPE, assimetria <10%)'],['Joelho','Y-Balance (anterior: diferença >4 cm ou alcance <90%)','Single-leg squat, 10× (tronco, bacia, joelho para dentro)'],['Anca','FABER','Thomas test','Rotação interna em decúbito ventral (assimetria >10%)'],['Ombro','Rotação externa resistida (dor?)','Arco doloroso em flexão e abdução (até 3 kg)'],['Cadeia posterior','Sit-and-reach']];
+function RT(){
+ const today=new Date().toISOString().slice(0,10);
+ $('testv').innerHTML='<p class="sub">O resultado mais recente alimenta os paces do calendário e das calculadoras.</p><div class="g cg">'+TD.map(([k,n,u,ph,pr])=>{
+  const a=(S.t||{})[k]||[],T=!NUM.has(k),pc=v=>/^(r5|w2|s2)$/.test(k)?tf(tp(v)/(k=='r5'?5:4))+(k=='r5'?' /km':' /500 m'):'-';
+  const rows=a.map((e,i)=>{const q=a[i-1],df=q?(T?tp(e.v)-tp(q.v):e.v-q.v):null;
+   return `<tr><td>${e.d.slice(8)}/${e.d.slice(5,7)}/${e.d.slice(0,4)}</td><td>${e.v}</td><td>${pc(e.v)}</td><td>${df==null?'-':(df<0?'−':'+')+(T?tf(Math.abs(df)):Math.abs(df)+(UN[k]||' kg'))}</td><td><button class="rs" data-x="${k}:${i}" aria-label="Remover resultado">×</button></td></tr>`}).reverse();
+  return `<section class="day"><h2>${n}</h2><label>Resultado (${u})<input id="tv-${k}" placeholder="${ph}"></label><label>Data<input id="td-${k}" type="date" value="${today}"></label><div class="hint">${pr}</div><button class="tb" data-t="${k}" style="margin-top:10px">Guardar resultado</button>${a.length?`<table><tr><th>Data</th><th>Resultado</th><th>Pace</th><th>Variação</th><th></th></tr>${rows.join('')}</table>`:'<div class="hint">Ainda sem resultados.</div>'}</section>`}).join('')+'</div>'+
+ '<section class="day" style="margin-top:10px"><h2>1RM estimado</h2><div class="hint">Epley, média das estimativas de 5RM e 10RM. Sem testes de 1RM, por causa da hérnia.</div>'+tb(['Exercício','1RM estimado'],[['Deadlift',e1('dl')?e1('dl')+' kg':'~140 kg (120 × 6)'],['Back Squat',e1('sq')?e1('sq')+' kg':'~130 kg (120 × 2-3)'],['Strict Press',e1('sp')?e1('sp')+' kg':'por testar']])+'</section>'+
+ '<section class="day" style="margin-top:10px"><h2>Screening de movimento</h2><div class="hint">No início da época e a cada 8-12 semanas. Compara sempre com o outro lado. Fisioterapeuta se houver 2 destes 3: teste positivo, inchaço, dor.</div>'+SCR.map(([z,...t])=>`<div class="bk"><div class="bkh">${z}</div>${t.map(x=>`<div class="bkl">${x}</div>`).join('')}</div>`).join('')+'</section>'+
+ '<section class="day" style="margin-top:10px"><h2>Quando testar</h2>'+tb(['Deload','Testes'],[['Dez (21 dez-3 jan)','5RM na Ponte 1, um por dia; 2k SkiErg a 28 dez e 2k Remo a 30 dez. Sem 150 Wall Balls em janeiro: a prova de 23 jan já dá esse dado'],['Fev-mar','Sem testes: Vortex (27 fev) e Liga Andalucía (6 mar). As provas são o teste'],['Abr (19-25 abr)','5 km, Deadlift 5RM, 150 m BBJ'],['Mai','Sem testes: bloco específico do DEKA'],['Jul','Bateria completa + screening, início do novo ciclo']])+'<div class="hint">No máximo 3 testes por deload, com um dia fácil entre eles. 5 km no máximo de 2 em 2 meses, por causa do joelho. 2k remo, 2k ski e FTP a cada 8-12 semanas; força e testes específicos 2-3 vezes por ano.</div></section>'+'<section class="day" style="margin-top:10px"><h2>Regras dos testes</h2><div class="tx">Um teste por dia, com um dia de descanso entre eles.\nNada de treino duro nas 24 h antes.\nAquecimento completo, sempre o mesmo material.\nRegista logo: resultado, FC, RPE e comentários.</div></section>';
+}
+calc();
+R();
+</script>
+<script>
+// Só na app: cópia dos registos e botão "voltar" do telemóvel
+if(location.hash)history.replaceState(null,'',location.pathname);
+const MK='---HYBRID---';
+function EXPT(){const o=[];DAYS.forEach((w,a)=>w.forEach(([n,d,ss],b)=>ss.forEach((x,c)=>{const id=a+'-'+b+'-'+c,p=(S.p||{})[id]||{},ks=Object.keys(p).filter(k=>p[k].n||p[k].r),kn=(S.k||{})[a+'-'+b];
+ if(!S.d[id]&&!S.l[id]&&!(S.r||{})[id]&&!ks.length&&!(c==0&&kn))return;const nm=PARTS(x.d);
+ o.push(n+' '+dl(d)+' · '+x.h+(S.d[id]?' · feito':'')+((S.r||{})[id]?' · RPE '+S.r[id]:'')+(c==0&&kn?' · joelho '+kn+'/10':''));
+ ks.forEach(k=>o.push('  '+(nm[k]||'Parte '+(+k+1))+': '+(p[k].n||'')+(p[k].r?' (RPE '+p[k].r+')':'')));if(S.l[id])o.push('  Notas: '+S.l[id])})));
+ Object.keys(S.t||{}).forEach(k=>(S.t[k]||[]).forEach(e=>o.push('Teste '+((TD.find(z=>z[0]==k)||[])[1]||k)+': '+e.v+' ('+e.d+')')));
+ return 'Hybrid, época 2027: registos\n\n'+o.join('\n')+'\n\n'+MK+'\n'+JSON.stringify(S)}
+$('exp').onclick=()=>{if(window.App&&App.share)App.share(EXPT())};
+$('imp').onclick=()=>{$('impv').hidden=!$('impv').hidden;$('impm').textContent=''};
+$('impb').onclick=()=>{try{const t=$('impt').value,i=t.lastIndexOf(MK),j=JSON.parse((i<0?t:t.slice(i+MK.length)).trim());if(!j||typeof j!='object'||!j.d||!j.l)throw 0;S=j;save();$('impt').value='';$('impm').textContent='Registos repostos.';R();calc()}catch(e){$('impm').textContent='Não reconheci esse texto. Cola tudo, incluindo a parte depois de '+MK+'.'}};
+document.addEventListener('click',()=>{const h=V=='ep'?'':'#'+V;if(h&&!location.hash)location.hash=h});
+addEventListener('hashchange',()=>{if(!location.hash&&V!='ep'){V='ep';R();scrollTo(0,0)}});
+</script>
+</body>
+</html>
+<!--HYBRID-PLANO v1798016902-->
