@@ -26,7 +26,8 @@ document.addEventListener('click',()=>{const h=V=='ep'?'':'#'+V;if(h&&!location.
 addEventListener('hashchange',()=>{if(!location.hash&&V!='ep'){V='ep';R();scrollTo(0,0)}});
 </script>
 '''
-j=h.rindex('</body>');h=h[:j]+app+h[j:]
+rel=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'relogio.js'),encoding='utf-8').read()
+j=h.rindex('</body>');h=h[:j]+app+'<script>\n'+rel+'</script>\n'+h[j:]
 
 h=h.rstrip()+'\n<!--HYBRID-PLANO v%d-->\n'%int(time.time())
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'plano.html'),'w',encoding='utf-8',newline='\n').write(h)
