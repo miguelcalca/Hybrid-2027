@@ -898,9 +898,12 @@ function BL(txt,id){
   const lm=/^([A-H]\d?\)\s*)?(.*)$/.exec(h),pre=lm[1]||'';let rest=lm[2];const ex=[];
   const pp=op(rest,', ');rest=pp[0];ex.push(...pp.slice(1));
   const ac=/^(.*?)\s+(a cada \d.*)$/.exec(rest);if(ac&&ac[1]){rest=ac[1];ex.unshift(ac[2])}
-  return[pre+rest,(ex.length?[cap(ex.join(' · '))]:[]).concat(after.map(cap),d)]};
+  return[pre+rest,ex.map(cap).concat(after.map(cap),d)]};
  let pk=0;PZ(txt).split('\n').forEach(L=>{const l=L.trim();if(!l)return;const isP=/^(?:[A-H]\d?\)|Aquec|Pré-força|Arref|Reativo|Potência)/.test(l);LN(l);if(isP&&cur)cur.p.push(pk++)});
  function LN(l){
+  // Descanso entre blocos: faixa própria, fora da lista de exercícios
+  const ds=/^Descanso(?! total)\b:?\s*([\d-]+['"](?:\d+")?)(.*)$/.exec(l);
+  if(ds){const f=/depois finisher (.*?): (.*)$/.exec(ds[2]);bl.push({ds:'Descanso '+ds[1]+(f?'':ds[2]),l:[],p:[]});cur=null;if(f){nb('Finisher');cur.l.push(cap(f[1]));em(f[2])}return}
   let m=/^([A-H]\d?\))\s*(.*)$/.exec(l);
   if(m){const c=col(m[2]);if(c&&c[0].length<70){nb(m[1]+' '+c[0]);em(c[1])}else if(!/ · /.test(m[2])&&(m[2].length>38||/ \+ /.test(m[2]))){nb(m[1]);em(m[2])}else nb(m[1]+' '+m[2]);return}
   if(/^\d+×\d+' AMRAP/.test(l)){const r=op(l,', ');nb(r[0]);em(r.slice(1).join(', '));return}
@@ -909,9 +912,13 @@ function BL(txt,id){
   const c=col(l);
   if(c&&c[0].length<60&&!/^\d+[×x]/.test(l)){if(SUB.test(c[0])&&cur)em(c[1],c[0]);else{nb(c[0]);em(c[1])}return}
   em(l)}
- function em(t,lab){const e=t.split(/\s(?=\d\) )/);if(e.length>1)e.forEach((x,i)=>add(x,i?0:lab));else add(t,lab)}
+ function em(t,lab){const e=t.split(/\s(?=\d\) )/);const EM=cur&&/EMOM/.test(cur.h);if(e.length>1)e.forEach((x,i)=>{if(EM){const k=/^\d\) (?:\d+-)?(\d+)" /.exec(x);x=x.trim()+(k?' → '+(60-k[1])+'" de descanso':' → descansa o que sobrar do minuto')}add(x,i?0:lab)});else add(t,lab)}
  const NR=k=>`<div class="pt"><textarea class="nt" data-p="${id}:${k}" rows="1" placeholder="Notas: carga, reps, sensações">${esc(PV(id,k).n||'')}</textarea><select class="rpe" data-pr="${id}:${k}" aria-label="RPE deste exercício">${ROPT(PV(id,k).r)}</select></div>`;
- return bl.map(b=>`<div class="bk">${b.h?`<div class="bkh">${b.h}</div>`:''}${b.l.map(x=>`<div class="bkl">${x}</div>`).join('')}${id&&b.p.length?b.p.map(NR).join(''):''}</div>`).join('');
+ // Descansos sempre em azul e a dizer entre o quê
+ const DR=(x,b)=>{const w=(/\b(ronda|volta|série)s\b/.exec(b.h+' '+b.l.join(' '))||[])[1]||'série';return x.replace(/\. Score$/,'').replace(/^Descanso ([\d-]+['"](?:\d+")?)(?=$|\. | \(a )/,'Descanso $1 entre '+w+'s')};
+ const RS=/^(?:Descanso\b|[\d-]+['"] (?:de descanso|a andar))/;
+ bl.forEach(b=>{const s=b.h+' '+b.l.join(' ');if(!b.ds&&/a cada [\d:'"]+ × \d/i.test(s)&&!/descanso|até ao fim/i.test(s))b.l.push('Descanso: o que sobrar de cada janela')});
+ return bl.map((b,i)=>b.ds?`<div class="bk ds" style="border:0;border-radius:8px;background:var(--r);color:var(--card);font-weight:700;text-align:center;padding:9px">${b.ds}${(m=>m?' antes do '+m[1]:'')(/^([A-H]\d?\))/.exec((bl[i+1]||{}).h||''))}</div>`:`<div class="bk">${b.h?`<div class="bkh">${b.h}</div>`:''}${b.l.map(x=>`<div class="bkl"${RS.test(x)?' style="color:var(--r);font-weight:700"':''}>${DR(x,b)}</div>`).join('')}${id&&b.p.length?b.p.map(NR).join(''):''}</div>`).join('');
 }
 function PC(){
  const b=bs(),m=$('pm').value,t=tp($('pbt').value)>0?tp($('pbt').value):(m=='r'?b.r:m=='w'?b.w:b.s),run=m=='r',nm=run?'5k':'2k',p=t/(run?5:4),k=run?.8:2;
@@ -1103,7 +1110,7 @@ function parte(p,v){let m=RX('^(\\d+)×(~)(?:/(lado|perna))?\\s+(.*)$').exec(p);
  return[H(p,v)]}
 function cadeia(t,v){let ps=sp(t,' + ');ps=ps.flatMap(p=>{const o=[];sp(p,', ').forEach(x=>{if(o.length&&(!/^\d/.test(x)||RX('^~ (?:fácil|a andar)').test(x)))o[o.length-1]+=', '+x;else o.push(x)});return o});
  const o=[];ps.forEach(p=>parte(p,v).forEach(s=>{const u=o[o.length-1];if(s.k=='m'&&u&&u.k=='m')u.n+='\n'+s.n;else o.push(s)}));return o}
-const rep=(n,f,d,nome)=>{const o=[];for(let i=0;i<n;i++){o.push(...f((nome||'Série')+' '+(i+1)+' de '+n,i));if(d&&i<n-1)o.push(D(d))}return o};
+const rep=(n,f,d,nome)=>{const o=[];for(let i=0;i<n;i++){o.push(...f((nome||'Série')+' '+(i+1)+' de '+n,i));if(d&&i<n-1)o.push(D(d,'Entre '+({Ronda:'rondas',Volta:'voltas',Bloco:'blocos',Rep:'repetições',Intervalo:'intervalos',Tentativa:'tentativas',AMRAP:'AMRAPs'}[nome]||'séries')))}return o};
 function linha(l,ctx){
  const pre=/^([A-H]\d?\))\s*/.exec(l),b=lim(pre?l.slice(pre[0].length):l);let m;
  const c=sp(b,': '),cab=c.length>1?c[0]:'',cor=c.length>1?c.slice(1).join(': '):b;
@@ -1170,7 +1177,7 @@ const mm=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2
 function junta(bs,de){const o=[];bs.slice(de).forEach((b,i)=>{const ant=i?bs[de+i-1].ps.slice(-1)[0]:null,p0=b.ps[0];
  if(i&&p0.k!='r'&&!(ant&&ant.k=='r'))o.push({k:'m',n:b.nome,v:'A seguir',go:'Começar',b:b.nome});
  if((!i||(!(ant&&ant.k=='r')&&p0.k!='r'))&&p0.k=='w')o.push({k:'z',n:p0.n,s:i?5:10,v:'Prepara-te',b:b.nome});
- b.ps.forEach(p=>o.push(Object.assign({b:b.nome},p)))});return o}
+ const sg=bs[de+i+1];b.ps.forEach((p,y)=>o.push(Object.assign({b:b.nome},p,p.k=='r'&&!p.v&&sg&&y==b.ps.length-1?{v:'Antes do '+sg.nome}:{})))});return o}
 function vai(i,t0){I=i;us=-1;if(I>=P.length)return final();const p=P[I];ini=t0||Date.now();fim=p.s?ini+p.s*1000:0;if(pausa)pausa=Date.now();
  if(p.k=='w'){som(1175,650,.35);vib(500)}else if(p.k=='r'){som(440,650,.35);vib([150,100,150])}pinta()}
 function final(){acabou=true;clearInterval(tm);tm=0;ecra(false);RL.className='m';som(880,300);setTimeout(()=>som(1175,700,.35),320);vib([200,100,200,100,400]);
@@ -1206,4 +1213,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798017845-->
+<!--HYBRID-PLANO v1798019920-->

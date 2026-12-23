@@ -14,7 +14,7 @@ function parte(p,v){let m=RX('^(\\d+)×(~)(?:/(lado|perna))?\\s+(.*)$').exec(p);
  return[H(p,v)]}
 function cadeia(t,v){let ps=sp(t,' + ');ps=ps.flatMap(p=>{const o=[];sp(p,', ').forEach(x=>{if(o.length&&(!/^\d/.test(x)||RX('^~ (?:fácil|a andar)').test(x)))o[o.length-1]+=', '+x;else o.push(x)});return o});
  const o=[];ps.forEach(p=>parte(p,v).forEach(s=>{const u=o[o.length-1];if(s.k=='m'&&u&&u.k=='m')u.n+='\n'+s.n;else o.push(s)}));return o}
-const rep=(n,f,d,nome)=>{const o=[];for(let i=0;i<n;i++){o.push(...f((nome||'Série')+' '+(i+1)+' de '+n,i));if(d&&i<n-1)o.push(D(d))}return o};
+const rep=(n,f,d,nome)=>{const o=[];for(let i=0;i<n;i++){o.push(...f((nome||'Série')+' '+(i+1)+' de '+n,i));if(d&&i<n-1)o.push(D(d,'Entre '+({Ronda:'rondas',Volta:'voltas',Bloco:'blocos',Rep:'repetições',Intervalo:'intervalos',Tentativa:'tentativas',AMRAP:'AMRAPs'}[nome]||'séries')))}return o};
 function linha(l,ctx){
  const pre=/^([A-H]\d?\))\s*/.exec(l),b=lim(pre?l.slice(pre[0].length):l);let m;
  const c=sp(b,': '),cab=c.length>1?c[0]:'',cor=c.length>1?c.slice(1).join(': '):b;
@@ -81,7 +81,7 @@ const mm=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2
 function junta(bs,de){const o=[];bs.slice(de).forEach((b,i)=>{const ant=i?bs[de+i-1].ps.slice(-1)[0]:null,p0=b.ps[0];
  if(i&&p0.k!='r'&&!(ant&&ant.k=='r'))o.push({k:'m',n:b.nome,v:'A seguir',go:'Começar',b:b.nome});
  if((!i||(!(ant&&ant.k=='r')&&p0.k!='r'))&&p0.k=='w')o.push({k:'z',n:p0.n,s:i?5:10,v:'Prepara-te',b:b.nome});
- b.ps.forEach(p=>o.push(Object.assign({b:b.nome},p)))});return o}
+ const sg=bs[de+i+1];b.ps.forEach((p,y)=>o.push(Object.assign({b:b.nome},p,p.k=='r'&&!p.v&&sg&&y==b.ps.length-1?{v:'Antes do '+sg.nome}:{})))});return o}
 function vai(i,t0){I=i;us=-1;if(I>=P.length)return final();const p=P[I];ini=t0||Date.now();fim=p.s?ini+p.s*1000:0;if(pausa)pausa=Date.now();
  if(p.k=='w'){som(1175,650,.35);vib(500)}else if(p.k=='r'){som(440,650,.35);vib([150,100,150])}pinta()}
 function final(){acabou=true;clearInterval(tm);tm=0;ecra(false);RL.className='m';som(880,300);setTimeout(()=>som(1175,700,.35),320);vib([200,100,200,100,400]);
