@@ -103,7 +103,7 @@ a{color:var(--ac)}
 <div id="eqo"></div>
 <div class="hint">Equivalência por duração, não por gasto energético. As calorias são as do monitor.</div></section>
 </div></div>
-<div class="foot"><span>Pesos “Race” são os pesos Pro. Os registos ficam guardados nesta app.</span><button class="rs" id="exp">Enviar novidades</button><button class="rs" id="cop">Cópia completa</button><button class="rs" id="imp">Repor registos</button><button class="rs" id="rs">Limpar registos</button></div>
+<div class="foot"><span>Pesos “Race” são os pesos Pro. Nos sleds, os kg são os discos a pôr num sled de 35 kg. Os registos ficam guardados nesta app.</span><button class="rs" id="exp">Enviar novidades</button><button class="rs" id="cop">Cópia completa</button><button class="rs" id="imp">Repor registos</button><button class="rs" id="rs">Limpar registos</button></div>
 <div id="impv" class="day" hidden style="margin-top:10px"><label>Cola aqui o texto que guardaste com "Cópia completa"<textarea class="nt" id="impt" rows="4"></textarea></label><button class="tb" id="impb" style="margin-top:8px">Substituir os registos desta app</button><div class="hint" id="impm"></div></div>
 <script>
 const D=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],K='hyb27';
@@ -882,11 +882,11 @@ function PZ(txt){
   l=l.replace(/\b2k([+-])(\d+)"/g,(m,sg,a)=>{const o=(sg=='-'?-1:1)*+a,sk=/Ski/.test(l),rw=/Remo/.test(l),bo=sk&&rw||!sk&&!rw,p=[];if(b.s>0&&(sk||!rw))p.push((bo?'Ski ':'')+tf(b.s/4+o));if(b.w>0&&(rw||!sk))p.push((bo?'Remo ':'')+tf(b.w/4+o));return p.length?m+` <span class="pz">(${p.join(', ')} /500 m)</span>`:m});
   if(b.f>0&&!/≈/.test(l))l=l.replace(/(\d+)(?:-(\d+))?% FTP/g,(m,x,y)=>m+` <span class="pz">(≈ ${Math.round(x*b.f/100)}${y?'-'+Math.round(y*b.f/100):''} W)</span>`);
   if(dl||/Trap Bar|[Dd]eadlift/.test(l))l=l.replace(/(\d+)(?:-(\d+))?% (?:1RM|do RM de deadlift)/g,(m,x,y)=>m+` <span class="pz">(≈ ${Math.round(x*RM.dl/100/2.5)*2.5}${y?'-'+Math.round(y*RM.dl/100/2.5)*2.5:''} kg)</span>`);
-  return l.replace(/\((\+?[\d,]+(?:×[\d,]+)?(?:-[\d,]+)? kg(?: com sled| de lastro)?)\)/g,'<span class="pz">($1)</span>')}).join('\n');
+  return l.replace(/\((\+?[\d,]+(?:×[\d,]+)?(?:-[\d,]+)? kg(?: \+ sled| de lastro)?)\)/g,'<span class="pz">($1)</span>')}).join('\n');
 }
 
-// Cargas em kg ao lado de cada percentagem: pesos de prova HYROX homens Pro (Race) e Open; sleds com o peso do sled incluído; força a partir dos 5RM do separador Testes
-const KW=[['Sled Push',202,152],['Sled Pull',153,103],['Farmers',32,24],['Lunges',30,20],['Wall Ball',9,6]];
+// Cargas em kg ao lado de cada percentagem: pesos de prova HYROX homens Pro (Race) e Open; nos sleds mostra os discos a pôr, porque o peso de prova já inclui o sled (o do ginásio tem 35 kg); força a partir dos 5RM do separador Testes
+const KW=[['Sled Push',202,152],['Sled Pull',153,103],['Farmers',32,24],['Lunges',30,20],['Wall Ball',9,6]],SLED=35;
 function KG(txt){
  const r=(v,p)=>String(Math.round(v/p)*p).replace('.',','),fx=(a,b,f)=>f(a)+(b!=null&&f(b)!=f(a)?'-'+f(b):'');
  const RMX={'Strict Press':()=>e1('sp'),'Supino':()=>e1('su'),'Box Squat':()=>e1('sq'),'Trap Bar Deadlift':()=>RM.dl};
@@ -896,11 +896,11 @@ function KG(txt){
   const ac=s=>{let b=null,p=-1;KW.forEach(k=>{const i=s.lastIndexOf(k[0]);if(i>p){p=i;b=k}});return b};
   const o=l;
   l=l.replace(/@ (?:(\d+)(?:-(\d+))?% )?(Race|peso Open)(?: \+(\d+)(?:-(\d+))? kg)?(?! \(\d+ kg\)| \+\d)/g,(m,a,b,w,c,d,at)=>{const k=ac(o.slice(0,at))||ex;if(!k)return m;ex=k;const base=w=='Race'?k[1]:k[2],sl=/^Sled/.test(k[0]);let t;
-   if(sl)t=(a?fx(+a,b&&+b,x=>+x==100?String(base):r(base*x/100,5)):base)+' kg com sled';
+   const dc=x=>+x==100?r(base-SLED,2.5):String(Math.round(base*x/500)*5-SLED);if(sl)t=(a?fx(+a,b&&+b,dc):dc(100))+' kg + sled';
    else t=(k[0]=='Farmers'?'2×':'')+fx(base+(+c||0),d?base+ +d:null,x=>String(x))+' kg';
    return m+' ('+t+')'});
   if(!ex)ex=ac(o);
-  l=l.replace(/@ (\d+)% do sled push/g,(m,a)=>{const pu=/Sled Push @ (?:(\d+)% )?Race/,q=pu.exec(o.slice(o.indexOf(m)))||pu.exec(o);return q?m+' ('+r(202*(q[1]||100)/100*a/100,5)+' kg com sled)':m});
+  l=l.replace(/@ (\d+)% do sled push/g,(m,a)=>{const pu=/Sled Push @ (?:(\d+)% )?Race/,q=pu.exec(o.slice(o.indexOf(m)))||pu.exec(o);return q?m+' ('+(Math.round(202*(q[1]||100)/100*a/500)*5-SLED)+' kg + sled)':m});
   const ap=/^Aproxima/.test(l);l=l.replace(/ \(carga da semana 2\)/g,'');
   l=l.replace(/(\d+) (Strict Press|Supino|Box Squat|Trap Bar Deadlift|Weighted Pull-Ups) @ RIR (\d)(?:-(\d))?( \(\+[\d,]+ kg\))?/g,(m,n,e,a,b)=>{const t=+n+ +(b||a),cl=m.replace(/ \(\+[\d,]+ kg\)$/,'');
    if(e=='Weighted Pull-Ups'){const L=parseFloat(last('pu5'));return L>0?cl+' (+'+r(L-(t>=6?7.5:t==5?5:2.5),2.5)+' kg de lastro)':m}
@@ -1270,4 +1270,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798119435-->
+<!--HYBRID-PLANO v1798122336-->
