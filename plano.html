@@ -800,7 +800,7 @@ ALT['Corrida condicionada']=`Mantém a duração e o esforço (RPE 7-8) de cada 
 let S={d:{},l:{}},W0=1,F='all',O={},arm=false,V='ep',BW=[0,1,2,3,4],BN='Janeiro';
 try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
 // Resultados de testes registados pelo Claude: entram uma vez em cada dispositivo e podem ser apagados no separador Testes
-const RES=[['r5','2026-12-20','18:30'],['w2','2026-12-20','7:12'],['sp5','2026-12-21','60'],['pu5','2026-12-22','27.5'],['sq5','2026-12-23','150']];
+const RES=[['ft','2026-12-20','284'],['r5','2026-12-20','18:30'],['w2','2026-12-20','7:12'],['sp5','2026-12-21','60'],['pu5','2026-12-22','27.5'],['sq5','2026-12-23','150']];
 (()=>{const T=S.t||(S.t={}),J=S.rs||(S.rs=[]);['dl10','sq10','sp10'].forEach(k=>{delete T[k]});RES.forEach(([k,d,v])=>{const q=k+d;if(J.includes(q))return;J.push(q);const a=T[k]||(T[k]=[]);if(!a.some(e=>e.d==d)){a.push({d,v});a.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}});try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}})();
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -882,8 +882,31 @@ function PZ(txt){
   l=l.replace(/\b2k([+-])(\d+)"/g,(m,sg,a)=>{const o=(sg=='-'?-1:1)*+a,sk=/Ski/.test(l),rw=/Remo/.test(l),bo=sk&&rw||!sk&&!rw,p=[];if(b.s>0&&(sk||!rw))p.push((bo?'Ski ':'')+tf(b.s/4+o));if(b.w>0&&(rw||!sk))p.push((bo?'Remo ':'')+tf(b.w/4+o));return p.length?m+` <span class="pz">(${p.join(', ')} /500 m)</span>`:m});
   if(b.f>0&&!/≈/.test(l))l=l.replace(/(\d+)(?:-(\d+))?% FTP/g,(m,x,y)=>m+` <span class="pz">(≈ ${Math.round(x*b.f/100)}${y?'-'+Math.round(y*b.f/100):''} W)</span>`);
   if(dl||/Trap Bar|[Dd]eadlift/.test(l))l=l.replace(/(\d+)(?:-(\d+))?% (?:1RM|do RM de deadlift)/g,(m,x,y)=>m+` <span class="pz">(≈ ${Math.round(x*RM.dl/100/2.5)*2.5}${y?'-'+Math.round(y*RM.dl/100/2.5)*2.5:''} kg)</span>`);
-  return l}).join('\n');
+  return l.replace(/\((\+?[\d,]+(?:×[\d,]+)?(?:-[\d,]+)? kg(?: com sled| de lastro)?)\)/g,'<span class="pz">($1)</span>')}).join('\n');
 }
+
+// Cargas em kg ao lado de cada percentagem: pesos de prova HYROX homens Pro (Race) e Open; sleds com o peso do sled incluído; força a partir dos 5RM do separador Testes
+const KW=[['Sled Push',202,152],['Sled Pull',153,103],['Farmers',32,24],['Lunges',30,20],['Wall Ball',9,6]];
+function KG(txt){
+ const r=(v,p)=>String(Math.round(v/p)*p).replace('.',','),fx=(a,b,f)=>f(a)+(b!=null&&f(b)!=f(a)?'-'+f(b):'');
+ const RMX={'Strict Press':()=>e1('sp'),'Supino':()=>e1('su'),'Box Squat':()=>e1('sq'),'Trap Bar Deadlift':()=>RM.dl};
+ let ex=null;
+ return String(txt).split('\n').map(l=>{
+  if(/^[A-H]\d?\)/.test(l))ex=null;
+  const ac=s=>{let b=null,p=-1;KW.forEach(k=>{const i=s.lastIndexOf(k[0]);if(i>p){p=i;b=k}});return b};
+  const o=l;
+  l=l.replace(/@ (?:(\d+)(?:-(\d+))?% )?(Race|peso Open)(?: \+(\d+)(?:-(\d+))? kg)?(?! \(\d+ kg\)| \+\d)/g,(m,a,b,w,c,d,at)=>{const k=ac(o.slice(0,at))||ex;if(!k)return m;ex=k;const base=w=='Race'?k[1]:k[2],sl=/^Sled/.test(k[0]);let t;
+   if(sl)t=(a?fx(+a,b&&+b,x=>+x==100?String(base):r(base*x/100,5)):base)+' kg com sled';
+   else t=(k[0]=='Farmers'?'2×':'')+fx(base+(+c||0),d?base+ +d:null,x=>String(x))+' kg';
+   return m+' ('+t+')'});
+  if(!ex)ex=ac(o);
+  l=l.replace(/@ (\d+)% do sled push/g,(m,a)=>{const pu=/Sled Push @ (?:(\d+)% )?Race/,q=pu.exec(o.slice(o.indexOf(m)))||pu.exec(o);return q?m+' ('+r(202*(q[1]||100)/100*a/100,5)+' kg com sled)':m});
+  const ap=/^Aproxima/.test(l);l=l.replace(/ \(carga da semana 2\)/g,'');
+  l=l.replace(/(\d+) (Strict Press|Supino|Box Squat|Trap Bar Deadlift|Weighted Pull-Ups) @ RIR (\d)(?:-(\d))?( \(\+[\d,]+ kg\))?/g,(m,n,e,a,b)=>{const t=+n+ +(b||a),cl=m.replace(/ \(\+[\d,]+ kg\)$/,'');
+   if(e=='Weighted Pull-Ups'){const L=parseFloat(last('pu5'));return L>0?cl+' (+'+r(L-(t>=6?7.5:t==5?5:2.5),2.5)+' kg de lastro)':m}
+   const x=RMX[e]();if(!(x>0))return m;let v=x/(1+t/30)*(ap?.92:1);if(e=='Box Squat')v=Math.min(v,ap?132.5:140);return cl+' ('+r(v,2.5)+' kg)'});
+  if(/Trap Bar/.test(l))l=l.replace(/\) @ (\d+(?:,\d+)?)%(?! (?:Race|FTP|do|1RM))/g,(m,a)=>m+' ('+r(RM.dl*parseFloat(a.replace(',','.'))/100,2.5)+' kg)');
+  return l}).join('\n')}
 
 function BL(txt,id){
  const bl=[];let cur=null;const nb=h=>{const s=HS(h);cur={h:s[0],l:s[1],p:[]};bl.push(cur)};
@@ -899,7 +922,7 @@ function BL(txt,id){
   const pp=op(rest,', ');rest=pp[0];ex.push(...pp.slice(1));
   const ac=/^(.*?)\s+(a cada \d.*)$/.exec(rest);if(ac&&ac[1]){rest=ac[1];ex.unshift(ac[2])}
   return[pre+rest,ex.map(cap).concat(after.map(cap),d)]};
- let pk=0;PZ(txt).split('\n').forEach(L=>{const l=L.trim();if(!l)return;const isP=/^(?:[A-H]\d?\)|Aquec|Pré-força|Arref|Reativo|Potência)/.test(l);LN(l);if(isP&&cur)cur.p.push(pk++)});
+ let pk=0;PZ(KG(txt)).split('\n').forEach(L=>{const l=L.trim();if(!l)return;const isP=/^(?:[A-H]\d?\)|Aquec|Pré-força|Arref|Reativo|Potência)/.test(l);LN(l);if(isP&&cur)cur.p.push(pk++)});
  function LN(l){
   // Descanso entre blocos: faixa própria, fora da lista de exercícios
   const ds=/^Descanso(?! total)\b:?\s*([\d-]+['"](?:\d+")?)(.*)$/.exec(l);
@@ -1209,7 +1232,8 @@ function vai(i,t0){const ant=P[I],vinha=i==I+1&&!RL.hidden;I=i;us=-1;if(I>=P.len
 // Contagem "Ronda 1/3": nos descansos mostra a ronda que acabou de ser feita
 const ct=p=>p&&p.v&&/\d+ de \d+/.test(p.v)?p.v.replace(/ · o que sobrar.*$/,'').replace(/(\d+) de (\d+)/g,'$1/$2'):'';
 const cont=i=>{const p=P[i];if(!p||p.k=='z')return ct(P[i+1]);if(ct(p)||p.k!='r')return ct(p);const a=P[i-1];return a&&a.b==p.b?ct(a):''};
-const nx=i=>{const p=P[i];return(p.s?mm(p.s)+' ':'')+p.n.split('\n').join(' + ')};
+const vv=n=>PZ(n).replace(/<[^>]*>/g,'');
+const nx=i=>{const p=P[i];return(p.s?mm(p.s)+' ':'')+vv(p.n).split('\n').join(' + ')};
 function seg(i){const o=q('rlp');o.textContent='';const x=[];for(let j=i+1;j<P.length&&x.length<2;j++)if(P[j].k!='z')x.push(j);
  const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;o.append(e)};el('small','A seguir');if(!x.length)return el('b','Fim do treino');
  const c=j=>P[j].k!='r'&&cont(j)&&cont(j)!=cont(i)?' · '+cont(j):'';el('b',nx(x[0])+c(x[0]));if(x[1])el('i','Depois: '+nx(x[1])+c(x[1]))}
@@ -1217,7 +1241,7 @@ function final(){acabou=true;clearInterval(tm);tm=0;ecra(false);RL.className='m'
  q('rlb').textContent='';q('rlq').textContent='';q('rle').textContent='Terminado';q('rlh').textContent='✓';q('rln').textContent=Object.keys(TV).map(k=>k.split('|')[0]+'\n'+Array.from(TV[k],x=>x||'-').join(' · ')).join('\n');q('rln').className='n l';q('rlp').textContent='';q('rlg').textContent=ID?'Marcar treino como feito':'Fechar'}
 function pinta(){if(acabou)return;const p=P[I],ag=pausa||Date.now(),s=p.s?Math.ceil((fim-ag)/1000):Math.floor((ag-ini)/1000);
  RL.className=p.k;q('rlb').textContent=p.b||'';q('rlq').textContent=cont(I);q('rle').textContent=ct(p)?(/o que sobrar/.test(p.v)?'O que sobrar é descanso':''):p.v||'';const h=mm(s);q('rlh').textContent=h;
- q('rln').textContent=p.n;q('rln').className='n'+(p.n.length>70?' l':'');if(sg!=I||!q('rlp').textContent){sg=I;seg(I)}
+ const nn=vv(p.n);q('rln').textContent=nn;q('rln').className='n'+(nn.length>70?' l':'');if(sg!=I||!q('rlp').textContent){sg=I;seg(I)}
  q('rlg').textContent=pausa?'Continuar':p.s?'Pausa':(p.go||'Feito');q('rl2').disabled=q('rl3').disabled=!p.s;q('rl2').style.opacity=q('rl3').style.opacity=p.s?1:.35;return s}
 function tick(){if(pausa||acabou)return;let p=P[I];while(p&&p.s&&Date.now()>=fim){const f=fim;passa(f);if(acabou)return;p=P[I]}const s=pinta();if(p.s&&s!=us){us=s;if(s<=3&&s>0){som(880,130);vib(60)}}}
 function abre(ps,id){if(!ps.length)return;P=ps;ID=id;sg=-1;I=-1;rs=0;TV={};mex=false;pausa=0;acabou=false;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}RL.hidden=false;document.body.style.overflow='hidden';if(location.hash!='#relogio')location.hash='relogio';ecra(true);clearInterval(tm);tm=setInterval(tick,150);vai(0)}
@@ -1238,7 +1262,7 @@ q('rlivre').onclick=()=>{q('rf').hidden=!q('rf').hidden};
 q('rf6').onclick=()=>{const v=[1,2,3,4,5].map(i=>Math.max(0,parseInt(q('rf'+i).value)||0));if(!v[0])return;try{localStorage.setItem(FK,JSON.stringify(v))}catch(e){}const n=Math.min(99,v[2]||1),b=Math.min(50,v[4]||1),ps=[];for(let j=0;j<b;j++){for(let i=0;i<n;i++){ps.push(W('Trabalho',v[0],'Série '+(i+1)+' de '+n+(b>1?' · bloco '+(j+1)+' de '+b:'')));if(v[1]&&i<n-1)ps.push(D(v[1]))}if(v[3]&&j<b-1)ps.push(D(v[3],'Entre blocos'))}abre(junta([{nome:'Relógio livre',ps}],0),null)};
 
 // Botões nos treinos
-function deco(){document.querySelectorAll('#grid .s').forEach(s=>{const b=s.querySelector('[data-o]');if(!b)return;const id=b.dataset.o,[w,i,j]=id.split('-').map(Number),x=DAYS[w][i][2][j];if(x.t=='d')return;const bs=blocos(x.d),dt=s.querySelector('.dt');
+function deco(){document.querySelectorAll('#grid .s').forEach(s=>{const b=s.querySelector('[data-o]');if(!b)return;const id=b.dataset.o,[w,i,j]=id.split('-').map(Number),x=DAYS[w][i][2][j];if(x.t=='d')return;const bs=blocos(KG(x.d)),dt=s.querySelector('.dt');
  const t=document.createElement('button');t.className='rb rt';t.textContent='▶ Começar o treino com relógio';t.onclick=()=>abre(bs.length?junta(bs,0):[Object.assign(H(x.h),{v:'Cronómetro'})],id);dt.prepend(t);
  const us=new Set();dt.querySelectorAll(':scope>.bk>.bkh').forEach(h=>{const c=h.textContent.trim(),k=c.slice(0,8),n=bs.findIndex((z,y)=>!us.has(y)&&z.src.startsWith(k));if(n<0)return;bs.forEach((z,y)=>{if(z.src==bs[n].src)us.add(y)});const e=document.createElement('button');e.className='rb';e.textContent='▶ Relógio';e.setAttribute('aria-label','Relógio: '+c);e.onclick=()=>abre(junta(bs,n),id);h.prepend(e)})})}
 const R0=R;R=function(){R0();deco()};deco();
@@ -1246,4 +1270,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798021074-->
+<!--HYBRID-PLANO v1798119435-->

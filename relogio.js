@@ -109,7 +109,8 @@ function vai(i,t0){const ant=P[I],vinha=i==I+1&&!RL.hidden;I=i;us=-1;if(I>=P.len
 // Contagem "Ronda 1/3": nos descansos mostra a ronda que acabou de ser feita
 const ct=p=>p&&p.v&&/\d+ de \d+/.test(p.v)?p.v.replace(/ · o que sobrar.*$/,'').replace(/(\d+) de (\d+)/g,'$1/$2'):'';
 const cont=i=>{const p=P[i];if(!p||p.k=='z')return ct(P[i+1]);if(ct(p)||p.k!='r')return ct(p);const a=P[i-1];return a&&a.b==p.b?ct(a):''};
-const nx=i=>{const p=P[i];return(p.s?mm(p.s)+' ':'')+p.n.split('\n').join(' + ')};
+const vv=n=>PZ(n).replace(/<[^>]*>/g,'');
+const nx=i=>{const p=P[i];return(p.s?mm(p.s)+' ':'')+vv(p.n).split('\n').join(' + ')};
 function seg(i){const o=q('rlp');o.textContent='';const x=[];for(let j=i+1;j<P.length&&x.length<2;j++)if(P[j].k!='z')x.push(j);
  const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;o.append(e)};el('small','A seguir');if(!x.length)return el('b','Fim do treino');
  const c=j=>P[j].k!='r'&&cont(j)&&cont(j)!=cont(i)?' · '+cont(j):'';el('b',nx(x[0])+c(x[0]));if(x[1])el('i','Depois: '+nx(x[1])+c(x[1]))}
@@ -117,7 +118,7 @@ function final(){acabou=true;clearInterval(tm);tm=0;ecra(false);RL.className='m'
  q('rlb').textContent='';q('rlq').textContent='';q('rle').textContent='Terminado';q('rlh').textContent='✓';q('rln').textContent=Object.keys(TV).map(k=>k.split('|')[0]+'\n'+Array.from(TV[k],x=>x||'-').join(' · ')).join('\n');q('rln').className='n l';q('rlp').textContent='';q('rlg').textContent=ID?'Marcar treino como feito':'Fechar'}
 function pinta(){if(acabou)return;const p=P[I],ag=pausa||Date.now(),s=p.s?Math.ceil((fim-ag)/1000):Math.floor((ag-ini)/1000);
  RL.className=p.k;q('rlb').textContent=p.b||'';q('rlq').textContent=cont(I);q('rle').textContent=ct(p)?(/o que sobrar/.test(p.v)?'O que sobrar é descanso':''):p.v||'';const h=mm(s);q('rlh').textContent=h;
- q('rln').textContent=p.n;q('rln').className='n'+(p.n.length>70?' l':'');if(sg!=I||!q('rlp').textContent){sg=I;seg(I)}
+ const nn=vv(p.n);q('rln').textContent=nn;q('rln').className='n'+(nn.length>70?' l':'');if(sg!=I||!q('rlp').textContent){sg=I;seg(I)}
  q('rlg').textContent=pausa?'Continuar':p.s?'Pausa':(p.go||'Feito');q('rl2').disabled=q('rl3').disabled=!p.s;q('rl2').style.opacity=q('rl3').style.opacity=p.s?1:.35;return s}
 function tick(){if(pausa||acabou)return;let p=P[I];while(p&&p.s&&Date.now()>=fim){const f=fim;passa(f);if(acabou)return;p=P[I]}const s=pinta();if(p.s&&s!=us){us=s;if(s<=3&&s>0){som(880,130);vib(60)}}}
 function abre(ps,id){if(!ps.length)return;P=ps;ID=id;sg=-1;I=-1;rs=0;TV={};mex=false;pausa=0;acabou=false;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}RL.hidden=false;document.body.style.overflow='hidden';if(location.hash!='#relogio')location.hash='relogio';ecra(true);clearInterval(tm);tm=setInterval(tick,150);vai(0)}
@@ -138,7 +139,7 @@ q('rlivre').onclick=()=>{q('rf').hidden=!q('rf').hidden};
 q('rf6').onclick=()=>{const v=[1,2,3,4,5].map(i=>Math.max(0,parseInt(q('rf'+i).value)||0));if(!v[0])return;try{localStorage.setItem(FK,JSON.stringify(v))}catch(e){}const n=Math.min(99,v[2]||1),b=Math.min(50,v[4]||1),ps=[];for(let j=0;j<b;j++){for(let i=0;i<n;i++){ps.push(W('Trabalho',v[0],'Série '+(i+1)+' de '+n+(b>1?' · bloco '+(j+1)+' de '+b:'')));if(v[1]&&i<n-1)ps.push(D(v[1]))}if(v[3]&&j<b-1)ps.push(D(v[3],'Entre blocos'))}abre(junta([{nome:'Relógio livre',ps}],0),null)};
 
 // Botões nos treinos
-function deco(){document.querySelectorAll('#grid .s').forEach(s=>{const b=s.querySelector('[data-o]');if(!b)return;const id=b.dataset.o,[w,i,j]=id.split('-').map(Number),x=DAYS[w][i][2][j];if(x.t=='d')return;const bs=blocos(x.d),dt=s.querySelector('.dt');
+function deco(){document.querySelectorAll('#grid .s').forEach(s=>{const b=s.querySelector('[data-o]');if(!b)return;const id=b.dataset.o,[w,i,j]=id.split('-').map(Number),x=DAYS[w][i][2][j];if(x.t=='d')return;const bs=blocos(KG(x.d)),dt=s.querySelector('.dt');
  const t=document.createElement('button');t.className='rb rt';t.textContent='▶ Começar o treino com relógio';t.onclick=()=>abre(bs.length?junta(bs,0):[Object.assign(H(x.h),{v:'Cronómetro'})],id);dt.prepend(t);
  const us=new Set();dt.querySelectorAll(':scope>.bk>.bkh').forEach(h=>{const c=h.textContent.trim(),k=c.slice(0,8),n=bs.findIndex((z,y)=>!us.has(y)&&z.src.startsWith(k));if(n<0)return;bs.forEach((z,y)=>{if(z.src==bs[n].src)us.add(y)});const e=document.createElement('button');e.className='rb';e.textContent='▶ Relógio';e.setAttribute('aria-label','Relógio: '+c);e.onclick=()=>abre(junta(bs,n),id);h.prepend(e)})})}
 const R0=R;R=function(){R0();deco()};deco();
