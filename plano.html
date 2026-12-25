@@ -904,7 +904,7 @@ function KG(txt){
    else t=(k[0]=='Farmers'?'2×':'')+fx(base+(+c||0),d?base+ +d:null,x=>String(x))+' kg';
    return m+' ('+t+')'});
   if(!ex)ex=ac(o);
-  l=l.replace(/@ (\d+)% do sled push/g,(m,a)=>{const pu=/Sled Push @ (?:(\d+)% )?Race/,q=pu.exec(o.slice(o.indexOf(m)))||pu.exec(o);return q?m+' ('+r(202*(q[1]||100)/100*a/100-SLED,5)+' kg + sled)':m});
+  l=l.replace(/@ (\d+)% do sled push/g,(m,a)=>'@ '+a+'% Race do sled push ('+r(202*a/100-SLED,5)+' kg + sled)');
   const ap=/^Aproxima/.test(l);l=l.replace(/ \(carga da semana 2\)/g,'');
   l=l.replace(/(\d+) (Strict Press|Supino|Box Squat|Trap Bar Deadlift|Weighted Pull-Ups) @ RIR (\d)(?:-(\d))?( \(\+[\d,]+ kg\))?/g,(m,n,e,a,b)=>{const t=+n+ +(b||a),cl=m.replace(/ \(\+[\d,]+ kg\)$/,'');
    if(e=='Weighted Pull-Ups'){const L=parseFloat(last('pu5'));return L>0?cl+' (+'+r(L-(t>=6?7.5:t==5?5:2.5),2.5)+' kg de lastro)':m}
@@ -1274,4 +1274,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798125737-->
+<!--HYBRID-PLANO v1798188057-->
