@@ -784,6 +784,38 @@ const RR=[[/A\) Build-up(?: aeróbio)?: [^\n]*/,"A) Build-up nos ergs (sem corre
 DAYS.forEach(w=>w.forEach(d=>d[2].forEach(x=>{if(!x||x.t!='r'||!x.d)return;let dk=0;RR.forEach(([re,to])=>{x.d=x.d.replace(re,m=>{const n=m.replace(re,to);dk+=runKM(m)-runKM(n);return n})});if(dk>0)x.d=x.d.replace(/Total ~(\d+(?:,\d+)?)k/,(m,v)=>'Total ~'+String(Math.max(1,Math.round((parseFloat(v.replace(',','.'))-dk)*2)/2)).replace('.',',')+'k')})));})();
 // Box Squat: 5RM de 150 kg (teste de 23 dez, 160 kg × 4); teto de 140 kg nas séries por segurança (hérnia)
 DAYS.forEach((w,k)=>{if(k==9||k==10)return;w.forEach(d=>d[2].forEach(x=>{if(x&&x.d)x.d=x.d.replace(/^(A\) Box Squat[^\n]*)$/m,'$1 · 5RM: 150 kg (teste de 23 dez) · Teto: 140 kg nas séries')}))});
+// Específico Liga Híbrida Andalucía, Sevilha, 23 jan (aprovado a 25 dez): 8×500m, 80 WB 6 kg, 60 kcal remo, 80m farmers 2×28, 80m sled pull argolas 80 kg, 80m suitcase lunges 2×12,5, 60 kcal ski, 50m burpees + box step-up, 8.ª surpresa
+(()=>{const R=(w,i,j,a,b)=>{const x=DAYS[w][i][2][j];if(x)x.d=x.d.replace(a,b)};
+const sim=(k,t,e)=>({t:'r',h:'Corrida condicionada',d:`Simulação de Sevilha, ${t}: pesos e ordem da prova
+Aquec.: 5' bike fácil + 3' Remo + 2' SkiErg a subir + 5' de preparação dos movimentos
+A) Simulação contínua (Score: tempo total): ${[k[0]+' Wall Balls (6 kg)',k[1]+' kcal Remo @ 2k+5"',k[2]+'m Farmers (2×28 kg)',k[2]+'m Sled Pull com argolas (80 kg + sled)',k[2]+'m Suitcase Lunges (2×12,5 kg)',k[1]+' kcal SkiErg @ 2k+8"',k[3]+'m Burpees e Box Step-Up','Estação surpresa (tira à sorte: 25m Sled Push com peso Open, 20 DB Snatch com 22,5 kg ou 20m BBJ)'].map(x=>'500m @ 5k+15/20" + '+x).join(' + ')}
+${e}
+Transições: erg já regulado para calorias, entrar e sair em menos de 10"
+Arref.: 5' bike ou remo Z1
+Total ~4k de corrida`});
+DAYS[0][1][2]=[sim([40,30,40,25],'metade do trabalho',"RPE 7-8. Objetivo: experimentar argolas e suitcase lunges e step-up e perceber como fica a pega")];
+DAYS[1][5][2]=[sim([60,45,60,40],'75% do trabalho',"RPE 8. Wall balls em 15-15-15-15. Os 8 troços de corrida com menos de 5\" de diferença entre si")];
+DAYS[2][5][2]=[{t:'r',h:'Corrida condicionada',d:`Ritmo de prova com descanso, a uma semana de Sevilha: menos volume, transições perfeitas
+Aquec.: 5' bike fácil + 3' Remo + 2' SkiErg a subir + 5' de preparação dos movimentos
+A) 4 rondas, descanso 2' (Score: tempo de cada ronda): 500m @ 5k+10/15" + 30 kcal no erg (Remo nas rondas ímpares, SkiErg nas pares) + 20 Wall Balls (6 kg) sem partir + 500m @ 5k+10/15"
+Descanso 3'
+B) 2 rondas, descanso 2': 40m Farmers (2×28 kg) + 40m Sled Pull com argolas (80 kg + sled) + 40m Suitcase Lunges (2×12,5 kg)
+Arref.: 5' bike ou remo Z1
+Total ~4k de corrida`}];
+R(11,0,1,"500m Remo @ 2k+8\" + 15 Wall Balls @ Race","30 kcal Remo @ 2k+8\" + 25 Wall Balls (6 kg) sem partir");
+R(11,3,0,"10 KB Swings russos + 50m Farmers @ Race +5 kg","80m Farmers (2×28 kg) + 40m Suitcase Lunges (2×12,5 kg)");
+[1,2].forEach(w=>{R(w,2,0,"C) Sandbag Walking Lunges a cada 2' × 3","C) Sandbag Walking Lunges a cada 2' × 2");R(w,2,1,/^B\) .*$/m,"B) 3 rondas, descanso 90\" (Score: tempo de cada ronda): 30 kcal Remo @ 2k+6\" + 40m Farmers (2×28 kg) + 40m Suitcase Lunges (2×12,5 kg)")});
+R(1,2,1,'de BBJ','de Burpees com Box Step-Up');
+DAYS[1][2][2][1].h='Wall balls, burpees e grip de Sevilha';DAYS[2][2][2][1].h='Wall balls, burpees e grip de Sevilha';
+R(3,2,1,/^A\) 2 rondas.*$/m,"A) 2 rondas, descanso 3' (Score: tempo de cada ronda): 500m @ 5k+15\" + 30 kcal SkiErg @ 2k+6\" + 20 Wall Balls (6 kg) + 500m @ 5k+15\"");
+R(3,4,0,'10 Wall Balls @ Race + 10m Sled Push @ Race','10 Wall Balls (6 kg) + 20m Farmers (2×28 kg)');
+R(3,5,0,/^PROVA B .*$/m,"PROVA B · 23 de janeiro, Sevilha · 8×500m de corrida + 8 estações\nEstações: 80 Wall Balls (6 kg) + 60 kcal Remo + 80m Farmers (2×28 kg) + 80m Sled Pull com argolas (80 kg + sled) + 80m Suitcase Lunges (2×12,5 kg) + 60 kcal SkiErg + 50m Burpees e Box Step-Up + 8.ª estação surpresa");
+R(3,5,0,/^Ergs: .*$/m,"Ergs: 60 kcal a 1:52-1:54/500m, ~3'10\" em cada um. Em calorias compensa puxar um pouco mais, sem ir ao máximo. Entrar e sair em menos de 10\"");
+R(3,5,0,'15-15-15-15-10-10-10-10 (adapta às reps da prova)','80 em 15-15-15-15-10-10');
+M[0]='Arranque, 1 a 3 de janeiro: 1 jan descanso, sábado meia simulação de Sevilha, domingo bike longa';
+M[1]='Semana 1, introdução e específico de Sevilha · corrida ~10 km (terça e sábado)';
+M[2]='Semana 2, mais volume de força, sábado a ritmo de prova · corrida ~10 km + bike';
+M[3]='Semana 3, semana de prova: Liga Híbrida Andalucía, Sevilha, a 23 jan'})();
 // Nomenclatura igual em todo o plano: aproximação com o nome do exercício (1×5 Strict Press) e reps das voltas em 1×N
 DAYS.forEach(w=>w.forEach(d=>d[2].forEach(x=>{if(!x||!x.d)return;let ex='';x.d=x.d.split('\n').map(l=>{const h=/^[A-H]\d?\)\s*(.+)$/.exec(l);if(h){ex=h[1].split(/ emparelhado| em contraste| com | \(|:|,| ·/)[0].trim();return l}if(/^Aproximação/.test(l)&&ex)l=l.replace(/(1×\d+)(?= @| leve)/g,'$1 '+ex);if(/^Séries, \d+ voltas: /.test(l))l=l.replace(/(: |→ )(\d+)(\/\w+)? (?=[A-Z])/g,(m,a,n,s)=>a+'1×'+n+(s||'')+' ');return l}).join('\n')})));
 // Notas e RPE por parte do treino, e cópia das notas para a base de dados (para o Claude ler)
@@ -812,7 +844,7 @@ const dl=d=>{const x=new Date(2027,0,d);return x.getDate()+' '+['jan','fev','mar
 const TDY=()=>{const n=new Date();return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2027,0,1))/864e5)+1};
 const WT=bw=>{const t=TDY();for(const w of bw){const ds=DAYS[w].map(x=>x[1]);if(t<=Math.max(...ds))return w}return bw[bw.length-1]};
 function PEND(){const t=TDY(),o=[];const c=WT(BW);BW.forEach(w=>{if(w>=c)return;let n=0;DAYS[w].forEach(([a,d,ss],i)=>{if(d<t)ss.forEach((x,k)=>{if(x.t!='d'&&!S.d[w+'-'+i+'-'+k])n++})});if(n)o.push(`<button class="tb" data-w="${w}">${WL(w)}: ${n} por marcar</button>`)});return o.length?'<b>Ficou para trás:</b> '+o.join(' '):''}
-const DUR={"0": {"Sex": [0], "Sáb": [80], "Dom": [90]}, "1": {"Seg": [60, 40], "Ter": [55], "Qua": [55, 40], "Qui": [40], "Sex": [55, 30], "Sáb": [80], "Dom": [90]}, "2": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 25], "Sáb": [70], "Dom": [100]}, "3": {"Seg": [45, 30], "Ter": [40], "Qua": [35, 30], "Qui": [0], "Sex": [25], "Sáb": [0], "Dom": [0]}, "4": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 30], "Sáb": [75], "Dom": [90]}, "5": {"Seg": [55, 45], "Ter": [55], "Qua": [55, 35], "Qui": [40], "Sex": [50, 30], "Sáb": [85], "Dom": [90]}, "6": {"Seg": [60, 40], "Ter": [55], "Qua": [60, 35], "Qui": [40], "Sex": [50, 25], "Sáb": [85], "Dom": [90]}, "7": {"Seg": [55, 35], "Ter": [55], "Qua": [50, 30], "Qui": [40], "Sex": [45, 20], "Sáb": [60], "Dom": [90]}, "8": {"Seg": [40, 35], "Ter": [45], "Qua": [30, 30], "Qui": [0], "Sex": [30], "Sáb": [0], "Dom": [40]}, "9": {"Seg": [0], "Ter": [45], "Qua": [35], "Qui": [60], "Sex": [40], "Sáb": [40], "Dom": [40]}, "10": {"Seg": [60, 40], "Ter": [35, 50], "Qua": [60, 40], "Qui": [35], "Sex": [40, 30], "Sáb": [85], "Dom": [35, 90]}, "11": {"Seg": [60, 45], "Ter": [40], "Qua": [55, 30], "Qui": [60]}};
+const DUR={"0": {"Sex": [0], "Sáb": [60], "Dom": [90]}, "1": {"Seg": [60, 40], "Ter": [55], "Qua": [55, 40], "Qui": [40], "Sex": [55, 30], "Sáb": [70], "Dom": [90]}, "2": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 25], "Sáb": [60], "Dom": [100]}, "3": {"Seg": [45, 30], "Ter": [40], "Qua": [35, 30], "Qui": [0], "Sex": [25], "Sáb": [0], "Dom": [0]}, "4": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 30], "Sáb": [75], "Dom": [90]}, "5": {"Seg": [55, 45], "Ter": [55], "Qua": [55, 35], "Qui": [40], "Sex": [50, 30], "Sáb": [85], "Dom": [90]}, "6": {"Seg": [60, 40], "Ter": [55], "Qua": [60, 35], "Qui": [40], "Sex": [50, 25], "Sáb": [85], "Dom": [90]}, "7": {"Seg": [55, 35], "Ter": [55], "Qua": [50, 30], "Qui": [40], "Sex": [45, 20], "Sáb": [60], "Dom": [90]}, "8": {"Seg": [40, 35], "Ter": [45], "Qua": [30, 30], "Qui": [0], "Sex": [30], "Sáb": [0], "Dom": [40]}, "9": {"Seg": [0], "Ter": [45], "Qua": [35], "Qui": [60], "Sex": [40], "Sáb": [40], "Dom": [40]}, "10": {"Seg": [60, 40], "Ter": [35, 50], "Qua": [60, 40], "Qui": [35], "Sex": [40, 30], "Sáb": [85], "Dom": [35, 90]}, "11": {"Seg": [60, 45], "Ter": [40], "Qua": [55, 30], "Qui": [60]}};
 const KN=id=>{const v=(S.k||{})[id],on=v!=null&&v!=='';return `<label style="margin-top:10px">Joelho, dor 0-10 (dia a seguir à corrida)<select data-k="${id}"><option value="">-</option>${[0,1,2,3,4,5,6,7,8,9,10].map(x=>`<option${on&&+v==x?' selected':''}>${x}</option>`).join('')}</select></label>${on&&+v>=6?'<div class="hint warn">Acima de 5: reduz ou para e avisa (regra 12)</div>':on&&+v>=4?'<div class="hint warn">4-5: ajusta o treino se não voltar ao normal em 24 h (regra 12)</div>':''}`};
 const HT=(x,w,n,j)=>{const m=(DUR[w]&&DUR[w][n]||[])[j];const b=x.h.replace(/,? ~\d+'$/,'');return m?b+' · ~'+m+"'":b};
 function R(){
@@ -1027,7 +1059,7 @@ function RPR(){
  const st=PRN.map((n,i)=>{const v=PR.map(p=>tp(p.e[i])),mx=Math.max(...v),mn=Math.min(...v);return[n].concat(v.map(x=>`<span class="${x==mx?'warn':x==mn?'ok':''}">${tf(x)}</span>`))});
  const rn=[...Array(8)].map((_,i)=>['Corrida '+(i+1)].concat(PR.map(p=>p.r[i])));
  const B=(k,ls)=>`<div class="bk"><div class="bkh">${k}</div>${ls.map(l=>`<div class="bkl">${l}</div>`).join('')}</div>`;
- $('prv').innerHTML='<section class="day"><h2>Calendário 2027</h2>'+tb(['Data','Prova','Prioridade','Preparação'],[['23 jan','Liga Híbrida Andalucía','B','Redução prévia de carga; formato 8 corridas + 8 estações, distância anunciada semanas antes'],['27 fev','Hybrid Vortex Sprint','B','Redução de carga na semana da prova, taper 5-7 dias'],['15 mai','DEKA FIT, Lisboa','A','Bloco específico de 4 semanas em abril, taper 7 dias'],['12 jun','Tryka 500, Madrid','A','Recuperação, 2 semanas de sleds pesados e thrusters, mini-taper de 7 dias'],['6 mar','Liga Híbrida Andalucía','B','Uma semana depois do Vortex: recuperar e ativar, sem taper novo'],['30 out','Deadly Dozen, Málaga','por definir','Bloco específico em set-out, se te inscreveres']])+'<div class="bk"><div class="bkh">Periodização por camadas</div><div class="bkl">Jan-fev: velocidade, VO2 e força máxima</div><div class="bkl">Mar-abr: limiar e resistência de força</div><div class="bkl">Mai-jun: específico DEKA e Tryka</div><div class="bkl">Jul-ago: reconstruir (velocidade, força máxima)</div><div class="bkl">Set-out: limiar e específico Deadly Dozen</div></div></section>'+'<p class="sub">Resultados do Hybrid Splits. Cada prova tem distâncias e roxzone diferentes, e a roxzone não é contada da mesma forma: às vezes entra na corrida, às vezes na estação (entrar e sair do remo, por exemplo). Usa isto para ver padrões, não paces exatos. Para paces reais, usa as voltas do Garmin.</p>'+
+ $('prv').innerHTML='<section class="day"><h2>Calendário 2027</h2>'+tb(['Data','Prova','Prioridade','Preparação'],[['23 jan','Liga Híbrida Andalucía','B','Sevilha. 8×500 m + 80 wall balls 6 kg, 60 kcal remo, 80 m farmers 2×28 kg, 80 m sled pull com argolas 80 kg sem o sled, 80 m suitcase lunges 2×12,5 kg, 60 kcal ski, 50 m burpees + box step-up, 8.ª surpresa'],['27 fev','Hybrid Vortex Sprint','B','Redução de carga na semana da prova, taper 5-7 dias'],['15 mai','DEKA FIT, Lisboa','A','Bloco específico de 4 semanas em abril, taper 7 dias'],['12 jun','Tryka 500, Madrid','A','Recuperação, 2 semanas de sleds pesados e thrusters, mini-taper de 7 dias'],['6 mar','Liga Híbrida Andalucía','B','Uma semana depois do Vortex: recuperar e ativar, sem taper novo'],['30 out','Deadly Dozen, Málaga','por definir','Bloco específico em set-out, se te inscreveres']])+'<div class="bk"><div class="bkh">Periodização por camadas</div><div class="bkl">Jan-fev: velocidade, VO2 e força máxima</div><div class="bkl">Mar-abr: limiar e resistência de força</div><div class="bkl">Mai-jun: específico DEKA e Tryka</div><div class="bkl">Jul-ago: reconstruir (velocidade, força máxima)</div><div class="bkl">Set-out: limiar e específico Deadly Dozen</div></div></section>'+'<p class="sub">Resultados do Hybrid Splits. Cada prova tem distâncias e roxzone diferentes, e a roxzone não é contada da mesma forma: às vezes entra na corrida, às vezes na estação (entrar e sair do remo, por exemplo). Usa isto para ver padrões, não paces exatos. Para paces reais, usa as voltas do Garmin.</p>'+
  '<section class="day"><h2>Resumo</h2>'+tb(['Prova','Total','Corrida','Estações','Roxzone e transições'],res)+'</section>'+
  '<section class="day" style="margin-top:10px"><h2>Estações</h2><div class="hint">A verde o melhor tempo, a vermelho o pior.</div>'+tb(['Estação'].concat(PR.map(p=>p.n.replace('Hybrid Day ',''))),st)+'</section>'+
  '<section class="day" style="margin-top:10px"><h2>Corridas</h2>'+tb(['Troço'].concat(PR.map(p=>p.n.replace('Hybrid Day ',''))),rn)+'</section>'+
@@ -1146,6 +1178,7 @@ function linha(l,ctx){
  const pre=/^([A-H]\d?\))\s*/.exec(l),b=lim(pre?l.slice(pre[0].length):l);let m;
  const c=sp(b,': '),cab=c.length>1?c[0]:'',cor=c.length>1?c.slice(1).join(': '):b;
  if(m=RX('^Descanso:?\\s*(~)(.*)$').exec(b)){const f=/depois finisher For Time: (.*)$/.exec(b);return[D(sec(m[1]))].concat(f?[H(sp(f[1],' + ').join('\n'),'Finisher, contra o tempo')]:[])}
+ if(/^Simulação/.test(cab)){const ps=sp(cor,' + ');return ps.map((x,i)=>H(x,'Passo '+(i+1)+' de '+ps.length))}
  if(/^TESTE 2k/.test(b))return[H(sp(b,' · ')[0],'Contra o tempo')];
  if(/^(Aquec|Pré-força|Arref)/.test(b))return cadeia(cab?cor:b.replace(/^(?:Aquec|Arref)\.?\s*/,''));
  if(/^Aproximação/.test(b))return sp(cor,', ').map((p,i,a)=>H(sp(p,' → ').join('\n'),'Aproximação '+(i+1)+' de '+a.length));
@@ -1274,4 +1307,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798188057-->
+<!--HYBRID-PLANO v1798238970-->

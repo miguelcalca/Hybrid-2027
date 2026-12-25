@@ -19,6 +19,7 @@ function linha(l,ctx){
  const pre=/^([A-H]\d?\))\s*/.exec(l),b=lim(pre?l.slice(pre[0].length):l);let m;
  const c=sp(b,': '),cab=c.length>1?c[0]:'',cor=c.length>1?c.slice(1).join(': '):b;
  if(m=RX('^Descanso:?\\s*(~)(.*)$').exec(b)){const f=/depois finisher For Time: (.*)$/.exec(b);return[D(sec(m[1]))].concat(f?[H(sp(f[1],' + ').join('\n'),'Finisher, contra o tempo')]:[])}
+ if(/^Simulação/.test(cab)){const ps=sp(cor,' + ');return ps.map((x,i)=>H(x,'Passo '+(i+1)+' de '+ps.length))}
  if(/^TESTE 2k/.test(b))return[H(sp(b,' · ')[0],'Contra o tempo')];
  if(/^(Aquec|Pré-força|Arref)/.test(b))return cadeia(cab?cor:b.replace(/^(?:Aquec|Arref)\.?\s*/,''));
  if(/^Aproximação/.test(b))return sp(cor,', ').map((p,i,a)=>H(sp(p,' → ').join('\n'),'Aproximação '+(i+1)+' de '+a.length));
