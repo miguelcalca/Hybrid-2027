@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hybrid, época 2027</title>
+<meta name="claude:search" content="Plano de treino híbrido para a época de 2027, com blocos, semanas e treinos diários de força, conditioning, corrida e bike. Cada treino abre com os detalhes e tem campos para marcar como feito, notas e RPE. Inclui separadores de testes, calculadoras de paces e cargas, distribuição das estações e resultados de provas. Parecido com um calendário de treino tipo TrainingPeaks para HYROX e DEKA.">
 <style>
 :root{--bg:#e9eef2;--card:#fff;--fg:#0f1c26;--mu:#55656f;--bd:#cdd7df;--ac:#0b6e99;--f:#b42318;--c:#6d28d9;--r:#0369a1;--b:#15803d;--d:#64748b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171e;--card:#16232d;--fg:#e6edf2;--mu:#93a4b2;--bd:#2a3b48;--ac:#4cc2f0;--f:#ff8a7a;--c:#b69cff;--r:#5cc0f5;--b:#5fd68b;--d:#94a3b8;color-scheme:dark}}
@@ -108,7 +109,7 @@ a{color:var(--ac)}
 <script>
 const D=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],K='hyb27';
 const T={f:['Força','--f'],c:['Conditioning','--c'],r:['Corrida','--r'],b:['Bike','--b'],d:['Descanso','--d']};
-const M=['Arranque, 1 a 3 de janeiro: 1 jan descanso, sábado corrida condicionada, domingo bike longa','Semana 1, introdução, corrida ~18 km (só terça e sábado)','Semana 2, mais volume, corrida ~18 km + bike','Semana 3, semana de prova: Liga Híbrida Andalucía a 23 jan','Semana 4, carga: o pico que a prova de 23 jan tirou à semana 3 · corrida ~18 km + bike longa','Semana 5 (fevereiro), velocidade, VO2 e força máxima · sleds pesados passam para quarta','Semana 6, pico de carga do bloco','Semana 7, específico do Vortex Sprint, nada de novo','Semana 8, semana de prova: Hybrid Vortex Sprint a 27 de fevereiro (taper)','Recuperação pós-Vigo (14-20 dez): sem intensidade nem força pesada, corrida ~17 km','Ponte 1 (21-27 dez): semana normal com testes de 5RM, um por dia (seg Strict Press, ter Elevações, qua Box Squat; o Supino passou para segunda 28 e o Trap Bar para quinta 31) · corrida só à terça e ao sábado, ~18 km','Ponte 2 (28-31 dez): treino normal com as sessões da semana 1 · testes de 2k no SkiErg (ter, à tarde) e no Remo (qua, à tarde), 5RM de Supino (seg) e de Trap Bar (qui) · corrida só à terça, limiar ~5,5 km'];
+const M=['Arranque, 1 a 3 de janeiro: 1 jan descanso, sábado corrida condicionada, domingo bike longa','Semana 1, introdução, corrida ~18 km (só terça e sábado)','Semana 2, mais volume, corrida ~18 km + bike','Semana 3, semana de prova: Liga Híbrida Andalucía a 23 jan','Semana 4, carga: o pico que a prova de 23 jan tirou à semana 3 · corrida ~11-12 km + bike longa','Semana 5 (fevereiro), velocidade, VO2 e força máxima · sleds pesados passam para quarta','Semana 6, pico de carga do bloco','Semana 7, específico do Vortex Sprint, nada de novo','Semana 8, semana de prova: Hybrid Vortex Sprint a 27 de fevereiro (taper)','Recuperação pós-Vigo (14-20 dez): sem intensidade nem força pesada, corrida ~17 km','Ponte 1 (21-27 dez): semana normal com testes de 5RM, um por dia (seg Strict Press, ter Elevações, qua Box Squat; o Supino passou para segunda 28 e o Trap Bar para quinta 31) · corrida só à terça e ao sábado, ~18 km','Ponte 2 (28-31 dez): treino normal com as sessões da semana 1 · testes de 2k no SkiErg (ter, à tarde) e no Remo (qua, à tarde), 5RM de Supino (seg) e de Trap Bar (qui) · corrida só à terça, limiar ~5,5 km'];
 const WL=w=>w==0?'Arranque':w>8?['Recuperação','Ponte 1','Ponte 2'][w-9]:'Semana '+w;
 const FL=[['all','Tudo'],['f','Força'],['c','Conditioning'],['r','Corrida'],['b','Bike']];
 const AL={L:`Mantém a duração, o descanso e o esforço (RPE 7-8) de cada repetição, não a distância. Vê o tempo do teu 1k em Calculadoras.\nEcho Bike: potência de cada bloco, calculada abaixo\nSkiErg e Remo: cada rep ao ritmo limiar, alternando as duas para poupar costas e braços\nA série final (2k ou 2,5k) passa a um bloco contínuo com o mesmo tempo`,V:`Mantém a duração, o descanso e o esforço (RPE 9) de cada repetição.\nEcho Bike: potência de cada bloco, calculada abaixo\nRemo e SkiErg: cada rep a um pace entre o de 2k e o de 5k, alternando as duas`,P:`Troca cada 1k por uma repetição com o mesmo tempo, a ritmo de prova (RPE 7). As estações mantêm-se.\nEcho Bike ou Remo: rep contínua com a duração do teu 1k\nSkiErg: só se a estação seguinte não for de ski\nPerdes a especificidade da corrida, por isso usa só quando não puderes correr`,Z:`Echo Bike: mesma duração da corrida, mais 10-15%\nOu blocos alternados em Z2 (ex.: 20' bike + 20' remo + 20' ski)\nSkiErg e Remo contínuos acima de ~40' cansam braços e costas antes de estimularem a base aeróbia`};
@@ -620,7 +621,7 @@ Aproximação: 1×5 @ RIR 4, 1×3 @ RIR 3
 Séries, 3 voltas: 3 Strict Press @ RIR 2 (carga da semana 2) → 75" → 3 Weighted Pull-Ups @ RIR 2 → 75"
 B) Supino emparelhado com remada
 Séries, 2 voltas: 4 Supino @ RIR 2 → 60" → 8 Remadas com halteres apoiadas no banco @ RIR 2 → 60"
-C) Sled Pull: 3×12,5m @ 110% Race, descanso 2'
+C) Sled Pull com TRX: 4×20m (80 kg + sled), o peso de Sevilha, ritmo de prova, descanso 90"-2'
 D) Wall Balls @ Race: 2×15 sem partir, descanso 90". Mãos por baixo e por trás da bola`),
  P('c','SkiErg e remo curto',`Aquec. 6': 3' SkiErg Z1 + 3×20" progressivos
 A) SkiErg: 5×(60" ON @ 2k-2" Ski / 90" OFF)
@@ -664,7 +665,7 @@ W4[0][2][0].d='Volta forte depois da prova de sábado e do domingo de descanso. 
 const F4=W4[4][2][0];
 F4.d=F4.d.replace('Aproximação, potência nos descansos: 1×8 leve → 3 Broad Jumps, 1×5 @ RIR 4 → 3 Broad Jumps, 1×2 @ RIR 3','Aproximação: 1×8 leve, 1×5 @ RIR 4, 1×2 @ RIR 3').replace('Séries, 5 voltas: 2 Trap Bar Deadlift @ RIR 2-3 → 75"','Séries em cluster, 4 voltas: Trap Bar Deadlift (2 reps, 20" de pausa, 2 reps, 20" de pausa, 2 reps) @ 85% (subida rápida, sem ênfase excêntrica) → 75"');
 W4[6][2]=[P('b','Bike longa Z2',`90' a 60-70% FTP, cadência 85+ RPM
-Sem longo a correr: a semana fica em ~18 km de corrida. Saltar de ~15 km (semana da prova) para ~29 km punha a carga aguda:crónica perto de 1,5`)];
+Sem longo a correr: a semana fica em ~11-12 km de corrida, depois de ~8 km na semana da prova`)];
 // Sábados: transições e esquema de wall balls
 [1,2,4,5,6,7].forEach(w=>{const x=DAYS[w][5][2][0];if(x&&/condicionada/i.test(x.h))x.d+=`\nTransições: erg já regulado, entrar e sair em menos de 10". Wall balls em séries de 15 com 3 respirações entre elas, como na prova`});
 })();
@@ -851,7 +852,7 @@ ALT['Corrida condicionada']=`Mantém a duração e o esforço (RPE 7-8) de cada 
 let S={d:{},l:{}},W0=1,F='all',O={},arm=false,V='ep',BW=[0,1,2,3,4],BN='Janeiro';
 try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
 // Resultados de testes registados pelo Claude: entram uma vez em cada dispositivo e podem ser apagados no separador Testes
-const RES=[['ft','2026-12-20','284'],['r5','2026-12-20','18:30'],['w2','2026-12-20','7:12'],['sp5','2026-12-21','60'],['pu5','2026-12-22','27.5'],['sq5','2026-12-23','150']];
+const RES=[['ft','2026-12-20','284'],['r5','2026-12-20','18:30'],['w2','2026-12-20','7:12'],['sp5','2026-12-21','60'],['pu5','2026-12-22','27.5'],['sq5','2026-12-23','150'],['su5','2026-12-28','85']];
 (()=>{const T=S.t||(S.t={}),J=S.rs||(S.rs=[]);['dl10','sq10','sp10'].forEach(k=>{delete T[k]});RES.forEach(([k,d,v])=>{const q=k+d;if(J.includes(q))return;J.push(q);const a=T[k]||(T[k]=[]);if(!a.some(e=>e.d==d)){a.push({d,v});a.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0)}});try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}})();
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -1322,4 +1323,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798363986-->
+<!--HYBRID-PLANO v1798453336-->
