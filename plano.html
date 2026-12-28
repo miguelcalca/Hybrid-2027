@@ -708,7 +708,7 @@ Regista: carga, RPE, vídeo de lado e comentários${resto?'\n'+resto:''}`});
 // Semana normal: teste no início da sessão de força do dia, depois o treino com volume e intensidade de janeiro. Corrida só à terça e ao sábado
 const J=days2(1),C=x=>JSON.parse(JSON.stringify(x));
 const mon=T5('Strict Press','2\' Remo Z1 + mobilidade de ombro e torácica + 10 band pull-aparts','pés parados, sem impulso das pernas, bloqueio completo · regista em Testes','B) Supino emparelhado com remada, 3 voltas: 5 Supino @ RIR 2 → 60" → 8 Remadas com halteres apoiadas no banco @ RIR 2 → 60"\nC) Sled Pull: 4×12,5m @ 110% Race, RPE 8, descanso 2\'\nD) Wall balls pesadas, 3 séries, descanso 90": 6 DB Thrusters @ RIR 3 + 10 Wall Balls @ Race +3 kg (12 kg) sem partir');
-const tue=T5('Elevações com carga','3\' Remo Z1 + 10 scap pull-ups + 10 band pull-aparts','queixo acima da barra, braços esticados em baixo, sem kipping · regista em Testes só o lastro','B) Remada unilateral com halter: 3×10/braço @ RIR 2, descanso 60"\nA corrida intervalada fica para a tarde, ou 20-30\' depois');
+const tue=T5('Elevações com carga','3\' Remo Z1 + 10 scap pull-ups + 10 band pull-aparts','queixo acima da barra, braços esticados em baixo, sem kipping · regista em Testes só os kg a mais','B) Remada unilateral com halter: 3×10/braço @ RIR 2, descanso 60"\nA corrida intervalada fica para a tarde, ou 20-30\' depois');
 const wed=T5('Box Squat','3\' Echo Bike Z1 + 10 Squat to Stand + 5/lado Cossack Squats','caixa um pouco acima dos 90°, a altura de sempre · referência: 130 kg × 5-6 · regista em Testes','B) Bulgarian Split Squat com halteres: 3×6/perna @ RIR 2, descanso 60"\nC) Sandbag Walking Lunges a cada 2\' × 3: 20m @ Race +10 kg\nD) Isométricos, 2 voltas, descanso 45": 4×5" Isometria de sled pull + 20"/lado Copenhagen Plank');
 // Teste de Trap Bar passou de sexta 25 para quinta 31 (decisão do Miguel, 24 dez); a sexta mantém o resto
 const fri={t:'f',h:'Grip e sled push',d:`Aquec. 5', 1 volta: 10 Cat and Camel + 10 Glute Bridges + 5/lado World's Greatest Stretch + 10 Good Mornings com PVC
@@ -822,6 +822,7 @@ M[3]='Semana 3, semana de prova: Liga Híbrida Andalucía, Sevilha, a 23 jan'})(
 (()=>{DAYS[10][6][2]=DAYS[10][6][2].filter(x=>!/^Teste 5RM: Supino/.test(x.h));
 const x=DAYS[11][0][2][0];x.h='Teste 5RM: Supino + superiores e sled pull';
 x.d=x.d.replace(/\nB\) Supino emparelhado[\s\S]*?(?=\nC\) )/,'').replace(/\nA\) Strict Press/,"\nAquec. específico: 2-3 séries de 6-10 reps a 20-45% da carga estimada\nA) TESTE 5RM Supino · pausa curta no peito, glúteos no banco, com ajuda · primeira tentativa perto de 85 kg · regista em Testes\nDescanso 3'\nB) Strict Press");
+x.d=x.d.replace('6 DB Thrusters @ RIR 3','6 DB Thrusters @ RIR 3 (2×25 kg)');
 // Teste de 2k Ski passou para terça 29 à tarde; segunda é tudo seguido
 DAYS[11][0][2][1]={t:'c',h:'Remo e wall balls de Sevilha',d:`Seguido da força, sem aquecimento
 A) 3 rondas, descanso 2' (Score: tempo de cada ronda): 30 kcal Remo @ 2k+8" + 25 Wall Balls (6 kg) sem partir
@@ -955,7 +956,7 @@ function KG(txt){
   l=l.replace(/@ (\d+)% do sled push/g,(m,a)=>'@ '+a+'% Race do sled push ('+r(202*a/100-SLED,5)+' kg + sled)');
   const ap=/^Aproxima/.test(l);l=l.replace(/ \(carga da semana 2\)/g,'');
   l=l.replace(/(\d+) (Strict Press|Supino|Box Squat|Trap Bar Deadlift|Weighted Pull-Ups) @ RIR (\d)(?:-(\d))?( \(\+[\d,]+ kg\))?/g,(m,n,e,a,b)=>{const t=+n+ +(b||a),cl=m.replace(/ \(\+[\d,]+ kg\)$/,'');
-   if(e=='Weighted Pull-Ups'){const L=parseFloat(last('pu5'));return L>0?cl+' (+'+r(L-(t>=6?7.5:t==5?5:2.5),2.5)+' kg de lastro)':m}
+   if(e=='Weighted Pull-Ups'){const L=parseFloat(last('pu5'));return L>0?cl+' (+'+r(L-(t>=6?7.5:t==5?5:2.5),2.5)+' kg)':m}
    const x=RMX[e]();if(!(x>0))return m;let v=x/(1+t/30)*(ap?.92:1);if(e=='Box Squat')v=Math.min(v,ap?132.5:140);return cl+' ('+r(v,2.5)+' kg)'});
   if(/Trap Bar/.test(l))l=l.replace(/\) @ (\d+(?:,\d+)?)%(?! (?:Race|FTP|do|1RM))/g,(m,a)=>m+' ('+r(RM.dl*parseFloat(a.replace(',','.'))/100,2.5)+' kg)');
   return l}).join('\n')}
@@ -1134,7 +1135,7 @@ const TD=[['r5','Corrida 5 km','mm:ss','ex.: 18:30',"Aquec.: 10-15' fácil, 5' d
 ['dl5','Trap Bar Deadlift 5RM','kg','ex.: 125',"Hérnia: subida rápida, coluna neutra, máximo 4 tentativas, 3' entre tentativas. Para ao primeiro sinal de técnica a falhar."],
 ['sq5','Box Squat 5RM','kg','ex.: 150',"Caixa um pouco acima dos 90°, sempre à mesma altura, safeties montadas. Máximo 4 tentativas, 3' entre elas. A 23 dez: 160 kg × 4; fica 150 kg como referência, com teto de 140 kg nas séries."],
 ['sp5','Strict Press 5RM','kg','ex.: 60',"Barra, sem impulso das pernas. Máximo 4 tentativas, 3' entre elas."],
-['pu5','Elevações com carga 5RM','kg','ex.: 27,5',"Regista só o lastro, sem o peso do corpo. Queixo acima da barra, braços esticados em baixo, sem kipping. Máximo 4 tentativas, 3' entre elas."],
+['pu5','Elevações com carga 5RM','kg','ex.: 27,5',"Regista só os kg a mais, sem o peso do corpo. Queixo acima da barra, braços esticados em baixo, sem kipping. Máximo 4 tentativas, 3' entre elas."],
 ['su5','Supino 5RM','kg','ex.: 85',"Barra, pausa curta no peito, glúteos no banco. Máximo 4 tentativas, 3' entre elas."]];
 const ep=(w,r)=>w*(1+r/30),e1=k=>{const a=parseFloat(last(k+'5'));return a>0?Math.round(ep(a,5)/2.5)*2.5:0};
 const SCR=[['Tornozelo','Knee to wall (distância parede-1.º dedo, comparar lados)','Calf raise a uma perna, 10× (contar reps e RPE, assimetria <10%)'],['Joelho','Y-Balance (anterior: diferença >4 cm ou alcance <90%)','Single-leg squat, 10× (tronco, bacia, joelho para dentro)'],['Anca','FABER','Thomas test','Rotação interna em decúbito ventral (assimetria >10%)'],['Ombro','Rotação externa resistida (dor?)','Arco doloroso em flexão e abdução (até 3 kg)'],['Cadeia posterior','Sit-and-reach']];
@@ -1323,4 +1324,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798453336-->
+<!--HYBRID-PLANO v1798454074-->
