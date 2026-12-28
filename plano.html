@@ -833,6 +833,8 @@ DAYS[11][1][2].push({t:'c',h:'Teste 2k SkiErg',d:`À tarde, pelo menos 3 h depoi
 Aquec. 10': 5' SkiErg Z1 + 3×20" progressivos até ao pace alvo + 2' fácil
 A) TESTE 2k SkiErg · damper como na prova · primeiros 500m 1-2" mais lentos do que o pace alvo, últimos 500m a fundo · regista em Testes o tempo e o pace médio
 Arref.: 5' SkiErg ou bike Z1`})})();
+// Remo de janeiro em metros: o Taurus conta mal as calorias (28 dez: 443 m em 1:38, o tempo de 30 kcal num Concept2). O cartão da prova fica em kcal
+[0,1,2].forEach(w=>DAYS[w].forEach(d=>d[2].forEach(x=>{if(x&&x.d)x.d=x.d.replace(/30 kcal Remo/g,'450m Remo').replace(/45 kcal Remo/g,'650m Remo').replace('30 kcal no erg (Remo nas rondas ímpares, SkiErg nas pares)','450m Remo nas rondas ímpares ou 30 kcal SkiErg nas pares').replace(/ já regulado para calorias/g,' já regulado')})));
 // Nomenclatura igual em todo o plano: aproximação com o nome do exercício (1×5 Strict Press) e reps das voltas em 1×N
 DAYS.forEach(w=>w.forEach(d=>d[2].forEach(x=>{if(!x||!x.d)return;let ex='';x.d=x.d.split('\n').map(l=>{const h=/^[A-H]\d?\)\s*(.+)$/.exec(l);if(h){ex=h[1].split(/ emparelhado| em contraste| com | \(|:|,| ·/)[0].trim();return l}if(/^Aproximação/.test(l)&&ex)l=l.replace(/(1×\d+)(?= @| leve)/g,'$1 '+ex);if(/^Séries, \d+ voltas: /.test(l))l=l.replace(/(: |→ )(\d+)(\/\w+)? (?=[A-Z])/g,(m,a,n,s)=>a+'1×'+n+(s||'')+' ');return l}).join('\n')})));
 // Notas e RPE por parte do treino, e cópia das notas para a base de dados (para o Claude ler)
@@ -1324,4 +1326,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798458482-->
+<!--HYBRID-PLANO v1798471224-->
