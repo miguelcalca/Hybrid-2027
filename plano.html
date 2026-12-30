@@ -848,7 +848,8 @@ DAYS[11][2][2][1].d=DAYS[11][2][2][1].d.replace('Pernas de manhã, teste','Core 
 DAYS[11][3][2]=[{t:'c',h:'Treino especial de fim de ano',d:`Treino a pares, muito volume de pernas. Sem 5RM de Trap Bar
 Amanhã é 1 de janeiro: descanso. Corrida condicionada no sábado 2`}];
 // Remo de janeiro em metros: o Taurus conta mal as calorias (28 dez: 443 m em 1:38, o tempo de 30 kcal num Concept2). O cartão da prova fica em kcal
-[0,1,2].forEach(w=>DAYS[w].forEach(d=>d[2].forEach(x=>{if(x&&x.d)x.d=x.d.replace(/30 kcal Remo/g,'450m Remo').replace(/45 kcal Remo/g,'650m Remo').replace('30 kcal no erg (Remo nas rondas ímpares, SkiErg nas pares)','450m Remo nas rondas ímpares ou 30 kcal SkiErg nas pares').replace(/ já regulado para calorias/g,' já regulado')})));
+// Ao sábado o remo é Concept2 (Miguel, 30 dez): fica em kcal e com ritmos do 2k no Concept2 (7:12)
+[0,1,2].forEach(w=>DAYS[w].forEach(d=>d[2].forEach(x=>{if(x&&x.d&&d[0]=='Sáb')x.d=x.d.replace(/(\d+ kcal Remo)/g,'$1 Concept2');else if(x&&x.d)x.d=x.d.replace(/30 kcal Remo/g,'450m Remo').replace(/45 kcal Remo/g,'650m Remo').replace('30 kcal no erg (Remo nas rondas ímpares, SkiErg nas pares)','450m Remo nas rondas ímpares ou 30 kcal SkiErg nas pares').replace(/ já regulado para calorias/g,' já regulado')})));
 // Nomenclatura igual em todo o plano: aproximação com o nome do exercício (1×5 Strict Press) e reps das voltas em 1×N
 DAYS.forEach(w=>w.forEach(d=>d[2].forEach(x=>{if(!x||!x.d)return;let ex='';x.d=x.d.split('\n').map(l=>{const h=/^[A-H]\d?\)\s*(.+)$/.exec(l);if(h){ex=h[1].split(/ emparelhado| em contraste| com | \(|:|,| ·/)[0].trim();return l}if(/^Aproximação/.test(l)&&ex)l=l.replace(/(1×\d+)(?= @| leve)/g,'$1 '+ex);if(/^Séries, \d+ voltas: /.test(l))l=l.replace(/(: |→ )(\d+)(\/\w+)? (?=[A-Z])/g,(m,a,n,s)=>a+'1×'+n+(s||'')+' ');return l}).join('\n')})));
 // Notas e RPE por parte do treino, e cópia das notas para a base de dados (para o Claude ler)
@@ -945,10 +946,10 @@ function PZ(txt){
   if(/^[A-D]\) /.test(l))dl=/Trap Bar|[Dd]eadlift/.test(l);
   if(b.r>0)l=l.replace(/\b5k([+-])(\d+)(?:\/(\d+))?"/g,(m,sg,a,c)=>{const p=b.r/5,f=x=>tf(p+(sg=='-'?-x:+x));return m+` <span class="pz">(${f(+a)}${c?'-'+f(+c):''} /km)</span>`});
   if(b.r>0)l=l.replace(/@ 5k(?=[\s,;)]|$)/g,m=>m+` <span class="pz">(${tf(b.r/5)} /km)</span>`);
-  const q=/Remo/.test(l)?b.w:/Ski/.test(l)?b.s:NaN;
+  const bw=/Concept2 @/.test(l)?tp('7:12'):b.w,q=/Remo/.test(l)?bw:/Ski/.test(l)?b.s:NaN;
   if(q>0)l=l.replace(/pace 2k(?: \+(\d+)")?/,(m,a)=>m+` <span class="pz">(${tf(q/4+(+a||0))} /500 m)</span>`);
   if(b.f>0&&/potência que sustentas ~30'/.test(l))l+=` <span class="pz">(≈ ${b.f} W)</span>`;
-  l=l.replace(/\b2k([+-])(\d+)"/g,(m,sg,a)=>{const o=(sg=='-'?-1:1)*+a,sk=/Ski/.test(l),rw=/Remo/.test(l),bo=sk&&rw||!sk&&!rw,p=[];if(b.s>0&&(sk||!rw))p.push((bo?'Ski ':'')+tf(b.s/4+o));if(b.w>0&&(rw||!sk))p.push((bo?'Remo ':'')+tf(b.w/4+o));return p.length?m+` <span class="pz">(${p.join(', ')} /500 m)</span>`:m});
+  l=l.replace(/\b2k([+-])(\d+)"/g,(m,sg,a)=>{const o=(sg=='-'?-1:1)*+a,sk=/Ski/.test(l),rw=/Remo/.test(l),bo=sk&&rw||!sk&&!rw,p=[];if(b.s>0&&(sk||!rw))p.push((bo?'Ski ':'')+tf(b.s/4+o));if(bw>0&&(rw||!sk))p.push((bo?'Remo ':'')+tf(bw/4+o));return p.length?m+` <span class="pz">(${p.join(', ')} /500 m)</span>`:m});
   if(b.f>0&&!/≈/.test(l))l=l.replace(/(\d+)(?:-(\d+))?% FTP/g,(m,x,y)=>m+` <span class="pz">(≈ ${Math.round(x*b.f/100)}${y?'-'+Math.round(y*b.f/100):''} W)</span>`);
   if(dl||/Trap Bar|[Dd]eadlift/.test(l))l=l.replace(/(\d+)(?:-(\d+))?% (?:1RM|do RM de deadlift)/g,(m,x,y)=>m+` <span class="pz">(≈ ${Math.round(x*RM.dl/100/2.5)*2.5}${y?'-'+Math.round(y*RM.dl/100/2.5)*2.5:''} kg)</span>`);
   return l.replace(/\((\+?[\d,]+(?:×[\d,]+)?(?:-[\d,]+)? kg(?: \+ sled| de lastro)?)\)/g,'<span class="pz">($1)</span>')}).join('\n');
@@ -1340,4 +1341,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798629662-->
+<!--HYBRID-PLANO v1798632826-->
