@@ -835,8 +835,15 @@ A) TESTE 2k SkiErg · damper como na prova · primeiros 500m 1-2" mais lentos do
 Arref.: 5' SkiErg ou bike Z1`})})();
 // Teste de 2k Ski passou de 29 dez para quinta 7 jan, antes do core
 (()=>{const i=DAYS[11][1][2].findIndex(x=>x.h=='Teste 2k SkiErg');if(i<0)return;const t=DAYS[11][1][2].splice(i,1)[0];t.d=t.d.replace(/^.*\n/,'Primeiro o teste, depois o core. Se acordares pesado, passa para outro dia\n');DAYS[1][3][2].unshift(t)})();
-// Quarta 30 dez: pega e core no fim da sessão da manhã; à tarde só o 2k Remo (decisão do Miguel, 29 dez)
-DAYS[11][2][2][0].d+=`\nE) Pega e core, 2 voltas, descanso 45": 40" Dead Hang na barra + 10/lado Pallof Press meio-ajoelhado`;
+// Quarta 30 dez: core e pega no lugar das pernas; à tarde só o 2k Remo (decisão do Miguel, 30 dez)
+DAYS[11][2][2][0]={t:DAYS[1][3][2][0].t,h:"Core e pega, ~40'",d:`Sem carga nas pernas: 2k de Remo à tarde e treino especial amanhã
+Aquec.: 8' Echo Bike Z1 (55-60% FTP)
+A) Anti-extensão, 3 voltas, descanso 60": 10 Dead Bugs com elástico + 30" Hollow Hold + 8 Ab Wheel Rollouts ajoelhado (RPE 6-7)
+B) Anti-rotação, 2 voltas, descanso 45": 10/lado Pallof Press meio-ajoelhado + 30"/lado Side Plank
+C) Pega, 3 voltas, descanso 60": 40" Dead Hang na barra + 40m Farmers unilateral (20m por braço, 32 kg, RPE 7)
+Sem ir à falha na pega: faz falta no remo
+D) Mobilidade 8': 90/90 de anca, couch stretch, rotações torácicas`};
+DAYS[11][2][2][1].d=DAYS[11][2][2][1].d.replace('Pernas de manhã, teste','Core de manhã, teste');
 // Quinta 31 dez: só o treino especial, sem o 5RM de Trap Bar (decisão do Miguel, 29 dez)
 DAYS[11][3][2]=[{t:'c',h:'Treino especial de fim de ano',d:`Treino a pares, muito volume de pernas. Sem 5RM de Trap Bar
 Amanhã é 1 de janeiro: descanso. Corrida condicionada no sábado 2`}];
@@ -870,7 +877,7 @@ const dl=d=>{const x=new Date(2027,0,d);return x.getDate()+' '+['jan','fev','mar
 const TDY=()=>{const n=new Date();return Math.floor((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(2027,0,1))/864e5)+1};
 const WT=bw=>{const t=TDY();for(const w of bw){const ds=DAYS[w].map(x=>x[1]);if(t<=Math.max(...ds))return w}return bw[bw.length-1]};
 function PEND(){const t=TDY(),o=[];const c=WT(BW);BW.forEach(w=>{if(w>=c)return;let n=0;DAYS[w].forEach(([a,d,ss],i)=>{if(d<t)ss.forEach((x,k)=>{if(x.t!='d'&&!S.d[w+'-'+i+'-'+k])n++})});if(n)o.push(`<button class="tb" data-w="${w}">${WL(w)}: ${n} por marcar</button>`)});return o.length?'<b>Ficou para trás:</b> '+o.join(' '):''}
-const DUR={"0": {"Sex": [0], "Sáb": [60], "Dom": [90]}, "1": {"Seg": [60, 40], "Ter": [55], "Qua": [55, 40], "Qui": [25, 40], "Sex": [55, 30], "Sáb": [70], "Dom": [90]}, "2": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 25], "Sáb": [60], "Dom": [100]}, "3": {"Seg": [45, 30], "Ter": [40], "Qua": [35, 30], "Qui": [0], "Sex": [25], "Sáb": [0], "Dom": [0]}, "4": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 30], "Sáb": [75], "Dom": [90]}, "5": {"Seg": [55, 45], "Ter": [55], "Qua": [55, 35], "Qui": [40], "Sex": [50, 30], "Sáb": [85], "Dom": [90]}, "6": {"Seg": [60, 40], "Ter": [55], "Qua": [60, 35], "Qui": [40], "Sex": [50, 25], "Sáb": [85], "Dom": [90]}, "7": {"Seg": [55, 35], "Ter": [55], "Qua": [50, 30], "Qui": [40], "Sex": [45, 20], "Sáb": [60], "Dom": [90]}, "8": {"Seg": [40, 35], "Ter": [45], "Qua": [30, 30], "Qui": [0], "Sex": [30], "Sáb": [0], "Dom": [40]}, "9": {"Seg": [0], "Ter": [45], "Qua": [35], "Qui": [60], "Sex": [40], "Sáb": [40], "Dom": [40]}, "10": {"Seg": [60, 40], "Ter": [35, 50], "Qua": [60, 40], "Qui": [35], "Sex": [40, 30], "Sáb": [85], "Dom": [90]}, "11": {"Seg": [65, 30], "Ter": [40], "Qua": [60, 30], "Qui": [60]}};
+const DUR={"0": {"Sex": [0], "Sáb": [60], "Dom": [90]}, "1": {"Seg": [60, 40], "Ter": [55], "Qua": [55, 40], "Qui": [25, 40], "Sex": [55, 30], "Sáb": [70], "Dom": [90]}, "2": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 25], "Sáb": [60], "Dom": [100]}, "3": {"Seg": [45, 30], "Ter": [40], "Qua": [35, 30], "Qui": [0], "Sex": [25], "Sáb": [0], "Dom": [0]}, "4": {"Seg": [60, 40], "Ter": [60], "Qua": [55, 40], "Qui": [35], "Sex": [55, 30], "Sáb": [75], "Dom": [90]}, "5": {"Seg": [55, 45], "Ter": [55], "Qua": [55, 35], "Qui": [40], "Sex": [50, 30], "Sáb": [85], "Dom": [90]}, "6": {"Seg": [60, 40], "Ter": [55], "Qua": [60, 35], "Qui": [40], "Sex": [50, 25], "Sáb": [85], "Dom": [90]}, "7": {"Seg": [55, 35], "Ter": [55], "Qua": [50, 30], "Qui": [40], "Sex": [45, 20], "Sáb": [60], "Dom": [90]}, "8": {"Seg": [40, 35], "Ter": [45], "Qua": [30, 30], "Qui": [0], "Sex": [30], "Sáb": [0], "Dom": [40]}, "9": {"Seg": [0], "Ter": [45], "Qua": [35], "Qui": [60], "Sex": [40], "Sáb": [40], "Dom": [40]}, "10": {"Seg": [60, 40], "Ter": [35, 50], "Qua": [60, 40], "Qui": [35], "Sex": [40, 30], "Sáb": [85], "Dom": [90]}, "11": {"Seg": [65, 30], "Ter": [40], "Qua": [40, 30], "Qui": [60]}};
 const KN=id=>{const v=(S.k||{})[id],on=v!=null&&v!=='';return `<label style="margin-top:10px">Joelho, dor 0-10 (dia a seguir à corrida)<select data-k="${id}"><option value="">-</option>${[0,1,2,3,4,5,6,7,8,9,10].map(x=>`<option${on&&+v==x?' selected':''}>${x}</option>`).join('')}</select></label>${on&&+v>=6?'<div class="hint warn">Acima de 5: reduz ou para e avisa (regra 12)</div>':on&&+v>=4?'<div class="hint warn">4-5: ajusta o treino se não voltar ao normal em 24 h (regra 12)</div>':''}`};
 const HT=(x,w,n,j)=>{const m=(DUR[w]&&DUR[w][n]||[])[j];const b=x.h.replace(/,? ~\d+'$/,'');return m?b+' · ~'+m+"'":b};
 function R(){
@@ -1333,4 +1340,4 @@ const R0=R;R=function(){R0();deco()};deco();
 </script>
 </body>
 </html>
-<!--HYBRID-PLANO v1798581479-->
+<!--HYBRID-PLANO v1798622675-->
